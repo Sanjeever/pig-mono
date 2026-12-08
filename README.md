@@ -2,7 +2,7 @@
 
 A modular monolith distribution of PIG, combining the Spring Boot backend and Vue admin frontend in a single repository.
 
-`pig-boot` 是唯一 Spring Boot 应用。Maven 保留认证、权限管理、代码生成、Quartz 和公共模块，`pig-ui` 保存 Vue 管理端源码。
+`pig-boot` 是唯一 Spring Boot 应用。Maven 保留认证、权限管理、代码生成、Quartz 和公共模块。`pig-ui` 基于 PIG UI 4.2.0，使用 Vue 3、Element Plus、Vite 和 Hash 路由。
 
 ## 构建
 
@@ -18,7 +18,17 @@ mvn -B -ntp -DskipTests=false clean verify
 
 构建生成 `pig-boot/target/pig-boot.jar` 和 `pig-ui/dist`。Maven 打包会原样嵌入 `dist`，缺少前端构建时会提示先运行 `pnpm build`。
 
-开发时可在 `pig-ui` 运行 `pnpm dev`，访问 `http://localhost:8888`。Vite 通过 `/admin/**` 直连本地后端，`VITE_BACKEND_URL` 可在 `.env.development.local` 中覆盖。
+## 前端开发
+
+启动 `pig-boot` 后，在仓库根目录执行以下命令。
+
+```sh
+cd pig-ui
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开 `http://localhost:8888`。Vite 将 `/admin/**` 代理至 `pig-boot`。如需连接其他后端，在 `pig-ui/.env.development.local` 设置 `VITE_BACKEND_URL`。
 
 ## 运行依赖
 
@@ -35,7 +45,11 @@ mvn -B -ntp -DskipTests=false clean verify
 | `PIG_ENCODE_KEY` | 登录报文加密密钥，需与前端构建时的 `VITE_PWD_ENC_KEY` 一致 |
 | `PIG_JASYPT_PASSWORD` | 读取 `ENC(...)` 配置项的密码 |
 
-正式部署时设置数据库和 Redis 凭据，更新种子账号及 OAuth 客户端密钥。需要调整 OAuth 客户端时，同时设置前端构建使用的 `VITE_OAUTH2_*_CLIENT`。
+## 默认登录账号
+
+首次导入 `db/pig.sql` 后，默认用户名为 `admin`，密码为 `123456`。
+
+正式部署前请修改默认密码，配置数据库和 Redis 凭据，并更新 OAuth 客户端密钥。需要调整 OAuth 客户端时，同时设置前端构建使用的 `VITE_OAUTH2_*_CLIENT`。
 
 ## 内嵌部署
 

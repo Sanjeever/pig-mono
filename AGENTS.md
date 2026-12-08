@@ -18,11 +18,22 @@
 
 按改动运行最小有效验证。缺陷修复用失败测试复现后验证修复，新增校验覆盖无效输入。沿用 `spring-boot-starter-test` 中的 JUnit 5、AssertJ 和 Mockito。测试类以 `Tests.java` 结尾，测试数据放在对应模块的 `src/test/resources`。交付前用同一套产物验证两种部署。
 
+## 前端开发约定
+
+以下路径以 `pig-ui/` 为基准。源码位于 `src/`，使用 `/@/` 别名导入。功能页面以 `views/<功能>/index.vue` 为入口，共享组件放在 `components/`，布局放在 `layout/`。静态资源放在 `public/`，SVG 图标放在 `src/assets/icons/`，由 Vite 的 `svgBuilder` 处理。
+
+- **接口和鉴权**。在 `src/api/` 封装 `/admin/**` 请求，在 `src/types/` 定义请求与响应类型。调用方使用 `await`，按业务需要处理错误。复用 `/@/utils/request.ts` 注入鉴权头、处理报文加密和令牌失效响应。
+- **路由和状态**。`src/router/backEnd.ts` 按后端菜单与权限加载动态路由，`src/router/route.ts` 定义静态路由，`src/router/index.ts` 管理导航守卫并为 KeepAlive 将路由压平至两级。为需要缓存的页面保留匹配的组件名称。用户、路由、标签页、主题和字典等状态放在 `src/stores/`，按需配置 Pinia 持久化。
+- **组件和样式**。使用 Vue 3 Composition API 和 `<script setup>`，共享组件采用 `PascalCase.vue` 命名。TypeScript 优先使用明确的类型。沿用 Element Plus 表单校验、Tailwind CSS 响应式样式和 `src/theme/` 的主题变量。中英文文案通过 `src/i18n/` 维护。
+- **检查和测试**。遵循现有 ESLint 与 Prettier 配置，使用 Tab 缩进、单引号、语句末尾分号和 150 字符行宽。`pnpm lint:eslint` 与 `pnpm prettier` 会改写文件，处理后核对 diff。前端改动按需验证 `pnpm build` 和浏览器交互。需要引入自动化测试时，单元测试优先采用 Vitest，端到端测试可用 Playwright 或 Cypress。`*.spec.ts` 与被测代码同目录，覆盖率目标为 80% 及以上。
+
+开发站点默认端口为 `8888`，可通过 `VITE_PORT` 修改。使用 `.env.development.local` 覆盖本地配置。代理地址由 `VITE_BACKEND_URL` 指定，灰度请求头由 `VITE_GRAY_VERSION` 配置。
+
 ## 改动和提交
 
 - 编码前核对需求、调用关系和验收标准。重大歧义先澄清，优先选择能满足需求的简单做法。
 - 保持改动聚焦。每一处改动应能对应需求，复用已有实现，避免顺手重构和无关格式化。
 - 按路径暂存，按逻辑阶段提交。使用中文 Conventional Commits，例如 `fix(upms): 清理登录失败缓存`。本地交接文件 `handoff.md` 留在工作区。
-- PR 说明影响模块、验证和需要关注的数据库或配置变化。UI 或 API 响应发生变化时提供截图或请求示例。
+- PR 说明影响模块、验证和需要关注的数据库或配置变化，关联对应问题。UI 或 API 响应发生变化时提供截图或请求示例。
 - 环境凭据通过运行配置提供。保持种子数据可公开，避免提交本地环境文件、依赖目录和构建产物。
 - 保留 [Apache 2.0 许可证](LICENSE)、上游版权、作者与 [归属声明](NOTICE)，随发行物保留适用的第三方许可证。
