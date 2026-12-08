@@ -32,7 +32,6 @@ import com.pig4cloud.pig.common.core.util.R;
 import com.pig4cloud.pig.common.excel.annotation.ResponseExcel;
 import com.pig4cloud.pig.common.log.annotation.SysLog;
 import com.pig4cloud.pig.common.security.annotation.HasPermission;
-import com.pig4cloud.pig.common.security.annotation.Inner;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -138,18 +137,6 @@ public class SysClientController {
 	}
 
 	/**
-	 * feign 查询客户端信息的接口
-	 * @param clientId 客户端 ID
-	 * @return 基本信息
-	 */
-	@Inner
-	@GetMapping("/getClientDetailsById/{clientId}")
-	public R getClientDetailsById(@PathVariable String clientId) {
-		return R.ok(clientDetailsService.getOne(
-				Wrappers.<SysOauthClientDetails>lambdaQuery().eq(SysOauthClientDetails::getClientId, clientId), false));
-	}
-
-	/**
 	 * 通过条件查询详情
 	 * @param clientDetails 查询条件
 	 * @return 基本信息
@@ -157,7 +144,7 @@ public class SysClientController {
 	@GetMapping("/details")
 	@HasPermission("sys_client_view")
 	public R getDetails(@ParameterObject SysOauthClientDetails clientDetails) {
-		return getClientDetailsById(clientDetails.getClientId());
+		return R.ok(clientDetailsService.getClientDetailsById(clientDetails.getClientId()));
 	}
 
 	/**

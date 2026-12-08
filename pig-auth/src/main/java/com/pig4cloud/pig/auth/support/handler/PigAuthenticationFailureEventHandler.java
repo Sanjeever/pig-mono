@@ -18,7 +18,7 @@ package com.pig4cloud.pig.auth.support.handler;
 
 import cn.hutool.core.util.StrUtil;
 import com.pig4cloud.pig.admin.api.dto.SysLogDTO;
-import com.pig4cloud.pig.admin.api.feign.RemoteUserService;
+import com.pig4cloud.pig.admin.api.service.UserAccountService;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
 import com.pig4cloud.pig.common.core.constant.CommonConstants;
 import com.pig4cloud.pig.common.core.constant.SecurityConstants;
@@ -63,7 +63,7 @@ public class PigAuthenticationFailureEventHandler implements AuthenticationFailu
 
 	private final ApplicationEventPublisher publisher;
 
-	private final RemoteUserService userService;
+	private final UserAccountService userService;
 
 	/**
 	 * Called when an authentication attempt fails.

@@ -31,6 +31,7 @@ import com.pig4cloud.pig.common.core.util.MsgUtils;
 import com.pig4cloud.pig.common.core.util.R;
 import lombok.AllArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -135,6 +136,16 @@ public class SysDictItemServiceImpl extends ServiceImpl<SysDictItemMapper, SysDi
 		}
 
 		return R.ok(this.updateBatchById(updateList));
+	}
+
+
+	@Override
+	@Cacheable(value = CacheConstants.DICT_DETAILS, key = "#type", unless = "#result.data.isEmpty()")
+	public R<List<SysDictItem>> getDictByType(String type) {
+		return R.ok(list(Wrappers.<SysDictItem>lambdaQuery()
+			.eq(SysDictItem::getDictType, type)
+			.orderByAsc(SysDictItem::getSortOrder)
+			.orderByAsc(SysDictItem::getId)));
 	}
 
 }

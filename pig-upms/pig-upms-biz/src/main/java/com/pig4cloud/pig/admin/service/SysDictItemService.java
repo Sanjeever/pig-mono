@@ -18,6 +18,7 @@ package com.pig4cloud.pig.admin.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.pig4cloud.pig.admin.api.dto.SysDictItemSortDTO;
+import com.pig4cloud.pig.admin.api.service.DictLookup;
 import com.pig4cloud.pig.admin.api.entity.SysDictItem;
 import com.pig4cloud.pig.common.core.util.R;
 
@@ -27,7 +28,7 @@ import com.pig4cloud.pig.common.core.util.R;
  * @author lengleng
  * @date 2019/03/19
  */
-public interface SysDictItemService extends IService<SysDictItem> {
+public interface SysDictItemService extends IService<SysDictItem>, DictLookup {
 
 	/**
 	 * 删除字典项

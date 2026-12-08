@@ -29,10 +29,8 @@ import com.pig4cloud.pig.admin.service.SysLogService;
 import com.pig4cloud.pig.common.core.util.R;
 import com.pig4cloud.pig.common.excel.annotation.ResponseExcel;
 import com.pig4cloud.pig.common.security.annotation.HasPermission;
-import com.pig4cloud.pig.common.security.annotation.Inner;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpHeaders;
@@ -88,17 +86,6 @@ public class SysLogController {
 	@HasPermission("sys_log_del")
 	public R removeByIds(@RequestBody Long[] ids) {
 		return R.ok(sysLogService.removeBatchByIds(CollUtil.toList(ids)));
-	}
-
-	/**
-	 * 插入日志
-	 * @param sysLog 日志实体
-	 * @return success/false
-	 */
-	@Inner
-	@PostMapping("/save")
-	public R save(@Valid @RequestBody SysLogDTO sysLog) {
-		return R.ok(sysLogService.saveLog(sysLog));
 	}
 
 	/**

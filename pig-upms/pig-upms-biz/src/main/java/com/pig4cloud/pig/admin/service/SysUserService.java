@@ -23,6 +23,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.pig4cloud.pig.admin.api.dto.RegisterUserDTO;
+import com.pig4cloud.pig.admin.api.service.UserAccountService;
 import com.pig4cloud.pig.admin.api.dto.UserDTO;
 import com.pig4cloud.pig.admin.api.dto.UserInfo;
 import com.pig4cloud.pig.admin.api.entity.SysDept;
@@ -38,7 +39,7 @@ import java.util.List;
  * @author lengleng
  * @date 2026-02-10
  */
-public interface SysUserService extends IService<SysUser> {
+public interface SysUserService extends IService<SysUser>, UserAccountService {
 
 	/**
 	 * 查询用户信息
@@ -119,13 +120,6 @@ public interface SysUserService extends IService<SysUser> {
 	 * @return success/false
 	 */
 	R<Boolean> registerUser(RegisterUserDTO userDto);
-
-	/**
-	 * 锁定用户
-	 * @param username 用户名
-	 * @return R
-	 */
-	R<Boolean> lockUser(String username);
 
 	/**
 	 * 修改用户密码

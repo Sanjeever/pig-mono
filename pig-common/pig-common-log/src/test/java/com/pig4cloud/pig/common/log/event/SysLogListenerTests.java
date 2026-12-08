@@ -1,8 +1,7 @@
 package com.pig4cloud.pig.common.log.event;
 
 import com.pig4cloud.pig.admin.api.dto.SysLogDTO;
-import com.pig4cloud.pig.admin.api.feign.RemoteLogService;
-import com.pig4cloud.pig.common.core.util.R;
+import com.pig4cloud.pig.admin.api.service.AuditLogWriter;
 import com.pig4cloud.pig.common.log.config.PigLogProperties;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -31,12 +30,12 @@ class SysLogListenerTests {
 	 */
 	@Test
 	void filtersMultipartFileBeforeSerializingRequestParams() {
-		RemoteLogService remoteLogService = mock(RemoteLogService.class);
-		when(remoteLogService.saveLog(any(SysLogDTO.class))).thenReturn(R.ok(Boolean.TRUE));
+		AuditLogWriter auditLogWriter = mock(AuditLogWriter.class);
+		when(auditLogWriter.saveLog(any(SysLogDTO.class))).thenReturn(Boolean.TRUE);
 
 		PigLogProperties logProperties = new PigLogProperties();
 		logProperties.setExcludeFields(List.of());
-		SysLogListener listener = new SysLogListener(remoteLogService, logProperties);
+		SysLogListener listener = new SysLogListener(auditLogWriter, logProperties);
 		listener.afterPropertiesSet();
 
 		SysLogDTO sysLog = new SysLogDTO();
@@ -45,7 +44,7 @@ class SysLogListenerTests {
 		listener.saveSysLog(new SysLogEvent(sysLog));
 
 		ArgumentCaptor<SysLogDTO> captor = ArgumentCaptor.forClass(SysLogDTO.class);
-		verify(remoteLogService).saveLog(captor.capture());
+		verify(auditLogWriter).saveLog(captor.capture());
 		assertThat(captor.getValue().getParams()).isEqualTo("[]");
 		assertThat(captor.getValue().getBody()).isNull();
 	}

@@ -25,12 +25,12 @@ import com.pig4cloud.pig.admin.api.constant.SystemConfigTypeEnum;
 import com.pig4cloud.pig.admin.api.constant.UpmsErrorCodes;
 import com.pig4cloud.pig.admin.api.dto.*;
 import com.pig4cloud.pig.admin.api.entity.*;
-import com.pig4cloud.pig.admin.api.feign.RemoteLogService;
 import com.pig4cloud.pig.admin.api.vo.OrgTreeVO;
 import com.pig4cloud.pig.admin.api.vo.SysMessageReadVO;
 import com.pig4cloud.pig.admin.api.vo.SysMessageVO;
 import com.pig4cloud.pig.admin.mapper.*;
 import com.pig4cloud.pig.admin.service.SysMessageService;
+import com.pig4cloud.pig.admin.service.SysLogService;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
 import com.pig4cloud.pig.common.core.constant.SecurityConstants;
 import com.pig4cloud.pig.common.core.constant.enums.LoginTypeEnum;
@@ -105,7 +105,7 @@ public class SysMessageServiceImpl extends ServiceImpl<SysMessageMapper, SysMess
 			EmayConfig.class, HuaweiConfig.class, JdCloudConfig.class, NeteaseConfig.class, TencentConfig.class,
 			UniConfig.class, YunpianConfig.class, ZhutongConfig.class, DingZhongConfig.class, QiNiuConfig.class };
 
-	private final RemoteLogService remoteLogService;
+	private final SysLogService sysLogService;
 
 	private final SysSystemConfigMapper sysSystemConfigMapper;
 
@@ -399,7 +399,7 @@ public class SysMessageServiceImpl extends ServiceImpl<SysMessageMapper, SysMess
 						sysLog.setParams(JacksonSensitiveFieldUtil.writeValueAsString(messageSmsDTO));
 						sysLog.setTime(System.currentTimeMillis() - start);
 						sysLog.setException(JacksonSensitiveFieldUtil.writeValueAsString(smsResponse));
-						remoteLogService.saveLog(sysLog);
+						sysLogService.saveLog(sysLog);
 					});
 		}
 		return R.ok();
@@ -474,7 +474,7 @@ public class SysMessageServiceImpl extends ServiceImpl<SysMessageMapper, SysMess
 					sysLog.setParams(JacksonSensitiveFieldUtil.writeValueAsString(messageHookDTO));
 					sysLog.setTime(System.currentTimeMillis() - start);
 					sysLog.setException(JacksonSensitiveFieldUtil.writeValueAsString(response));
-					remoteLogService.saveLog(sysLog);
+					sysLogService.saveLog(sysLog);
 				});
 		return R.ok();
 	}
@@ -547,7 +547,7 @@ public class SysMessageServiceImpl extends ServiceImpl<SysMessageMapper, SysMess
 		sysLog.setServiceId(SystemConfigTypeEnum.EMAIL.getValue());
 		sysLog.setParams(JacksonSensitiveFieldUtil.writeValueAsString(messageEmailDTO));
 		sysLog.setTime(end - start);
-		remoteLogService.saveLog(sysLog);
+		sysLogService.saveLog(sysLog);
 		// 删除临时文件
 		tempFileList.forEach(FileUtil::del);
 		return R.ok();

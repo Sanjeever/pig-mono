@@ -22,6 +22,7 @@ package com.pig4cloud.pig.admin.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.pig4cloud.pig.admin.api.dto.SysOauthClientDetailsDTO;
+import com.pig4cloud.pig.admin.api.service.OauthClientLookup;
 import com.pig4cloud.pig.admin.api.entity.SysOauthClientDetails;
 import com.pig4cloud.pig.common.core.util.R;
 
@@ -33,7 +34,7 @@ import com.pig4cloud.pig.common.core.util.R;
  * @author lengleng
  * @since 2018-05-15
  */
-public interface SysOauthClientDetailsService extends IService<SysOauthClientDetails> {
+public interface SysOauthClientDetailsService extends IService<SysOauthClientDetails>, OauthClientLookup {
 
 	/**
 	 * 更新 OAuth 客户端配置，并失效客户端详情缓存。

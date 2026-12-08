@@ -63,28 +63,14 @@ public class SysUserController {
 	private final SysUserService userService;
 
 	/**
-	 * 获取指定用户全部信息
-	 * @return 用户信息
-	 */
-	@Inner
-	@GetMapping("/info/{username}")
-	public R info(@PathVariable String username) {
-		UserDTO userDTO = new UserDTO();
-		userDTO.setUsername(username);
-		return userService.getUserInfo(userDTO);
-	}
-
-	/**
 	 * 获取当前用户全部信息
 	 * @return 用户信息
 	 */
 	@GetMapping(value = { "/info" })
 	public R info() {
 		String username = SecurityUtils.getUser().getUsername();
-		UserDTO userDTO = new UserDTO();
-		userDTO.setUsername(username);
 		// 获取用户信息，不返回数据库密码字段
-		R<UserInfo> userInfoR = userService.getUserInfo(userDTO);
+		R<UserInfo> userInfoR = userService.getUserInfoByUsername(username);
 		if (userInfoR.getData() != null) {
 			userInfoR.getData().setPassword(null);
 		}
@@ -216,17 +202,6 @@ public class SysUserController {
 	@HasPermission("sys_user_export")
 	public R importUser(@RequestExcel List<UserExcelVO> excelVOList, BindingResult bindingResult) {
 		return userService.importUser(excelVOList, bindingResult);
-	}
-
-	/**
-	 * 锁定指定用户
-	 * @param username 用户名
-	 * @return R
-	 */
-	@Inner
-	@PutMapping("/lock/{username}")
-	public R lockUser(@PathVariable String username) {
-		return userService.lockUser(username);
 	}
 
 	/**

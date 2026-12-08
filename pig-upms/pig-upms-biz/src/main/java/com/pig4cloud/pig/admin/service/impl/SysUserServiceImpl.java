@@ -163,6 +163,13 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 		return Boolean.TRUE;
 	}
 
+	@Override
+	public R<UserInfo> getUserInfoByUsername(String username) {
+		UserDTO query = new UserDTO();
+		query.setUsername(username);
+		return getUserInfo(query);
+	}
+
 	/**
 	 * 根据用户信息查询用户全部信息，包括角色和权限
 	 * @param userDTO 用户信息DTO

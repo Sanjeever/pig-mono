@@ -24,23 +24,18 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.pig4cloud.pig.admin.api.dto.ApiKeyCreateDTO;
 import com.pig4cloud.pig.admin.api.entity.SysApiKey;
 import com.pig4cloud.pig.admin.service.SysApiKeyService;
-import com.pig4cloud.pig.common.core.constant.CacheConstants;
-import com.pig4cloud.pig.common.core.constant.enums.YesNoEnum;
 import com.pig4cloud.pig.common.core.util.R;
 import com.pig4cloud.pig.common.log.annotation.SysLog;
 import com.pig4cloud.pig.common.security.annotation.HasPermission;
-import com.pig4cloud.pig.common.security.annotation.Inner;
 import com.pig4cloud.pig.common.security.util.SecurityUtils;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springdoc.core.annotations.ParameterObject;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 
 /**
  * API密钥管理
@@ -134,38 +129,6 @@ public class SysApiKeyController {
 	@HasPermission("sys_social_details_del")
 	public R deleteBatch(@RequestBody Long[] ids) {
 		return apiKeyService.deleteBatchApiKey(ids);
-	}
-
-	/**
-	 * 内部接口：根据 SHA-256 哈希值查询有效的 API Key
-	 * <p>
-	 * 仅供 pig-common-security 的 token 校验流程调用，不对外暴露。 结果会被 Spring Cache 缓存（key 为
-	 * hash），避免每次请求都查库。
-	 * @param hash API Key 的 SHA-256 哈希值
-	 * @return 状态正常的 SysApiKey，不存在或已禁用时 data 为 null
-	 */
-	@Inner
-	@GetMapping("/inner/hash/{hash}")
-	@Cacheable(value = CacheConstants.API_KEY_DETAILS, key = "#hash", unless = "#result.data == null")
-	public R<SysApiKey> getByHash(@PathVariable String hash) {
-		return R.ok(apiKeyService.getOne(Wrappers.<SysApiKey>lambdaQuery()
-			.eq(SysApiKey::getApiKeyHash, hash)
-			.eq(SysApiKey::getStatus, YesNoEnum.NO.getCode())));
-	}
-
-	/**
-	 * 内部接口：更新 API Key 最后使用时间
-	 * <p>
-	 * 由 token 校验流程在认证成功后异步调用，记录 Key 的活跃时间。 该操作不影响认证结果，失败时仅打印警告日志。
-	 * @param id API Key 主键
-	 */
-	@Inner
-	@PutMapping("/inner/last-used/{id}")
-	public R<Boolean> updateLastUsed(@PathVariable Long id) {
-		SysApiKey update = new SysApiKey();
-		update.setId(id);
-		update.setLastUsedAt(LocalDateTime.now());
-		return R.ok(apiKeyService.updateById(update));
 	}
 
 }

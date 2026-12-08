@@ -18,7 +18,7 @@
 package com.pig4cloud.pig.admin.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
-import com.pig4cloud.pig.admin.api.dto.UserInfo;
+import com.pig4cloud.pig.admin.api.service.SocialUserLookup;
 import com.pig4cloud.pig.admin.api.entity.SysSocialDetails;
 import com.pig4cloud.pig.admin.api.vo.SysSocialDetailsVO;
 
@@ -30,7 +30,7 @@ import java.util.List;
  * @author lengleng
  * @date 2018-08-16 21:30:41
  */
-public interface SysSocialDetailsService extends IService<SysSocialDetails> {
+public interface SysSocialDetailsService extends IService<SysSocialDetails>, SocialUserLookup {
 
 	/**
 	 * 绑定社交账号
@@ -39,13 +39,6 @@ public interface SysSocialDetailsService extends IService<SysSocialDetails> {
 	 * @return
 	 */
 	Boolean bindSocial(String state, String code);
-
-	/**
-	 * 根据入参查询用户信息
-	 * @param inStr
-	 * @return
-	 */
-	UserInfo getUserInfo(String inStr);
 
 	List<SysSocialDetailsVO> selectList();
 

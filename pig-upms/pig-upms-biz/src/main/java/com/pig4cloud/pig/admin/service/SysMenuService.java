@@ -22,6 +22,7 @@ package com.pig4cloud.pig.admin.service;
 import cn.hutool.core.lang.tree.Tree;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.pig4cloud.pig.admin.api.dto.SysMenuSortDTO;
+import com.pig4cloud.pig.admin.api.service.MenuManagementService;
 import com.pig4cloud.pig.admin.api.entity.SysMenu;
 import com.pig4cloud.pig.common.core.util.R;
 
@@ -36,7 +37,7 @@ import java.util.Set;
  * @author lengleng
  * @since 2017-10-29
  */
-public interface SysMenuService extends IService<SysMenu> {
+public interface SysMenuService extends IService<SysMenu>, MenuManagementService {
 
 	/**
 	 * 通过角色编号查询URL 权限

@@ -19,7 +19,7 @@
 
 package com.pig4cloud.pig.common.log;
 
-import com.pig4cloud.pig.admin.api.feign.RemoteLogService;
+import com.pig4cloud.pig.admin.api.service.AuditLogWriter;
 import com.pig4cloud.pig.common.log.aspect.SysLogAspect;
 import com.pig4cloud.pig.common.log.config.PigLogProperties;
 import com.pig4cloud.pig.common.log.event.SysLogListener;
@@ -45,8 +45,8 @@ import org.springframework.scheduling.annotation.EnableAsync;
 public class LogAutoConfiguration {
 
 	@Bean
-	public SysLogListener sysLogListener(PigLogProperties logProperties, RemoteLogService remoteLogService) {
-		return new SysLogListener(remoteLogService, logProperties);
+	public SysLogListener sysLogListener(PigLogProperties logProperties, AuditLogWriter auditLogWriter) {
+		return new SysLogListener(auditLogWriter, logProperties);
 	}
 
 	@Bean

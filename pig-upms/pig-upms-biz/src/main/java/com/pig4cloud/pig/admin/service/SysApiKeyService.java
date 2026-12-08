@@ -22,6 +22,7 @@ package com.pig4cloud.pig.admin.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.pig4cloud.pig.admin.api.dto.ApiKeyCreateDTO;
+import com.pig4cloud.pig.admin.api.service.ApiKeyLookup;
 import com.pig4cloud.pig.admin.api.entity.SysApiKey;
 import com.pig4cloud.pig.common.core.util.R;
 
@@ -31,7 +32,7 @@ import com.pig4cloud.pig.common.core.util.R;
  * @author lengleng
  * @date 2026-03-23
  */
-public interface SysApiKeyService extends IService<SysApiKey> {
+public interface SysApiKeyService extends IService<SysApiKey>, ApiKeyLookup {
 
 	/**
 	 * 校验密码、数量上限，生成并持久化 API Key

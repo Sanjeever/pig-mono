@@ -26,7 +26,7 @@ import cn.hutool.core.text.NamingCase;
 import cn.hutool.core.util.BooleanUtil;
 import cn.hutool.core.util.StrUtil;
 import com.pig4cloud.pig.admin.api.entity.SysMenu;
-import com.pig4cloud.pig.admin.api.feign.RemoteMenuService;
+import com.pig4cloud.pig.admin.api.service.MenuManagementService;
 import com.pig4cloud.pig.codegen.config.PigCodeGenDefaultProperties;
 import com.pig4cloud.pig.codegen.entity.GenTable;
 import com.pig4cloud.pig.codegen.entity.GenTableColumnEntity;
@@ -39,7 +39,6 @@ import com.pig4cloud.pig.common.core.constant.enums.MenuTypeEnum;
 import com.pig4cloud.pig.common.core.constant.enums.YesNoEnum;
 import com.pig4cloud.pig.common.core.exception.CheckedException;
 import com.pig4cloud.pig.common.core.util.R;
-import com.pig4cloud.pig.common.core.util.RetOps;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -76,7 +75,7 @@ public class GeneratorServiceImpl implements GeneratorService {
 
 	private final GenTemplateService genTemplateService;
 
-	private final RemoteMenuService menuService;
+	private final MenuManagementService menuService;
 
 	/**
 	 * 生成代码zip写出
@@ -239,9 +238,7 @@ public class GeneratorServiceImpl implements GeneratorService {
 		query.setName(menuName);
 		query.setMenuType(MenuTypeEnum.LEFT_MENU.getType());
 
-		List<SysMenu> existingMenus = RetOps.of(menuService.getMenuDetails(query))
-			.getData()
-			.orElse(Collections.emptyList());
+		List<SysMenu> existingMenus = menuService.getMenuDetails(query);
 
 		if (!CollUtil.isEmpty(existingMenus)) {
 			return;

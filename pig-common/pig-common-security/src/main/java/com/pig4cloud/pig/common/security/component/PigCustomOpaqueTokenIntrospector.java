@@ -2,10 +2,8 @@ package com.pig4cloud.pig.common.security.component;
 
 import cn.hutool.core.util.StrUtil;
 import com.pig4cloud.pig.admin.api.entity.SysApiKey;
-import com.pig4cloud.pig.admin.api.feign.RemoteApiKeyService;
-import com.pig4cloud.pig.common.core.constant.CacheConstants;
+import com.pig4cloud.pig.admin.api.service.ApiKeyLookup;
 import com.pig4cloud.pig.common.core.constant.SecurityConstants;
-import com.pig4cloud.pig.common.core.util.R;
 import com.pig4cloud.pig.common.core.util.SpringContextHolder;
 import com.pig4cloud.pig.common.core.util.WebUtils;
 import com.pig4cloud.pig.common.security.service.PigDefaultUserDetailsServiceImpl;
@@ -13,8 +11,6 @@ import com.pig4cloud.pig.common.security.service.PigUser;
 import com.pig4cloud.pig.common.security.service.PigUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.Cache;
-import org.springframework.cache.CacheManager;
 import org.springframework.core.Ordered;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.AuthorityUtils;
@@ -118,25 +114,10 @@ public class PigCustomOpaqueTokenIntrospector implements OpaqueTokenIntrospector
 	private OAuth2AuthenticatedPrincipal handleApiKeyToken(String token) {
 		String hash = sha256(token);
 
-		// 优先从缓存获取，避免远程调用
-		CacheManager cacheManager = SpringContextHolder.getBean(CacheManager.class);
-		Cache cache = cacheManager.getCache(CacheConstants.API_KEY_DETAILS);
-		RemoteApiKeyService remoteApiKeyService = SpringContextHolder.getBean(RemoteApiKeyService.class);
-		SysApiKey apiKey = null;
-		if (cache != null && cache.get(hash) != null) {
-			apiKey = cache.get(hash, SysApiKey.class);
-		}
-
+		ApiKeyLookup apiKeyLookup = SpringContextHolder.getBean(ApiKeyLookup.class);
+		SysApiKey apiKey = apiKeyLookup.getByHash(hash);
 		if (apiKey == null) {
-			R<SysApiKey> result = remoteApiKeyService.getByHash(hash);
-			if (result == null || result.getData() == null) {
-				throw new InvalidBearerTokenException("Invalid API Key");
-			}
-			apiKey = result.getData();
-			// 回填缓存
-			if (cache != null) {
-				cache.put(hash, apiKey);
-			}
+			throw new InvalidBearerTokenException("Invalid API Key");
 		}
 
 		// 校验过期时间
@@ -172,7 +153,7 @@ public class PigCustomOpaqueTokenIntrospector implements OpaqueTokenIntrospector
 		final Long apiKeyId = apiKey.getId();
 		CompletableFuture.runAsync(() -> {
 			try {
-				remoteApiKeyService.updateLastUsed(apiKeyId);
+				apiKeyLookup.updateLastUsed(apiKeyId);
 			}
 			catch (Exception ex) {
 				log.warn("Failed to update API Key last_used_at: {}", ex.getMessage());

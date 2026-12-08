@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
 import com.baomidou.mybatisplus.core.toolkit.StringPool;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.pig4cloud.pig.admin.api.entity.SysDictItem;
-import com.pig4cloud.pig.admin.api.feign.RemoteDictService;
+import com.pig4cloud.pig.admin.api.service.DictLookup;
 import com.pig4cloud.pig.common.core.util.SpringContextHolder;
 import lombok.experimental.UtilityClass;
 
@@ -27,9 +27,9 @@ public class DictResolver {
 	public List<SysDictItem> getDictItemsByType(String type) {
 		Assert.isTrue(StringUtils.isNotBlank(type), "参数不合法");
 
-		RemoteDictService remoteDictService = SpringContextHolder.getBean(RemoteDictService.class);
+		DictLookup dictLookup = SpringContextHolder.getBean(DictLookup.class);
 
-		return remoteDictService.getDictByType(type).getData();
+		return dictLookup.getDictByType(type).getData();
 	}
 
 	/**

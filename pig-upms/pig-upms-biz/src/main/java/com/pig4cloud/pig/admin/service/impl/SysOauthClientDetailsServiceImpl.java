@@ -147,4 +147,10 @@ public class SysOauthClientDetailsServiceImpl extends ServiceImpl<SysOauthClient
 		return removeBatchByIds(CollUtil.toList(ids));
 	}
 
+	@Override
+	public SysOauthClientDetails getClientDetailsById(String clientId) {
+		return getOne(Wrappers.<SysOauthClientDetails>lambdaQuery()
+			.eq(SysOauthClientDetails::getClientId, clientId), false);
+	}
+
 }

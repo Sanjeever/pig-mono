@@ -4,11 +4,10 @@ import cn.hutool.core.util.BooleanUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import com.pig4cloud.pig.admin.api.entity.SysOauthClientDetails;
-import com.pig4cloud.pig.admin.api.feign.RemoteClientDetailsService;
+import com.pig4cloud.pig.admin.api.service.OauthClientLookup;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
 import com.pig4cloud.pig.common.core.constant.SecurityConstants;
 import com.pig4cloud.pig.common.core.util.MsgUtils;
-import com.pig4cloud.pig.common.core.util.RetOps;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.springframework.cache.Cache;
@@ -36,7 +35,7 @@ import java.util.Optional;
  * @date 2022/5/29
  */
 @RequiredArgsConstructor
-public class PigRemoteRegisteredClientRepository implements RegisteredClientRepository {
+public class PigRegisteredClientRepository implements RegisteredClientRepository {
 
 	private final static String NOTFOUND_CLIENT_ERROR_CODE = "RegisteredClient.notFound";
 
@@ -50,7 +49,7 @@ public class PigRemoteRegisteredClientRepository implements RegisteredClientRepo
 	 */
 	private final static int accessTokenValiditySeconds = 60 * 60 * 12;
 
-	private final RemoteClientDetailsService clientDetailsService;
+	private final OauthClientLookup clientDetailsService;
 
 	private final CacheManager cacheManager;
 
@@ -100,8 +99,7 @@ public class PigRemoteRegisteredClientRepository implements RegisteredClientRepo
 		}
 
 		if (Objects.isNull(clientDetails)) {
-			SysOauthClientDetails fetchedClientDetails = RetOps.of(clientDetailsService.getClientDetailsById(clientId))
-				.getData()
+			SysOauthClientDetails fetchedClientDetails = Optional.ofNullable(clientDetailsService.getClientDetailsById(clientId))
 				.orElseThrow(() -> new OAuth2AuthorizationCodeRequestAuthenticationException(
 						new OAuth2Error(MsgUtils.getSecurityMessage(NOTFOUND_CLIENT_ERROR_CODE)), null));
 

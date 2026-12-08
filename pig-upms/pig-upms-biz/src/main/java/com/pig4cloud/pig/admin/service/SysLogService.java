@@ -21,6 +21,7 @@ package com.pig4cloud.pig.admin.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.IService;
+import com.pig4cloud.pig.admin.api.service.AuditLogWriter;
 import com.pig4cloud.pig.admin.api.dto.SysLogDTO;
 import com.pig4cloud.pig.admin.api.entity.SysLog;
 import com.pig4cloud.pig.admin.api.vo.PreLogVO;
@@ -36,7 +37,7 @@ import java.util.Map;
  * @author lengleng
  * @since 2017-11-20
  */
-public interface SysLogService extends IService<SysLog> {
+public interface SysLogService extends IService<SysLog>, AuditLogWriter {
 
 	/**
 	 * 批量插入前端错误日志
@@ -52,13 +53,6 @@ public interface SysLogService extends IService<SysLog> {
 	 * @return
 	 */
 	Page getLogByPage(Page page, SysLogDTO sysLog);
-
-	/**
-	 * 插入日志
-	 * @param sysLog 日志对象
-	 * @return true/false
-	 */
-	Boolean saveLog(SysLogDTO sysLog);
 
 	/**
 	 * sum 函数计算三十天内的数据

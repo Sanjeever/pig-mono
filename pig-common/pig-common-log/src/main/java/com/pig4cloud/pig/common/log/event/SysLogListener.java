@@ -19,7 +19,7 @@ package com.pig4cloud.pig.common.log.event;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.pig4cloud.pig.admin.api.dto.SysLogDTO;
-import com.pig4cloud.pig.admin.api.feign.RemoteLogService;
+import com.pig4cloud.pig.admin.api.service.AuditLogWriter;
 import com.pig4cloud.pig.common.core.jackson.PigJavaTimeModule;
 import com.pig4cloud.pig.common.log.config.PigLogProperties;
 import com.pig4cloud.pig.common.log.util.JacksonSensitiveFieldUtil;
@@ -61,7 +61,7 @@ public class SysLogListener implements InitializingBean {
 			MultipartFile.class, Part.class, InputStream.class, OutputStream.class, Reader.class, Writer.class,
 			Resource.class, File.class, Path.class };
 
-	private final RemoteLogService remoteLogService;
+	private final AuditLogWriter auditLogWriter;
 
 	private final PigLogProperties logProperties;
 
@@ -90,7 +90,7 @@ public class SysLogListener implements InitializingBean {
 		}
 
 		source.setBody(null);
-		remoteLogService.saveLog(source);
+		auditLogWriter.saveLog(source);
 	}
 
 	/**

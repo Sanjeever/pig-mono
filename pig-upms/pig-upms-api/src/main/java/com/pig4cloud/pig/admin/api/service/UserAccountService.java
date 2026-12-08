@@ -17,30 +17,15 @@
  *
  */
 
-package com.pig4cloud.pig.admin.api.feign;
+package com.pig4cloud.pig.admin.api.service;
 
-import com.pig4cloud.pig.admin.api.entity.SysOauthClientDetails;
-import com.pig4cloud.pig.common.core.constant.ServiceNameConstants;
+import com.pig4cloud.pig.admin.api.dto.UserInfo;
 import com.pig4cloud.pig.common.core.util.R;
-import com.pig4cloud.pig.common.feign.annotation.NoToken;
-import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
-/**
- * @author lengleng
- * @date 2020/12/05
- */
-@FeignClient(contextId = "remoteClientDetailsService", value = ServiceNameConstants.UPMS_SERVICE)
-public interface RemoteClientDetailsService {
+public interface UserAccountService {
 
-	/**
-	 * 通过clientId 查询客户端信息
-	 * @param clientId 用户名
-	 * @return R
-	 */
-	@NoToken
-	@GetMapping("/client/getClientDetailsById/{clientId}")
-	R<SysOauthClientDetails> getClientDetailsById(@PathVariable("clientId") String clientId);
+	R<UserInfo> getUserInfoByUsername(String username);
+
+	R<Boolean> lockUser(String username);
 
 }

@@ -130,17 +130,6 @@ public class SysSocialDetailsController {
 	}
 
 	/**
-	 * 通过社交账号、手机号查询用户、角色信息
-	 * @param inStr appid@code
-	 * @return
-	 */
-	@Inner
-	@GetMapping("/info/{inStr}")
-	public R getUserInfo(@PathVariable String inStr) {
-		return R.ok(sysSocialDetailsService.getUserInfo(inStr));
-	}
-
-	/**
 	 * 绑定社交账号
 	 * @param state 类型
 	 * @param code code

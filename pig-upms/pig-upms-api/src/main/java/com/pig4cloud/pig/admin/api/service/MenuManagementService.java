@@ -17,30 +17,18 @@
  *
  */
 
-package com.pig4cloud.pig.admin.api.feign;
+package com.pig4cloud.pig.admin.api.service;
 
-import com.pig4cloud.pig.admin.api.dto.SysLogDTO;
-import com.pig4cloud.pig.common.core.constant.ServiceNameConstants;
+import com.pig4cloud.pig.admin.api.entity.SysMenu;
 import com.pig4cloud.pig.common.core.util.R;
-import com.pig4cloud.pig.common.feign.annotation.NoToken;
-import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import jakarta.validation.Valid;
 
-/**
- * @author lengleng
- * @date 2018/6/28
- */
-@FeignClient(contextId = "remoteLogService", value = ServiceNameConstants.UPMS_SERVICE)
-public interface RemoteLogService {
+import java.util.List;
 
-	/**
-	 * 保存日志
-	 * @param sysLog 日志实体
-	 * @return succes、false
-	 */
-	@NoToken
-	@PostMapping("/log/save")
-	R<Boolean> saveLog(@RequestBody SysLogDTO sysLog);
+public interface MenuManagementService {
+
+	List<SysMenu> getMenuDetails(SysMenu query);
+
+	R<SysMenu> saveMenu(@Valid SysMenu menu);
 
 }

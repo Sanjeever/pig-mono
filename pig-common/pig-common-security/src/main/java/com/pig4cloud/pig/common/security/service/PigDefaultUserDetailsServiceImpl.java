@@ -18,7 +18,7 @@
 package com.pig4cloud.pig.common.security.service;
 
 import com.pig4cloud.pig.admin.api.dto.UserInfo;
-import com.pig4cloud.pig.admin.api.feign.RemoteUserService;
+import com.pig4cloud.pig.admin.api.service.UserAccountService;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
 import com.pig4cloud.pig.common.core.constant.enums.UserTypeEnum;
 import com.pig4cloud.pig.common.core.util.R;
@@ -45,7 +45,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class PigDefaultUserDetailsServiceImpl implements PigUserDetailsService {
 
-	private final RemoteUserService remoteUserService;
+	private final UserAccountService userAccountService;
 
 	private final CacheManager cacheManager;
 
@@ -63,7 +63,7 @@ public class PigDefaultUserDetailsServiceImpl implements PigUserDetailsService {
 			return getUserDetails(Optional.ofNullable(cache.get(username, UserInfo.class)));
 		}
 
-		R<UserInfo> result = remoteUserService.info(username);
+		R<UserInfo> result = userAccountService.getUserInfoByUsername(username);
 		Optional<UserInfo> userInfoOptional = RetOps.of(result).getData();
 		userInfoOptional.ifPresent(userInfo -> Objects.requireNonNull(cache).put(username, userInfo));
 		return getUserDetails(userInfoOptional);

@@ -19,9 +19,8 @@ package com.pig4cloud.pig.admin.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.pig4cloud.pig.admin.api.entity.SysPublicParam;
+import com.pig4cloud.pig.admin.api.service.PublicParamLookup;
 import com.pig4cloud.pig.common.core.util.R;
-
-import java.util.Map;
 
 /**
  * 公共参数配置
@@ -29,21 +28,7 @@ import java.util.Map;
  * @author Lucky
  * @date 2019-04-29
  */
-public interface SysPublicParamService extends IService<SysPublicParam> {
-
-	/**
-	 * 通过key查询公共参数指定值
-	 * @param publicKey
-	 * @return
-	 */
-	String getSysPublicParamKeyToValue(String publicKey);
-
-	/**
-	 * 通过key查询公共参数指定值
-	 * @param keys 参数列表
-	 * @return Map
-	 */
-	Map<String, Object> getSysPublicParamsKeyToValue(String[] keys);
+public interface SysPublicParamService extends IService<SysPublicParam>, PublicParamLookup {
 
 	/**
 	 * 更新参数

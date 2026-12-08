@@ -31,12 +31,15 @@ import com.pig4cloud.pig.admin.mapper.SysApiKeyMapper;
 import com.pig4cloud.pig.admin.service.SysApiKeyService;
 import com.pig4cloud.pig.admin.service.SysUserService;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
+import com.pig4cloud.pig.common.core.constant.enums.YesNoEnum;
 import com.pig4cloud.pig.common.core.util.R;
 import com.pig4cloud.pig.common.security.util.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -169,6 +172,22 @@ public class SysApiKeyServiceImpl extends ServiceImpl<SysApiKeyMapper, SysApiKey
 		catch (NoSuchAlgorithmException e) {
 			throw new RuntimeException("SHA-256 algorithm not available", e);
 		}
+	}
+
+	@Override
+	@Cacheable(value = CacheConstants.API_KEY_DETAILS, key = "#hash", unless = "#result == null")
+	public SysApiKey getByHash(String hash) {
+		return getOne(Wrappers.<SysApiKey>lambdaQuery()
+			.eq(SysApiKey::getApiKeyHash, hash)
+			.eq(SysApiKey::getStatus, YesNoEnum.NO.getCode()));
+	}
+
+	@Override
+	public boolean updateLastUsed(Long id) {
+		SysApiKey update = new SysApiKey();
+		update.setId(id);
+		update.setLastUsedAt(LocalDateTime.now());
+		return updateById(update);
 	}
 
 }

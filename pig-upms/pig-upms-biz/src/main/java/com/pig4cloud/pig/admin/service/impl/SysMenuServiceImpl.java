@@ -41,6 +41,8 @@ import com.pig4cloud.pig.common.core.constant.CommonConstants;
 import com.pig4cloud.pig.common.core.constant.enums.MenuTypeEnum;
 import com.pig4cloud.pig.common.core.util.MsgUtils;
 import com.pig4cloud.pig.common.core.util.R;
+import com.pig4cloud.pig.common.log.annotation.SysLog;
+import com.pig4cloud.pig.common.security.annotation.HasPermission;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -49,6 +51,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
 
 import java.util.*;
 import java.util.function.Function;
@@ -64,6 +67,7 @@ import java.util.stream.Collectors;
  * @since 2017-10-29
  */
 @Service
+@Validated
 @AllArgsConstructor
 @Slf4j
 public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> implements SysMenuService {
@@ -252,6 +256,20 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
 			// 其他查询 左侧 + 顶部
 			return StrUtil.isNotBlank(vo.getMenuType()) && !MenuTypeEnum.BUTTON.getType().equals(vo.getMenuType());
 		};
+	}
+
+
+	@Override
+	public List<SysMenu> getMenuDetails(SysMenu query) {
+		return list(Wrappers.query(query));
+	}
+
+	@Override
+	@SysLog("新增菜单")
+	@HasPermission("sys_menu_add")
+	public R<SysMenu> saveMenu(SysMenu sysMenu) {
+		save(sysMenu);
+		return R.ok(sysMenu);
 	}
 
 }

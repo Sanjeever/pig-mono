@@ -19,7 +19,6 @@
 
 package com.pig4cloud.pig.admin.controller;
 
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.pig4cloud.pig.admin.api.dto.SysMenuSortDTO;
 import com.pig4cloud.pig.admin.api.entity.SysMenu;
 import com.pig4cloud.pig.admin.service.SysMenuService;
@@ -95,7 +94,7 @@ public class SysMenuController {
 	 */
 	@GetMapping("/details")
 	public R getDetails(@ParameterObject SysMenu query) {
-		return R.ok(sysMenuService.list(Wrappers.query(query)));
+		return R.ok(sysMenuService.getMenuDetails(query));
 	}
 
 	/**
@@ -103,12 +102,9 @@ public class SysMenuController {
 	 * @param sysMenu 菜单信息
 	 * @return success/false
 	 */
-	@SysLog("新增菜单")
 	@PostMapping
-	@HasPermission("sys_menu_add")
 	public R save(@Valid @RequestBody SysMenu sysMenu) {
-		sysMenuService.save(sysMenu);
-		return R.ok(sysMenu);
+		return sysMenuService.saveMenu(sysMenu);
 	}
 
 	/**

@@ -2,7 +2,7 @@ package com.pig4cloud.pig.common.data.resolver;
 
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.StrUtil;
-import com.pig4cloud.pig.admin.api.feign.RemoteParamService;
+import com.pig4cloud.pig.admin.api.service.PublicParamLookup;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
 import com.pig4cloud.pig.common.core.util.SpringContextHolder;
 import lombok.experimental.UtilityClass;
@@ -50,8 +50,8 @@ public class ParamResolver {
 		}
 
 		if (!missedKeys.isEmpty()) {
-			RemoteParamService remoteParamService = SpringContextHolder.getBean(RemoteParamService.class);
-			Map<String, Object> fetched = remoteParamService.getByKeys(missedKeys.toArray(new String[0])).getData();
+			PublicParamLookup paramLookup = SpringContextHolder.getBean(PublicParamLookup.class);
+			Map<String, Object> fetched = paramLookup.getSysPublicParamsKeyToValue(missedKeys.toArray(String[]::new));
 			if (fetched != null) {
 				result.putAll(fetched);
 				if (cache != null) {
@@ -89,24 +89,8 @@ public class ParamResolver {
 			throw new IllegalArgumentException("参数不合法");
 		}
 
-		// 先查缓存
-		Cache cache = paramsCache();
-		if (cache != null) {
-			String cached = cache.get(key, String.class);
-			if (StrUtil.isNotBlank(cached)) {
-				return Convert.convert(clazz, cached);
-			}
-		}
-
-		// 缓存未命中，走 Feign
-		RemoteParamService remoteParamService = SpringContextHolder.getBean(RemoteParamService.class);
-		String result = remoteParamService.getByKey(key).getData();
-
-		// 非空结果写入缓存
-		if (cache != null && StrUtil.isNotBlank(result)) {
-			cache.put(key, result);
-		}
-
+		PublicParamLookup paramLookup = SpringContextHolder.getBean(PublicParamLookup.class);
+		String result = paramLookup.getSysPublicParamKeyToValue(key);
 		if (StrUtil.isNotBlank(result)) {
 			return Convert.convert(clazz, result);
 		}
