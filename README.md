@@ -36,16 +36,17 @@ pnpm dev
 
 准备 MySQL 8 和 Redis。在空的开发实例中导入 `db/pig.sql`。脚本会重建同名表，适用于初始化。Quartz 通过 JDBC 将调度数据存储在 MySQL 中。在表名区分大小写的系统上，初始化 MySQL 实例时使用 `lower_case_table_names=1`，使种子表和 Quartz 查询匹配。
 
-| 环境变量 | 默认值或用途 |
+后端默认启用 `dev`，开发配置直接写在 [application-dev.yml](pig-boot/src/main/resources/application-dev.yml)。生产部署时，将 [application-prod.yml](pig-boot/src/main/resources/application-prod.yml) 作为模板，在运行目录的 `config/application-prod.yml` 填写实际配置，并在启动命令中传入 `--spring.profiles.active=prod`。
+
+| YAML 配置项 | 默认值或用途 |
 | --- | --- |
-| `PIG_DB_HOST`、`PIG_DB_PORT`、`PIG_DB_NAME` | `127.0.0.1`、`3306`、`pig` |
-| `PIG_DB_USER`、`PIG_DB_PASSWORD` | `root`、空。按实例设置生产凭据 |
-| `PIG_DB_URL` | 覆盖完整的 JDBC 连接地址 |
-| `PIG_REDIS_HOST`、`PIG_REDIS_PORT`、`PIG_REDIS_DATABASE` | `127.0.0.1`、`6379`、`5` |
-| `PIG_REDIS_PASSWORD` | Redis 密码，默认空 |
-| `PIG_FILE_BASE_PATH` | 本地附件目录，默认 `./upload` |
-| `PIG_ENCODE_KEY` | 登录报文加密密钥，需与前端构建时的 `VITE_PWD_ENC_KEY` 一致 |
-| `PIG_JASYPT_PASSWORD` | 读取 `ENC(...)` 配置项的密码 |
+| `spring.datasource.druid.url` | MySQL JDBC 地址，默认连接 `127.0.0.1:3306/pig` |
+| `spring.datasource.druid.username`、`spring.datasource.druid.password` | `root`、空字符串 |
+| `spring.data.redis.host`、`spring.data.redis.port`、`spring.data.redis.database` | `127.0.0.1`、`6379`、`5` |
+| `spring.data.redis.password` | Redis 密码，默认空字符串 |
+| `file.local.base-path` | 本地附件目录，默认 `./upload` |
+| `security.encode-key` | 登录报文加密密钥，需与前端构建时的 `VITE_PWD_ENC_KEY` 一致 |
+| `jasypt.encryptor.password` | 读取 `ENC(...)` 配置项的密码 |
 
 ## 默认登录账号
 
