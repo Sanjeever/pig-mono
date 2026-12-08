@@ -1,11 +1,10 @@
 package com.pig4cloud.pig.admin.controller;
 
 import com.pig4cloud.pig.admin.api.dto.RegisterUserDTO;
+import com.pig4cloud.pig.admin.api.service.PublicParamLookup;
 import com.pig4cloud.pig.admin.service.SysUserService;
 import com.pig4cloud.pig.common.core.util.R;
 import com.pig4cloud.pig.common.core.util.SpringContextHolder;
-import com.pig4cloud.pig.common.core.constant.CacheConstants;
-import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
 import org.springframework.beans.factory.support.DefaultListableBeanFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -15,11 +14,11 @@ import static org.mockito.Mockito.*;
 class SysRegisterControllerTests {
 
 	private void configureSwitch(String value) {
-		ConcurrentMapCacheManager cache = new ConcurrentMapCacheManager(CacheConstants.PARAMS_DETAILS);
-		cache.getCache(CacheConstants.PARAMS_DETAILS).put("SITE_RESET_PASSWORD", value);
-		cache.getCache(CacheConstants.PARAMS_DETAILS).put("SITE_REGISTER_ENABLE", value);
+		PublicParamLookup parameters = mock(PublicParamLookup.class);
+		when(parameters.getSysPublicParamKeyToValue("SITE_RESET_PASSWORD")).thenReturn(value);
+		when(parameters.getSysPublicParamKeyToValue("SITE_REGISTER_ENABLE")).thenReturn(value);
 		DefaultListableBeanFactory factory = new DefaultListableBeanFactory();
-		factory.registerSingleton("cacheManager", cache);
+		factory.registerSingleton("publicParamLookup", parameters);
 		new SpringContextHolder().postProcessBeanFactory(factory);
 	}
 
