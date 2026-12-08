@@ -60,7 +60,7 @@
             <artifactId>druid</artifactId>
             <optional>true</optional>
         </dependency>
-        <!--feign client-->
+        <!--UPMS 进程内服务接口-->
         <dependency>
             <groupId>com.pig4cloud</groupId>
             <artifactId>pig-upms-api</artifactId>

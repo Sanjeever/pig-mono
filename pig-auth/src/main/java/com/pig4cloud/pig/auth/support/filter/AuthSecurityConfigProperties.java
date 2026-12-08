@@ -16,11 +16,6 @@ import org.springframework.stereotype.Component;
 public class AuthSecurityConfigProperties {
 
 	/**
-	 * 是否是微服务架构
-	 */
-	private boolean isMicro;
-
-	/**
 	 * 认证中心解密登录前端密码的密钥。AES 使用 16 字节字符串，SM4 使用 32 位 HEX 字符串。
 	 */
 	private String encodeKey;

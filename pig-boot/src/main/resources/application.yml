@@ -9,23 +9,24 @@ spring:
   # 缓存相关配置
   cache:
     type: redis
+  data:
+    redis:
+      host: ${PIG_REDIS_HOST:127.0.0.1}
+      port: ${PIG_REDIS_PORT:6379}
+      database: ${PIG_REDIS_DATABASE:5}
+      password: ${PIG_REDIS_PASSWORD:}
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      username: ${PIG_DB_USER:root}
+      password: ${PIG_DB_PASSWORD:}
+      url: ${PIG_DB_URL:jdbc:mysql://${PIG_DB_HOST:127.0.0.1}:${PIG_DB_PORT:3306}/${PIG_DB_NAME:pig}?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowMultiQueries=true&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true}
   # 上传文件大小限制
   servlet:
     multipart:
       max-file-size: 100MB
       max-request-size: 100MB
-  cloud:
-    discovery:
-      enabled: false
-    nacos:
-      config.enabled: false
-      discovery.enabled: false
-    gateway:
-      server.webflux:
-        enabled: false
-        redis.enabled: false
-    sentinel.enabled: false
-    openfeign.okhttp.enabled: true
   freemarker: # freemarker 配置，授权码模式页面渲染使用
     suffix: .ftl
     template-loader-path: classpath:/templates/
@@ -34,13 +35,11 @@ spring:
     allow-bean-definition-overriding: true
   jackson:
     use-jackson2-defaults: true
-  profiles:
-    active: dev
 
 
 ## spring security 对外暴露接口设置
 security:
-  micro: false
+  encode-key: ${PIG_ENCODE_KEY:thanks,pig4cloud}
   oauth2:
     client:
       ignore-urls:
@@ -55,6 +54,19 @@ security:
         - /druid/**
         - /actuator/**
         - /code/**
+
+file:
+  type: local
+  local:
+    base-path: ${PIG_FILE_BASE_PATH:./upload}
+
+aj:
+  captcha:
+    water-mark: pig4cloud
+
+jasypt:
+  encryptor:
+    password: ${PIG_JASYPT_PASSWORD:pig}
 
 #--------------如下配置尽量不要变动-------------
 management.endpoints.access.default: none # 默认所有端点都不允许访问

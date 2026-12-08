@@ -9,7 +9,7 @@ import com.pig4cloud.pig.common.security.util.ScopeException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
@@ -177,7 +177,7 @@ public abstract class OAuth2ResourceOwnerBaseAuthenticationProvider<T extends OA
 	 * @return OAuth2访问令牌认证令牌
 	 * @throws OAuth2AuthenticationException 令牌生成失败时抛出异常
 	 */
-	@NotNull
+	@NonNull
 	private OAuth2AccessTokenAuthenticationToken generatAuthenticationToken(T resouceOwnerBaseAuthentication,
 			OAuth2ClientAuthenticationToken clientPrincipal, RegisteredClient registeredClient,
 			Set<String> authorizedScopes, Authentication usernamePasswordAuthentication) {

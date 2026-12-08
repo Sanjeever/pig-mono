@@ -49,11 +49,6 @@
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-spring</artifactId>
         </dependency>
-        <!--feign 工具类-->
-        <dependency>
-            <groupId>com.pig4cloud</groupId>
-            <artifactId>pig-common-feign</artifactId>
-        </dependency>
         <!-- excel 导入导出 -->
         <dependency>
             <groupId>com.pig4cloud</groupId>

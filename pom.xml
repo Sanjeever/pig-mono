@@ -26,6 +26,7 @@
     <artifactId>pig</artifactId>
     <version>4.2.0</version>
     <name>${project.artifactId}</name>
+    <description>A modular monolith distribution of PIG, combining the Spring Boot backend and Vue admin frontend in a single repository.</description>
     <packaging>pom</packaging>
     <organization>
         <name>pig4cloud</name>
@@ -35,30 +36,18 @@
     <properties>
         <skipTests>true</skipTests>
         <spring-boot.version>4.2.0</spring-boot.version>
-        <spring-cloud.version>2026.0.0</spring-cloud.version>
-        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <spring-boot-admin.version>4.1.5</spring-boot-admin.version>
         <maven.compiler.version>3.14.1</maven.compiler.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <spring.checkstyle.version>0.0.48</spring.checkstyle.version>
         <git.commit.version>10.0.1</git.commit.version>
         <lombok.version>1.18.48</lombok.version>
-        <swagger.fox.version>3.0.0</swagger.fox.version>
         <knife4j.version>3.0.5</knife4j.version>
         <jasypt.version>4.0.4</jasypt.version>
         <ttl.version>2.12.6</ttl.version>
         <aws.sdk.version>2.55.16</aws.sdk.version>
-        <docker.registry>registry.cn-hangzhou.aliyuncs.com</docker.registry>
-        <docker.host>http://127.0.0.1:2375</docker.host>
-        <docker.namespace>pigcloudx</docker.namespace>
-        <docker.username>佩小格科技</docker.username>
-        <docker.password>qq123456</docker.password>
-        <docker.plugin.version>0.33.0</docker.plugin.version>
-        <!--  默认忽略docker构建 -->
-        <docker.skip>false</docker.skip>
     </properties>
 
     <dependencies>
@@ -72,12 +61,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
-        </dependency>
-        <!--监控客户端-->
-        <dependency>
-            <groupId>de.codecentric</groupId>
-            <artifactId>spring-boot-admin-starter-client</artifactId>
-            <version>${spring-boot-admin.version}</version>
         </dependency>
         <!--Lombok-->
         <dependency>
@@ -94,12 +77,11 @@
     </dependencies>
 
     <modules>
-        <module>pig-register</module>
-        <module>pig-gateway</module>
         <module>pig-auth</module>
         <module>pig-upms</module>
         <module>pig-common</module>
         <module>pig-visual</module>
+        <module>pig-boot</module>
     </modules>
 
     <dependencyManagement>
@@ -127,34 +109,6 @@
                 <version>${spring-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
-            </dependency>
-            <!--spring cloud 公共版本定义-->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>${spring-cloud.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <!--spring cloud alibaba-->
-            <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
-                <version>${spring-cloud-alibaba.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <!--  适配 spring cloud alibaba 2023 临时之举 -->
-            <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-                <version>${spring-cloud-alibaba.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <artifactId>logback-adapter</artifactId>
-                        <groupId>com.alibaba.nacos</groupId>
-                    </exclusion>
-                </exclusions>
             </dependency>
             <!--web 模块-->
             <dependency>
@@ -193,30 +147,6 @@
                             </goals>
                         </execution>
                     </executions>
-                </plugin>
-                <!--maven  docker 打包插件 -->
-                <plugin>
-                    <groupId>io.fabric8</groupId>
-                    <artifactId>docker-maven-plugin</artifactId>
-                    <version>${docker.plugin.version}</version>
-                    <configuration>
-                        <dockerHost>${docker.host}</dockerHost>
-                        <registry>${docker.registry}</registry>
-                        <authConfig>
-                            <push>
-                                <username>${docker.username}</username>
-                                <password>${docker.password}</password>
-                            </push>
-                        </authConfig>
-                        <images>
-                            <image>
-                                <name>${docker.registry}/${docker.namespace}/${project.name}:${project.version}</name>
-                                <build>
-                                    <dockerFile>${project.basedir}/Dockerfile</dockerFile>
-                                </build>
-                            </image>
-                        </images>
-                    </configuration>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -275,49 +205,4 @@
         </plugins>
     </build>
 
-    <profiles>
-        <!-- JDK 25+ 避免 Sentinel BOM 引入不兼容的旧版 Byte Buddy -->
-        <profile>
-            <id>jdk25-byte-buddy</id>
-            <activation>
-                <jdk>[25,)</jdk>
-            </activation>
-            <properties>
-                <byte-buddy.version>1.18.17</byte-buddy.version>
-            </properties>
-            <dependencyManagement>
-                <dependencies>
-                    <dependency>
-                        <groupId>net.bytebuddy</groupId>
-                        <artifactId>byte-buddy</artifactId>
-                        <version>${byte-buddy.version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>net.bytebuddy</groupId>
-                        <artifactId>byte-buddy-agent</artifactId>
-                        <version>${byte-buddy.version}</version>
-                    </dependency>
-                </dependencies>
-            </dependencyManagement>
-        </profile>
-        <profile>
-            <id>cloud</id>
-            <properties>
-                <!-- 环境标识，需要与配置文件的名称相对应 -->
-                <profiles.active>dev</profiles.active>
-                <nacos.username>nacos</nacos.username>
-                <nacos.password>nacos</nacos.password>
-            </properties>
-            <activation>
-                <!-- 默认环境 -->
-                <activeByDefault>true</activeByDefault>
-            </activation>
-        </profile>
-        <profile>
-            <id>boot</id>
-            <modules>
-                <module>pig-boot</module>
-            </modules>
-        </profile>
-    </profiles>
 </project>

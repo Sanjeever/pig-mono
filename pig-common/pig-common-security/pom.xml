@@ -66,11 +66,6 @@
             <artifactId>captcha</artifactId>
             <optional>true</optional>
         </dependency>
-        <!--feign-->
-        <dependency>
-            <groupId>io.github.openfeign</groupId>
-            <artifactId>feign-core</artifactId>
-        </dependency>
         <!--aop-->
         <dependency>
             <groupId>org.aspectj</groupId>
@@ -81,7 +76,7 @@
             <groupId>org.springframework.data</groupId>
             <artifactId>spring-data-redis</artifactId>
         </dependency>
-        <!--upms fegin 调用相关工具类-->
+        <!--UPMS 进程内服务接口-->
         <dependency>
             <groupId>com.pig4cloud</groupId>
             <artifactId>pig-upms-api</artifactId>

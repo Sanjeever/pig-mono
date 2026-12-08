@@ -33,16 +33,6 @@
     <description>pig 通用用户权限管理系统业务处理模块</description>
 
     <dependencies>
-        <!--注册中心客户端-->
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-        </dependency>
-        <!--配置中心客户端-->
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
-        </dependency>
         <!-- mysql -->
         <dependency>
             <groupId>com.mysql</groupId>
@@ -107,11 +97,6 @@
             <groupId>com.pig4cloud</groupId>
             <artifactId>pig-common-xss</artifactId>
         </dependency>
-        <!--sentinel 依赖-->
-        <dependency>
-            <groupId>com.pig4cloud</groupId>
-            <artifactId>pig-common-sentinel</artifactId>
-        </dependency>
         <!-- 滑块验证码依赖 -->
         <dependency>
             <groupId>com.anji-plus</groupId>
@@ -172,40 +157,6 @@
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
     </dependencies>
-
-    <profiles>
-        <profile>
-            <id>cloud</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.springframework.boot</groupId>
-                        <artifactId>spring-boot-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <goals>
-                                    <goal>repackage</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>io.fabric8</groupId>
-                        <artifactId>docker-maven-plugin</artifactId>
-                        <configuration>
-                            <skip>false</skip>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>boot</id>
-        </profile>
-    </profiles>
 
     <build>
         <resources>

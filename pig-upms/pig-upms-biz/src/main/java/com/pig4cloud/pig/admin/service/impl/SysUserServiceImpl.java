@@ -525,9 +525,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 	@Override
 	@Transactional(rollbackFor = Exception.class)
 	public R<Boolean> registerUser(RegisterUserDTO userDto) {
-		String feignHeader = WebUtils.getRequest().getHeader(SecurityConstants.FROM);
+		String fromHeader = WebUtils.getRequest().getHeader(SecurityConstants.FROM);
 		// 外部注册校验短信验证码,对 AI 的内部注册跳过验证码处理
-		if (!SecurityConstants.FROM_IN.equals(feignHeader)) {
+		if (!SecurityConstants.FROM_IN.equals(fromHeader)) {
 			if (StrUtil.isBlank(userDto.getCode())) {
 				return R.failed(MsgUtils.getMessage(UpmsErrorCodes.SYS_PARAM_ILLEGAL));
 			}
