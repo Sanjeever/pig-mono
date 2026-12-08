@@ -209,7 +209,7 @@ const imgSrc = ref('');
  */
 const getVerifyImageCode = () => {
 	state.ruleForm.randomStr = generateUUID();
-	imgSrc.value = `${baseURL}${import.meta.env.VITE_IS_MICRO == 'false' ? '/admin' : '/auth'}/code/image?randomStr=${
+	imgSrc.value = `/admin/code/image?randomStr=${
 		state.ruleForm.randomStr
 	}`;
 };

@@ -72,7 +72,7 @@ export const login = (data: any) => {
 	const encPassword = encryptPassword(data.password);
 	const { username, randomStr, code, grant_type, scope } = data;
 	return request({
-		url: '/auth/oauth2/token',
+		url: '/admin/oauth2/token',
 		method: 'post',
 		params: { username, randomStr, code, grant_type, scope },
 		data: { password: encPassword },
@@ -91,7 +91,7 @@ export const loginByMobile = (mobile: any, code: any) => {
 	const basicAuth = getBasicAuth(OAuth2ClientType.MOBILE);
 
 	return request({
-		url: '/auth/oauth2/token',
+		url: '/admin/oauth2/token',
 		headers: {
 			skipToken: true,
 			Authorization: basicAuth,
@@ -108,7 +108,7 @@ export const loginBySocial = (state: SocialLoginEnum, code: string) => {
 	const basicAuth = getBasicAuth(OAuth2ClientType.SOCIAL);
 
 	return request({
-		url: '/auth/oauth2/token',
+		url: '/admin/oauth2/token',
 		headers: {
 			skipToken: true,
 			Authorization: basicAuth,
@@ -142,7 +142,7 @@ export const refreshTokenApi = (refresh_token: string) => {
 	const basicAuth = Session.get('basicAuth');
 
 	return request({
-		url: '/auth/oauth2/token',
+		url: '/admin/oauth2/token',
 		headers: {
 			skipToken: true,
 			Authorization: basicAuth,
@@ -164,7 +164,7 @@ export const checkToken = async (): Promise<boolean> => {
 	try {
 		const basicAuth = Session.get('basicAuth');
 		const response = await request({
-			url: '/auth/token/check_token',
+			url: '/admin/token/check_token',
 			headers: {
 				skipToken: true,
 				Authorization: basicAuth,
@@ -217,7 +217,7 @@ export const getUserInfo = () => {
 
 export const logout = () => {
 	return request({
-		url: '/auth/token/logout',
+		url: '/admin/token/logout',
 		method: 'delete',
 	});
 };

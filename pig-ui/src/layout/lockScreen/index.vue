@@ -33,7 +33,7 @@
 					<div class="m-auto text-center">
 						<!-- 头像 -->
 						<div class="mx-auto size-[180px]">
-							<img v-if="formData.avatar" :src="baseURL + formData.avatar" class="rounded-full size-full" />
+							<img v-if="formData.avatar" :src="formData.avatar" class="rounded-full size-full" />
 							<NameAvatar v-else :name="formData.username" :size="180" />
 						</div>
 						<!-- 用户名 -->

@@ -4,7 +4,7 @@ export type DatasourceParserPlugins = Record<string, boolean>;
 
 export function fetchList(query?: Object) {
 	return request({
-		url: '/gen/dsconf/page',
+		url: '/admin/dsconf/page',
 		method: 'get',
 		params: query,
 	});
@@ -12,7 +12,7 @@ export function fetchList(query?: Object) {
 
 export function list(query?: Object) {
 	return request({
-		url: '/gen/dsconf/list',
+		url: '/admin/dsconf/list',
 		method: 'get',
 		params: query,
 	});
@@ -21,14 +21,14 @@ export function list(query?: Object) {
 
 export function getParserPlugins() {
 	return request({
-		url: '/gen/dsconf/parser-plugins',
+		url: '/admin/dsconf/parser-plugins',
 		method: 'get',
 	});
 }
 
 export function addObj(obj?: Object) {
 	return request({
-		url: '/gen/dsconf',
+		url: '/admin/dsconf',
 		method: 'post',
 		data: obj,
 	});
@@ -36,14 +36,14 @@ export function addObj(obj?: Object) {
 
 export function getObj(id?: string) {
 	return request({
-		url: '/gen/dsconf/' + id,
+		url: '/admin/dsconf/' + id,
 		method: 'get',
 	});
 }
 
 export function delObj(ids?: Object) {
 	return request({
-		url: '/gen/dsconf',
+		url: '/admin/dsconf',
 		method: 'delete',
 		data: ids,
 	});
@@ -51,7 +51,7 @@ export function delObj(ids?: Object) {
 
 export function putObj(obj?: Object) {
 	return request({
-		url: '/gen/dsconf',
+		url: '/admin/dsconf',
 		method: 'put',
 		data: obj,
 	});

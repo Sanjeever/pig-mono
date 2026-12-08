@@ -2,7 +2,6 @@
 node_modules
 /dist
 dist.zip
-docker/dist
 
 
 # local env files
@@ -27,7 +26,6 @@ pnpm-debug.log*
 # lock
 package-lock.json
 yarn.lock
-pnpm-lock.yaml
 
 # cursor review
 final_review_gate.py

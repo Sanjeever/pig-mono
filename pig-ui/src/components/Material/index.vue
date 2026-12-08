@@ -451,7 +451,7 @@ watch(
  * @returns {string} 文件完整URL
  */
 const getFileUri = (item: any) => {
-  return `${baseURL}/admin/sys-file/oss/file?fileName=${item.fileName}`;
+  return `/admin/sys-file/oss/file?fileName=${item.fileName}`;
 };
 
 onMounted(() => {

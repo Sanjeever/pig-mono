@@ -138,13 +138,13 @@ const uploadList = ref<FileItem[]>([]);
 const imgViewVisible = ref(false);
 const imageUpload = ref<UploadInstance | null>(null);
 const loadingInstance = ref<ReturnType<typeof ElLoading.service> | null>(null);
-const uploadImgUrl = computed(() => baseURL + props.action);
+const uploadImgUrl = computed(() => props.action);
 const fileList = ref<FileItem[]>([]);
-// 用于显示的文件列表，动态拼接 baseURL
+// 用于显示的文件列表
 const displayFileList = computed(() => {
 	return fileList.value.map((item) => ({
 		...item,
-		url: item.url.includes('http') ? item.url : baseURL + item.url,
+		url: item.url,
 	}));
 });
 const previewImageList = ref<string[]>([]);

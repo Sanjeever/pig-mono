@@ -5,6 +5,5 @@ declare module '@vue/runtime-core' {
 		dateTimeStr: string;
 		dateStr: string;
 		timeStr: string;
-		baseURL: string;
 	}
 }

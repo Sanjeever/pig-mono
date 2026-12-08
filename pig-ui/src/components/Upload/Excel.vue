@@ -6,7 +6,7 @@
         :limit="1"
         accept=".xlsx, .xls"
         :headers="headers"
-        :action="baseURL + other.adaptationUrl(url)"
+        :action="url"
         :disabled="state.upload.isUploading"
         :on-progress="handleFileUploadProgress"
         :on-success="handleFileSuccess"
@@ -95,7 +95,7 @@ const state = reactive({
  */
 const downExcelTemp = async () => {
   try {
-    await other.downBlobFile(other.adaptationUrl(prop.tempUrl), {}, 'temp.xlsx');
+    await other.downBlobFile(prop.tempUrl, {}, 'temp.xlsx');
   } catch (error) {
     useMessage().error(t('uploadValidation.templateFailed'));
   }

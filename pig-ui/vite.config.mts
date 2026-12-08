@@ -1,5 +1,6 @@
 import vue from '@vitejs/plugin-vue';
-import path, { resolve } from 'path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig, loadEnv, type ConfigEnv } from 'vite';
 import vueSetupExtend from 'vite-plugin-vue-setup-extend';
 import AutoImport from 'unplugin-auto-import/vite';
@@ -33,19 +34,26 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 					'vue',
 					'vue-router',
 					'pinia',
-					{
-						'/@/utils/globalProperties': ['baseURL'],
-					},
 				],
 				dts: './auto-imports.d.ts', // 自动导入类型定义文件路径
 			}),
+			{
+				name: 'pig-distribution-notices',
+				apply: 'build',
+				generateBundle() {
+					for (const fileName of ['LICENSE', 'NOTICE']) {
+						const source = readFileSync(new URL(`../${fileName}`, import.meta.url));
+						this.emitFile({ type: 'asset', fileName, source });
+					}
+				},
+			},
 			viteCompression({
 				deleteOriginalAssets: false, // 压缩后是否删除原始文件
 			}),
 		],
 		root: process.cwd(), // 项目根目录
 		resolve: { alias }, // 路径别名配置
-		base: mode.command === 'serve' ? './' : env.VITE_PUBLIC_PATH,
+		base: mode.command === 'serve' ? '/' : './',
 		optimizeDeps: {
 			include: ['element-plus/es/locale/lang/zh-cn', 'element-plus/es/locale/lang/en'],
 		},
@@ -56,21 +64,16 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 			allowedHosts: true as const, // 允许外部访问
 			hmr: true, // 启用热更新
 			proxy: {
-				'/api': {
-					target: env.VITE_ADMIN_PROXY_PATH, // 目标服务器地址
-					ws: true, // 是否启用 WebSocket
-					changeOrigin: true, // 是否修改请求头中的 Origin 字段
-					rewrite: (path: string) => path.replace(/^\/api/, ''),
-				},
-				'^/ws/info/.*': {
-					target: env.VITE_ADMIN_PROXY_PATH, // 目标服务器地址
-					ws: true, // 是否启用 WebSocket
+				'^/admin(?:/|$)': {
+					target: env.VITE_BACKEND_URL,
+					ws: true,
 					changeOrigin: true,
 				},
 			},
 		},
 		build: {
 			outDir: 'dist', // 打包输出目录
+			license: { fileName: 'THIRD-PARTY-LICENSES.md' },
 			chunkSizeWarningLimit: 1500, // 代码分包阈值
 			assetsInlineLimit: 0, // 禁止资源内联，确保所有 SVG 生成独立文件
 			cssMinify: 'esbuild', // 避免 Lightning CSS 误判 Vue :deep() 选择器
@@ -83,7 +86,7 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 					drop_debugger: true, // 删除 debugger
 				},
 				format: {
-					comments: false, // 删除所有注释
+					comments: 'some', // 保留许可和版权注释
 				},
 			},
 			rolldownOptions: {

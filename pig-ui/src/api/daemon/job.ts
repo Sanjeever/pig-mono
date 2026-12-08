@@ -2,7 +2,7 @@ import request from '/@/utils/request';
 
 export function fetchList(query?: Object) {
 	return request({
-		url: '/job/sys-job/page',
+		url: '/admin/sys-job/page',
 		method: 'get',
 		params: query,
 	});
@@ -10,7 +10,7 @@ export function fetchList(query?: Object) {
 
 export function addObj(obj?: Object) {
 	return request({
-		url: '/job/sys-job',
+		url: '/admin/sys-job',
 		method: 'post',
 		data: obj,
 	});
@@ -18,21 +18,21 @@ export function addObj(obj?: Object) {
 
 export function getObj(id?: string) {
 	return request({
-		url: '/job/sys-job/' + id,
+		url: '/admin/sys-job/' + id,
 		method: 'get',
 	});
 }
 
 export function delObj(id?: string) {
 	return request({
-		url: '/job/sys-job/' + id,
+		url: '/admin/sys-job/' + id,
 		method: 'delete',
 	});
 }
 
 export function putObj(obj?: Object) {
 	return request({
-		url: '/job/sys-job',
+		url: '/admin/sys-job',
 		method: 'put',
 		data: obj,
 	});
@@ -40,28 +40,28 @@ export function putObj(obj?: Object) {
 
 export function startJobRa(jobId: string) {
 	return request({
-		url: '/job/sys-job/start-job/' + jobId,
+		url: '/admin/sys-job/start-job/' + jobId,
 		method: 'post',
 	});
 }
 
 export function runJobRa(jobId: string) {
 	return request({
-		url: '/job/sys-job/run-job/' + jobId,
+		url: '/admin/sys-job/run-job/' + jobId,
 		method: 'post',
 	});
 }
 
 export function shutDownJobRa(jobId: string) {
 	return request({
-		url: '/job/sys-job/shutdown-job/' + jobId,
+		url: '/admin/sys-job/shutdown-job/' + jobId,
 		method: 'post',
 	});
 }
 
 export function validateJob(rule: any, value: any, callback: any, form: any) {
 	request({
-		url: '/job/sys-job/validate',
+		url: '/admin/sys-job/validate',
 		method: 'get',
 		params: Object.assign(form, { field: rule.field }),
 	}).then(({ data }) => {

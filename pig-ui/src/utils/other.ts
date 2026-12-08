@@ -380,9 +380,6 @@ const other = {
     getQueryString: (url: string, paraName: string) => {
         return getQueryString(url, paraName);
     },
-    adaptationUrl: (url?: string) => {
-        return adaptationUrl(url);
-    },
     resolveAllEunuchNodeId: (json: any[], idArr: any[], temp: any[] = []) => {
         return resolveAllEunuchNodeId(json, idArr, temp);
     },
@@ -489,24 +486,6 @@ const resolveAllEunuchNodeId = (json: any[], idArr: any[], temp: any[] = []) => 
 export function toUnderline(str: string) {
     return str.replace(/([A-Z])/g, '_$1').toLowerCase();
 }
-
-/**
- * 自动适配不同的后端架构
- * 1. 例如 /act/oa/task ,在微服务架构保持不变,在单体架构编程 /admin/oa/task
- * 2. 特殊 /gen/xxx ,在微服务架构、单体架构编程 都需保持不变
- *
- * @param originUrl 原始路径
- */
-const adaptationUrl = (originUrl?: string) => {
-    // 微服务架构 不做路径转换,为空不做路径转换
-    const isMicro = import.meta.env.VITE_IS_MICRO;
-    if (validateNull(isMicro) || isMicro === 'true') {
-        return originUrl;
-    }
-
-    // 转为 /admin 路由前缀的请求
-    return `/admin/${originUrl?.split('/').splice(2).join('/')}`;
-};
 
 /**
  * @description 获取不重复的id

@@ -7,7 +7,6 @@ declare module 'vue' {
 		dateTimeStr: typeof dateTimeStr;
 		dateStr: typeof dateStr;
 		timeStr: typeof timeStr;
-		baseURL: string;
 	}
 }
 

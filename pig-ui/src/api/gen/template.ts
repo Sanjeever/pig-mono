@@ -2,7 +2,7 @@ import request from '/@/utils/request';
 
 export function fetchList(query?: Object) {
 	return request({
-		url: '/gen/template/page',
+		url: '/admin/template/page',
 		method: 'get',
 		params: query,
 	});
@@ -10,28 +10,28 @@ export function fetchList(query?: Object) {
 
 export function list() {
 	return request({
-		url: '/gen/template/list',
+		url: '/admin/template/list',
 		method: 'get',
 	});
 }
 
 export function online() {
 	return request({
-		url: '/gen/template/online',
+		url: '/admin/template/online',
 		method: 'get',
 	});
 }
 
 export function checkVersion() {
 	return request({
-		url: '/gen/template/checkVersion',
+		url: '/admin/template/checkVersion',
 		method: 'get',
 	});
 }
 
 export function addObj(obj?: Object) {
 	return request({
-		url: '/gen/template',
+		url: '/admin/template',
 		method: 'post',
 		data: obj,
 	});
@@ -39,14 +39,14 @@ export function addObj(obj?: Object) {
 
 export function getObj(id?: string) {
 	return request({
-		url: '/gen/template/' + id,
+		url: '/admin/template/' + id,
 		method: 'get',
 	});
 }
 
 export function delObjs(ids?: Object) {
 	return request({
-		url: '/gen/template',
+		url: '/admin/template',
 		method: 'delete',
 		data: ids,
 	});
@@ -54,7 +54,7 @@ export function delObjs(ids?: Object) {
 
 export function putObj(obj?: Object) {
 	return request({
-		url: '/gen/template',
+		url: '/admin/template',
 		method: 'put',
 		data: obj,
 	});

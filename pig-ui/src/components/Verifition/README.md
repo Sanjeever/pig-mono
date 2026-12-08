@@ -47,12 +47,7 @@
 
 ## 后端接口约定
 
-数学验证码图片地址由 `MathCaptcha.vue` 根据前端运行模式自动拼接：
-
-| 模式 | `VITE_IS_MICRO` | 图片地址前缀 |
-| --- | --- | --- |
-| 微服务 | 非 `false` | `/auth/code/image` |
-| 单体 | `false` | `/admin/code/image` |
+`MathCaptcha.vue` 从 `/admin/code/image` 加载数学验证码图片。
 
 `MathCaptcha.vue` 和 `Verify.vue` 成功后统一返回：
 

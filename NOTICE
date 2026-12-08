@@ -1,0 +1,37 @@
+PIG Modular Monolith Distribution
+
+This distribution contains software from the PIG and PIG UI projects.
+
+PIG backend (4.2.0)
+https://github.com/pig-mesh/pig/tree/0d57d08ff047ee7ec2c224f6e5702c23851949c7
+
+PIG UI frontend (4.2.0)
+https://github.com/pig-mesh/pig-ui/tree/ecdb12baaf81cbcd0ff68164ee0b1adbb5434f52
+
+Copyright (c) 2020 pig4cloud Authors. All Rights Reserved.
+Copyright (c) 2018-2026, lengleng. All rights reserved.
+The source retains the original copyright and redistribution notices.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+Redistributions of source code must retain the above copyright notice,
+this list of conditions and the following disclaimer.
+Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+Neither the name of the pig4cloud.com developer nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+Author: lengleng (wangiegie@gmail.com)
+
+This distribution modifies the backend build, service integration, and application
+configuration for a single Spring Boot process. It adapts the frontend paths and
+packaging to run either with the backend or from a separate static site.
+
+The frontend contains Waves, Copyright 2014 Alfiana E. Sibuea and other
+contributors, released under the MIT license. It also includes Font Awesome 4.7.0
+by Dave Gandy, whose code is MIT-licensed and whose fonts are under the SIL Open
+Font License 1.1. See https://fontawesome.com/v4/license/.
+The license texts for Waves and Font Awesome appear under assets/licenses/.
+Bundled frontend dependency licenses are listed in THIRD-PARTY-LICENSES.md.

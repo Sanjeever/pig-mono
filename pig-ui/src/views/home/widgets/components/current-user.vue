@@ -11,7 +11,7 @@ export default dashboardWidgets["current-user"];
 				<img
 					v-if="userData.avatar && !avatarError"
 					class="object-cover w-16 h-16 transition-transform duration-200 rounded-full shadow-md shadow-black/5 dark:shadow-black/20 ring-2 ring-white dark:ring-gray-700 group-hover:scale-105"
-					:src="baseURL + userData.avatar"
+					:src="userData.avatar"
 					alt="Avatar"
 					@error="avatarError = true"
 				/>

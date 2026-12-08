@@ -78,10 +78,10 @@ const headers = computed(() => {
 const uploadAttr = reactive({
 	fieldName: 'file',
 	maxFileSize: 10 * 1024 * 1024, // 10M
-	server: baseURL + props.uploadFileUrl,
+	server: props.uploadFileUrl,
 	headers: headers,
 	customInsert(res, insertFn) {
-		insertFn(baseURL + res.data.url);
+		insertFn(res.data.url);
 	},
 });
 

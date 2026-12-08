@@ -2,7 +2,7 @@ import request from "/@/utils/request"
 
 export function fetchList(query?: Object) {
   return request({
-    url: '/gen/create-table/page',
+    url: '/admin/create-table/page',
     method: 'get',
     params: query
   })
@@ -10,7 +10,7 @@ export function fetchList(query?: Object) {
 
 export function addObj(obj?: Object) {
   return request({
-    url: '/gen/create-table',
+    url: '/admin/create-table',
     method: 'post',
     data: obj
   })
@@ -19,7 +19,7 @@ export function addObj(obj?: Object) {
 
 export function getObj(id: any) {
   return request({
-    url: '/gen/create-table/' + id,
+    url: '/admin/create-table/' + id,
     method: 'get'
   })
 }
@@ -27,7 +27,7 @@ export function getObj(id: any) {
 
 export function delObjs(ids?: Object) {
   return request({
-    url: '/gen/create-table',
+    url: '/admin/create-table',
     method: 'delete',
     data: ids
   })

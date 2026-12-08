@@ -101,13 +101,13 @@ const uploadList = ref<Array<{ name: string; url: string }>>([]);
 const imgViewVisible = ref(false);
 const imageUpload = ref<any>(null);
 const loadingInstance = ref<ReturnType<typeof ElLoading.service> | null>(null);
-const uploadImgUrl = computed(() => baseURL + props.action);
+const uploadImgUrl = computed(() => props.action);
 const fileList = ref<Array<{ name: string; url: string }>>([]);
-// 用于显示的文件列表，动态拼接 baseURL
+// 用于显示的文件列表
 const displayFileList = computed(() => {
 	return fileList.value.map((item) => ({
 		...item,
-		url: item.url.includes('http') ? item.url : baseURL + item.url,
+		url: item.url,
 	}));
 });
 const previewImageList = ref<string[]>([]);
@@ -223,7 +223,6 @@ const uploadPastedFile = async (file: File) => {
 		});
 
 		if (response.data.code === 0) {
-			// 如果返回的是 OSS 地址则不需要增加 baseURL
 			const newFile = {
 				name: response.data.data.fileName,
 				url: response.data.data.url,
@@ -287,7 +286,6 @@ const handleExceed = () => {
 // 上传成功回调
 const handleUploadSuccess = (res: any, file: any) => {
 	if (res.code === 0) {
-		// 如果返回的是 OSS 地址则不需要增加 baseURL
 		uploadList.value.push({ name: res.data.fileName, url: res.data.url });
 		uploadedSuccessfully();
 	} else {

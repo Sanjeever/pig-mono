@@ -2,7 +2,7 @@ import request from '/@/utils/request';
 
 export function fetchList(query?: Object) {
 	return request({
-		url: '/gen/table/page',
+		url: '/admin/table/page',
 		method: 'get',
 		params: query,
 	});
@@ -13,7 +13,7 @@ export function fetchList(query?: Object) {
 
 export function putObj(obj?: Object) {
 	return request({
-		url: '/gen/table',
+		url: '/admin/table',
 		method: 'put',
 		data: obj,
 	});
@@ -21,31 +21,31 @@ export function putObj(obj?: Object) {
 
 export const useSyncTableApi = (dsName: string, tableName: string, isBatch?: boolean) => {
 	return request({
-		url: '/gen/table/sync/' + dsName + '/' + tableName,
+		url: '/admin/table/sync/' + dsName + '/' + tableName,
 		method: 'get',
 		params: { isBatch: isBatch },
 	});
 };
 
 export const useTableApi = (dsName: string, tableName: string) => {
-	return request.get('/gen/table/' + dsName + '/' + tableName);
+	return request.get('/admin/table/' + dsName + '/' + tableName);
 };
 
 export const useListTableApi = (dsName: string) => {
-	return request.get('/gen/table/list/' + dsName);
+	return request.get('/admin/table/list/' + dsName);
 };
 
 export const useListTableColumnApi = (dsName: string, tableName: string) => {
-	return request.get('/gen/table/column/' + dsName + '/' + tableName);
+	return request.get('/admin/table/column/' + dsName + '/' + tableName);
 };
 
 export const useTableFieldSubmitApi = (dsName: string, tableName: string, fieldList: any) => {
-	return request.put('/gen/table/field/' + dsName + '/' + tableName, fieldList);
+	return request.put('/admin/table/field/' + dsName + '/' + tableName, fieldList);
 };
 
 export const useGeneratorCodeApi = (tableIds: any) => {
 	return request({
-		url: '/gen/generator/code',
+		url: '/admin/generator/code',
 		method: 'get',
 		params: { tableIds: tableIds },
 	});
@@ -53,7 +53,7 @@ export const useGeneratorCodeApi = (tableIds: any) => {
 
 export const checkGeneratorPath = (path: string) => {
 	return request({
-		url: '/gen/generator/check-path',
+		url: '/admin/generator/check-path',
 		method: 'get',
 		params: { path },
 	});
@@ -61,7 +61,7 @@ export const checkGeneratorPath = (path: string) => {
 
 export const useGeneratorPreviewApi = (tableId: any) => {
 	return request({
-		url: '/gen/generator/preview',
+		url: '/admin/generator/preview',
 		method: 'get',
 		params: { tableId: tableId },
 	});
@@ -76,7 +76,7 @@ export function fetchDictList() {
 
 export function groupList() {
 	return request({
-		url: '/gen/group/list',
+		url: '/admin/group/list',
 		method: 'get',
 	});
 }

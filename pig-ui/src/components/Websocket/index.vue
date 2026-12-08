@@ -15,7 +15,6 @@
 <script setup lang="ts" name="global-websocket">
 import { ElNotification } from 'element-plus';
 import { Session } from '/@/utils/storage';
-import other from '/@/utils/other';
 
 const emit = defineEmits(['rollback']);
 
@@ -55,7 +54,7 @@ onUnmounted(() => {
 const initWebSocket = () => {
 	const { host, protocol: pageProtocol } = window.location;
 	const protocol = pageProtocol === 'https:' ? 'wss' : 'ws';
-	const wsUri = `${protocol}://${host}${baseURL}${other.adaptationUrl(props.uri)}?access_token=${Session.getToken()}`;
+	const wsUri = `${protocol}://${host}${props.uri}?access_token=${Session.getToken()}`;
 
 	state.webSocket = new WebSocket(wsUri);
 	state.webSocket.onopen = onOpen;

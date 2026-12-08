@@ -37,10 +37,12 @@ const props = defineProps({
 });
 
 // 在线链接、本地引入地址前缀
-const linesString = ['https', 'http', '/src', '/assets', 'data:image', import.meta.env.VITE_PUBLIC_PATH];
+const linesString = ['http', '/', './', 'data:image'];
 
 // 获取 icon 图标名称
-const getIconName = computed(() => props.name);
+const getIconName = computed(() =>
+	props.name?.startsWith('/assets/') ? import.meta.env.BASE_URL + props.name.slice(1) : props.name
+);
 // 用于判断 element plus 自带 svg 图标的显示、隐藏
 const isShowIconSvg = computed(() => props.name?.startsWith('ele-'));
 // 用于判断在线链接、本地引入等图标显示、隐藏

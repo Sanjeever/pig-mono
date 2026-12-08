@@ -2,7 +2,7 @@ import request from '/@/utils/request';
 
 export function fetchList(query?: Object) {
 	return request({
-		url: '/gen/fieldtype/page',
+		url: '/admin/fieldtype/page',
 		method: 'get',
 		params: query,
 	});
@@ -10,7 +10,7 @@ export function fetchList(query?: Object) {
 
 export function list(query?: Object) {
 	return request({
-		url: '/gen/fieldtype/list',
+		url: '/admin/fieldtype/list',
 		method: 'get',
 		params: query,
 	});
@@ -18,7 +18,7 @@ export function list(query?: Object) {
 
 export function addObj(obj?: Object) {
 	return request({
-		url: '/gen/fieldtype',
+		url: '/admin/fieldtype',
 		method: 'post',
 		data: obj,
 	});
@@ -26,14 +26,14 @@ export function addObj(obj?: Object) {
 
 export function getObj(id?: string) {
 	return request({
-		url: '/gen/fieldtype/details/' + id,
+		url: '/admin/fieldtype/details/' + id,
 		method: 'get',
 	});
 }
 
 export function getObjDetails(obj?: object) {
 	return request({
-		url: '/gen/fieldtype/details',
+		url: '/admin/fieldtype/details',
 		method: 'get',
 		params: obj,
 	});
@@ -41,7 +41,7 @@ export function getObjDetails(obj?: object) {
 
 export function delObj(ids?: object) {
 	return request({
-		url: '/gen/fieldtype',
+		url: '/admin/fieldtype',
 		method: 'delete',
 		data: ids,
 	});
@@ -49,7 +49,7 @@ export function delObj(ids?: object) {
 
 export function putObj(obj?: Object) {
 	return request({
-		url: '/gen/fieldtype',
+		url: '/admin/fieldtype',
 		method: 'put',
 		data: obj,
 	});

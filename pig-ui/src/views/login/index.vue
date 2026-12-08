@@ -91,7 +91,7 @@ const router = useRouter();
 const loginType = ref(LoginTypeEnum.PASSWORD);
 const logoError = ref(false);
 const logoSrc = computed(() =>
-  siteConfig.value.logo ? baseURL + siteConfig.value.logo : logo
+  siteConfig.value.logo || logo
 );
 // 用户名
 const username = ref('');

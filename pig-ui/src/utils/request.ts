@@ -2,7 +2,6 @@ import axios, { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 
 import { Session } from '/@/utils/storage';
 import { useMessageBox } from '/@/hooks/message';
 import qs from 'qs';
-import other from './other';
 import { wrapEncryption, encryptRequestParams, decrypt } from './apiCrypto';
 
 // 常用header
@@ -16,7 +15,6 @@ export enum CommonHeaderEnum {
  * 创建并配置一个 Axios 实例对象
  */
 const service: AxiosInstance = axios.create({
-	baseURL,
 	timeout: Number(import.meta.env.VITE_REQUEST_TIMEOUT) || 50000, // 全局超时时间（可通过.env配置）
 	paramsSerializer: {
 		serialize: (params: any) => {
@@ -56,9 +54,6 @@ service.interceptors.request.use(
 		if (config.method === 'get' && config.params && !config.headers![CommonHeaderEnum.ENC_FLAG]) {
 			config.params = encryptRequestParams(config.params);
 		}
-
-		// 自动适配单体和微服务架构不同的URL
-		config.url = other.adaptationUrl(config.url);
 
 		// 处理完毕，返回config对象
 		return config;

@@ -24,5 +24,5 @@ import logo from '/@/assets/login/logo.svg';
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
 const { t } = useI18n();
-const qrCodeSrc = computed(() => (themeConfig.value.miniQr ? baseURL + themeConfig.value.miniQr : miniQr));
+const qrCodeSrc = computed(() => themeConfig.value.miniQr || miniQr);
 </script>

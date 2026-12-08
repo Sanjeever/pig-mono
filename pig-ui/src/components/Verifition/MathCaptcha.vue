@@ -43,7 +43,7 @@ const imgSrc = ref('');
 const refresh = (): void => {
 	randomStr.value = generateUUID();
 	code.value = '';
-	imgSrc.value = `${baseURL}${import.meta.env.VITE_IS_MICRO == 'false' ? '/admin' : '/auth'}/code/image?randomStr=${randomStr.value}`;
+	imgSrc.value = `/admin/code/image?randomStr=${randomStr.value}`;
 };
 
 const show = (): void => {

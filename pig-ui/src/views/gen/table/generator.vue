@@ -160,7 +160,6 @@ const props = defineProps({
 	},
 });
 
-const isMicro = import.meta.env.VITE_IS_MICRO;
 const route = useRoute();
 const loading = ref(false);
 const dataFormRef = ref();
@@ -473,9 +472,7 @@ const getTable = (dsName: string, tableName: string) => {
 			});
 		})
 		.then(() => {
-			if (isMicro === 'false') {
-				dataForm.syncRoute = '0';
-			}
+			dataForm.syncRoute = '0';
 		})
 		.finally(() => {
 			loading.value = false;

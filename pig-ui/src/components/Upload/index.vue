@@ -26,7 +26,7 @@
 		<el-upload
 			ref="fileUpload"
 			v-if="props.type === 'default' && !props.disabled"
-			:action="baseURL + other.adaptationUrl(props.uploadFileUrl)"
+			:action="props.uploadFileUrl"
 			:before-upload="handleBeforeUpload"
 			:file-list="fileList"
 			:headers="headers"
@@ -63,7 +63,7 @@
 		<el-upload
 			ref="fileUpload"
 			v-if="props.type === 'simple' && !props.disabled"
-			:action="baseURL + other.adaptationUrl(props.uploadFileUrl)"
+			:action="props.uploadFileUrl"
 			:before-upload="handleBeforeUpload"
 			:file-list="fileList"
 			:headers="headers"
