@@ -1,8 +1,6 @@
 package com.pig4cloud.pig.common.datasource.annotation;
 
-import com.alibaba.druid.spring.boot4.autoconfigure.DruidDataSourceAutoConfigure;
 import com.pig4cloud.pig.common.datasource.DynamicDataSourceAutoConfiguration;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Import;
 
 import java.lang.annotation.*;
@@ -17,7 +15,6 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
 @Inherited
-@EnableAutoConfiguration(exclude = { DruidDataSourceAutoConfigure.class })
 @Import(DynamicDataSourceAutoConfiguration.class)
 public @interface EnableDynamicDataSource {
 

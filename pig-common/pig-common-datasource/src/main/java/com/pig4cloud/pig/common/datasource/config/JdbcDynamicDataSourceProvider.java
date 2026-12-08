@@ -19,14 +19,15 @@ package com.pig4cloud.pig.common.datasource.config;
 
 import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
 import com.baomidou.dynamic.datasource.creator.DefaultDataSourceCreator;
-import com.baomidou.dynamic.datasource.creator.druid.DruidConfig;
 import com.baomidou.dynamic.datasource.provider.AbstractJdbcDataSourceProvider;
 import com.pig4cloud.pig.common.core.constant.enums.YesNoEnum;
 import com.pig4cloud.pig.common.datasource.support.DataSourceConstants;
 import com.pig4cloud.pig.common.datasource.util.DsConfTypeEnum;
 import com.pig4cloud.pig.common.datasource.util.DsTypeEnum;
+import com.zaxxer.hikari.HikariDataSource;
 import lombok.extern.slf4j.Slf4j;
 import org.jasypt.encryption.StringEncryptor;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
 
 import javax.sql.DataSource;
 import java.sql.PreparedStatement;
@@ -46,18 +47,17 @@ import java.util.Map;
 @Slf4j
 public class JdbcDynamicDataSourceProvider extends AbstractJdbcDataSourceProvider {
 
-	private static final String SQL_LOG_FILTER = "sqlLogFilter";
-
-	private final DruidDataSourceProperties properties;
+	private final DynamicDataSourceQueryProperties queryProperties;
 
 	private final StringEncryptor stringEncryptor;
 
 	public JdbcDynamicDataSourceProvider(DefaultDataSourceCreator defaultDataSourceCreator,
-			StringEncryptor stringEncryptor, DruidDataSourceProperties properties) {
+			StringEncryptor stringEncryptor, DataSourceProperties properties,
+			DynamicDataSourceQueryProperties queryProperties) {
 		super(defaultDataSourceCreator, properties.getDriverClassName(), properties.getUrl(), properties.getUsername(),
 				properties.getPassword());
 		this.stringEncryptor = stringEncryptor;
-		this.properties = properties;
+		this.queryProperties = queryProperties;
 	}
 
 	/**
@@ -67,7 +67,7 @@ public class JdbcDynamicDataSourceProvider extends AbstractJdbcDataSourceProvide
 	@Override
 	public Map<String, DataSource> loadDataSources() {
 		if (!isQueryDsEnabled()) {
-			log.debug("spring.datasource.druid.query-ds-enabled=false，已关闭数据库配置表加载");
+			log.debug("spring.datasource.dynamic.query-ds-enabled=false，已关闭数据库配置表加载");
 			return Collections.emptyMap();
 		}
 		return super.loadDataSources();
@@ -86,7 +86,7 @@ public class JdbcDynamicDataSourceProvider extends AbstractJdbcDataSourceProvide
 
 		try {
 			// 使用 PreparedStatement 防止 SQL 注入。
-			PreparedStatement pstmt = statement.getConnection().prepareStatement(properties.getQueryDsSql());
+			PreparedStatement pstmt = statement.getConnection().prepareStatement(queryProperties.getQueryDsSql());
 			pstmt.setString(1, YesNoEnum.NO.getCode()); // del_flag参数
 
 			ResultSet rs = pstmt.executeQuery();
@@ -115,13 +115,8 @@ public class JdbcDynamicDataSourceProvider extends AbstractJdbcDataSourceProvide
 					url = String.format(urlEnum.getUrl(), host, port, dsName);
 				}
 
-				// Druid Config
-				DruidConfig druidConfig = new DruidConfig();
-				druidConfig.setProxyFilters(SQL_LOG_FILTER);
-				druidConfig.setConnectionErrorRetryAttempts(5);
-				druidConfig.setBreakAfterAcquireFailure(true);
-				druidConfig.setValidationQuery(urlEnum.getValidationQuery());
-				property.setDruid(druidConfig);
+				property.setType(HikariDataSource.class);
+				property.getHikari().setConnectionTestQuery(urlEnum.getValidationQuery());
 				property.setUrl(url);
 
 				map.put(name, property);
@@ -144,7 +139,7 @@ public class JdbcDynamicDataSourceProvider extends AbstractJdbcDataSourceProvide
 	 * @return true 开启（默认）；仅显式配置为 false 时关闭
 	 */
 	boolean isQueryDsEnabled() {
-		return !Boolean.FALSE.equals(properties.getQueryDsEnabled());
+		return queryProperties.isQueryDsEnabled();
 	}
 
 }

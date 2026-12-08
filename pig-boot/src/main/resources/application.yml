@@ -11,6 +11,9 @@ spring:
   # 缓存相关配置
   cache:
     type: redis
+  datasource:
+    dynamic:
+      lazy: true
   # 上传文件大小限制
   servlet:
     multipart:
@@ -39,7 +42,6 @@ security:
         - /swagger-resources
         - /token/**
         - /error
-        - /druid/**
         - /actuator/**
         - /code/**
 
@@ -71,6 +73,3 @@ mybatis-plus:
     jdbc-type-for-null: 'null'
     call-setters-on-nulls: true
     shrink-whitespaces-in-sql: true
-# 查询以下前缀的表，不输出日志
-pig.mybatis.skip-table:
-  - QRTZ_  #quartz 定时任务的表

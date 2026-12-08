@@ -77,11 +77,11 @@ public class MybatisPlusConfiguration implements WebMvcConfigurer {
 
 	/**
 	 * SQL 日志格式化
-	 * @return DruidSqlLogFilter
+	 * @return MyBatis SQL 日志拦截器
 	 */
 	@Bean
-	public DruidSqlLogFilter sqlLogFilter(PigMybatisProperties properties) {
-		return new DruidSqlLogFilter(properties);
+	public MybatisSqlLogInterceptor mybatisSqlLogInterceptor(PigMybatisProperties properties) {
+		return new MybatisSqlLogInterceptor(properties);
 	}
 
 	/**

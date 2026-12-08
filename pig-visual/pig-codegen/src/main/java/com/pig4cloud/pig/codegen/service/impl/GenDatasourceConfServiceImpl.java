@@ -20,9 +20,8 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ClassUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
-import com.baomidou.dynamic.datasource.creator.DataSourceCreator;
 import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
-import com.baomidou.dynamic.datasource.creator.druid.DruidConfig;
+import com.baomidou.dynamic.datasource.creator.DefaultDataSourceCreator;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.pig4cloud.pig.codegen.entity.GenDatasourceConf;
 import com.pig4cloud.pig.codegen.mapper.GenDatasourceConfMapper;
@@ -31,6 +30,7 @@ import com.pig4cloud.pig.codegen.util.JdbcUrlSecurityValidator;
 import com.pig4cloud.pig.common.core.util.SpringContextHolder;
 import com.pig4cloud.pig.common.datasource.util.DsConfTypeEnum;
 import com.pig4cloud.pig.common.datasource.util.DsTypeEnum;
+import com.zaxxer.hikari.HikariDataSource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jasypt.encryption.StringEncryptor;
@@ -57,7 +57,7 @@ public class GenDatasourceConfServiceImpl extends ServiceImpl<GenDatasourceConfM
 
 	private final StringEncryptor stringEncryptor;
 
-	private final DataSourceCreator druidDataSourceCreator;
+	private final DefaultDataSourceCreator dataSourceCreator;
 
 	/**
 	 * 保存数据源并且加密
@@ -135,13 +135,11 @@ public class GenDatasourceConfServiceImpl extends ServiceImpl<GenDatasourceConfM
 		dataSourceProperty.setUrl(conf.getUrl());
 		dataSourceProperty.setUsername(conf.getUsername());
 		dataSourceProperty.setPassword(conf.getPassword());
+		dataSourceProperty.setType(HikariDataSource.class);
 
-		// 增加 ValidationQuery 参数
-		DruidConfig druidConfig = new DruidConfig();
 		DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
-		druidConfig.setValidationQuery(urlEnum.getValidationQuery());
-		dataSourceProperty.setDruid(druidConfig);
-		DataSource dataSource = druidDataSourceCreator.createDataSource(dataSourceProperty);
+		dataSourceProperty.getHikari().setConnectionTestQuery(urlEnum.getValidationQuery());
+		DataSource dataSource = dataSourceCreator.createDataSource(dataSourceProperty);
 
 		DynamicRoutingDataSource dynamicRoutingDataSource = SpringContextHolder.getBean(DynamicRoutingDataSource.class);
 		dynamicRoutingDataSource.addDataSource(dataSourceProperty.getPoolName(), dataSource);

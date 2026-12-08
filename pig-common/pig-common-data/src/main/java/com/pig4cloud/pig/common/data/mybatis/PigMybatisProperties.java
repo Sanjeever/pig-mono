@@ -17,7 +17,7 @@ import java.util.List;
 public class PigMybatisProperties {
 
 	/**
-	 * 是否打印可执行 sql
+	 * 是否记录 MyBatis SQL 语句
 	 */
 	private boolean showSql = true;
 

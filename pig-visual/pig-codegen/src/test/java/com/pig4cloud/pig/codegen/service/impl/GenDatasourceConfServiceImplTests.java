@@ -16,7 +16,7 @@
  */
 package com.pig4cloud.pig.codegen.service.impl;
 
-import com.baomidou.dynamic.datasource.creator.DataSourceCreator;
+import com.baomidou.dynamic.datasource.creator.DefaultDataSourceCreator;
 import com.pig4cloud.pig.codegen.entity.GenDatasourceConf;
 import com.pig4cloud.pig.codegen.util.JdbcUrlSecurityValidator;
 import com.pig4cloud.pig.common.core.exception.CheckedException;
@@ -41,7 +41,7 @@ class GenDatasourceConfServiceImplTests {
 			"ALLOWLOADLOCALINFILE=true", "allow%4CoadLocalInfile=true" })
 	void saveDsByEncShouldRejectUnsafeMysqlParametersBeforeConnecting(String query) {
 		GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
-				mock(DataSourceCreator.class));
+				mock(DefaultDataSourceCreator.class));
 		GenDatasourceConf conf = new GenDatasourceConf();
 		conf.setName("unsafe");
 		conf.setDsType("mysql");
@@ -58,7 +58,7 @@ class GenDatasourceConfServiceImplTests {
 	@ValueSource(strings = { "allowLoadLocalInfile=true", "allowUrlInLocalInfile=true", "allowLoadLocalInfileInPath=/",
 			"ALLOWLOADLOCALINFILE=true", "allow%4CoadLocalInfile=true" })
 	void addDynamicDataSourceShouldRejectUnsafeUrlBeforeCreatingDataSource(String query) {
-		DataSourceCreator dataSourceCreator = mock(DataSourceCreator.class);
+		DefaultDataSourceCreator dataSourceCreator = mock(DefaultDataSourceCreator.class);
 		GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
 				dataSourceCreator);
 		GenDatasourceConf conf = new GenDatasourceConf();

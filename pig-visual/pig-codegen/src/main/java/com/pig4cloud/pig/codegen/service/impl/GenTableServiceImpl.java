@@ -21,7 +21,6 @@ import cn.hutool.core.text.NamingCase;
 import cn.hutool.core.util.EnumUtil;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.druid.pool.DruidDataSource;
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
 import com.baomidou.dynamic.datasource.ds.ItemDataSource;
 import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
@@ -39,6 +38,7 @@ import com.pig4cloud.pig.codegen.service.GenTableColumnService;
 import com.pig4cloud.pig.codegen.service.GenTableService;
 import com.pig4cloud.pig.codegen.util.*;
 import com.pig4cloud.pig.common.core.util.SpringContextHolder;
+import com.zaxxer.hikari.HikariDataSource;
 import lombok.RequiredArgsConstructor;
 import org.anyline.metadata.Column;
 import org.anyline.metadata.Database;
@@ -50,6 +50,7 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.sql.DataSource;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -152,12 +153,13 @@ public class GenTableServiceImpl extends ServiceImpl<GenTableMapper, GenTable> i
 		DynamicDataSourceContextHolder.push(dsName);
 		CacheProxy.clear();
 		List<Table> tableList = ServiceProxy.metadata().tables().values().stream().toList();
-		if (dynamicRoutingDataSource.getDataSource(dsName) instanceof ItemDataSource itemDataSource) {
-			for (Table table : tableList) {
-				if (itemDataSource.getDataSource() instanceof DruidDataSource druidDataSource) {
-					table.setExtend(druidDataSource.getDbType());
-				}
-			}
+		DataSource dataSource = dynamicRoutingDataSource.getDataSource(dsName);
+		if (dataSource instanceof ItemDataSource itemDataSource) {
+			dataSource = itemDataSource.getRealDataSource();
+		}
+		if (dataSource instanceof HikariDataSource hikariDataSource) {
+			String dbType = StrUtil.subBetween(hikariDataSource.getJdbcUrl(), "jdbc:", ":");
+			tableList.forEach(table -> table.setExtend(dbType));
 		}
 		return tableList;
 	}

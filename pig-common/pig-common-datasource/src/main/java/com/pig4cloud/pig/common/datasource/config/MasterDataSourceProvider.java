@@ -17,12 +17,15 @@
 
 package com.pig4cloud.pig.common.datasource.config;
 
-import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
-import com.baomidou.dynamic.datasource.creator.DefaultDataSourceCreator;
-import com.baomidou.dynamic.datasource.provider.AbstractDataSourceProvider;
+import com.baomidou.dynamic.datasource.provider.DynamicDataSourceProvider;
+import com.zaxxer.hikari.HikariDataSource;
+import org.springframework.boot.context.properties.bind.Bindable;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
+import org.springframework.core.env.Environment;
+import org.springframework.util.StringUtils;
 
 import javax.sql.DataSource;
-import java.util.HashMap;
 import java.util.Map;
 
 import static com.pig4cloud.pig.common.datasource.support.DataSourceConstants.DS_MASTER;
@@ -31,21 +34,17 @@ import static com.pig4cloud.pig.common.datasource.support.DataSourceConstants.DS
  * @author lengleng
  * @date 2025/1/14
  * <p>
- * 保证原有的 druid 配置有效性，只需要增加其他扩展数据源即可
+ * 使用 Spring Boot 数据源配置创建主连接池。
  */
-public class MasterDataSourceProvider extends AbstractDataSourceProvider {
+public class MasterDataSourceProvider implements DynamicDataSourceProvider {
 
-	private static final String SQL_LOG_FILTER = "sqlLogFilter";
+	private final DataSourceProperties properties;
 
-	private final DruidDataSourceProperties properties;
+	private final Environment environment;
 
-	private final DefaultDataSourceCreator defaultDataSourceCreator;
-
-	public MasterDataSourceProvider(DefaultDataSourceCreator defaultDataSourceCreator,
-			DruidDataSourceProperties properties) {
-		super(defaultDataSourceCreator);
+	public MasterDataSourceProvider(DataSourceProperties properties, Environment environment) {
 		this.properties = properties;
-		this.defaultDataSourceCreator = defaultDataSourceCreator;
+		this.environment = environment;
 	}
 
 	/**
@@ -54,17 +53,12 @@ public class MasterDataSourceProvider extends AbstractDataSourceProvider {
 	 */
 	@Override
 	public Map<String, DataSource> loadDataSources() {
-		Map<String, DataSource> map = new HashMap<>();
-		// 添加默认主数据源
-		DataSourceProperty property = new DataSourceProperty();
-		property.setUsername(properties.getUsername());
-		property.setPassword(properties.getPassword());
-		property.setUrl(properties.getUrl());
-
-		properties.setProxyFilters(SQL_LOG_FILTER);
-		property.setDruid(properties);
-		map.put(DS_MASTER, defaultDataSourceCreator.createDataSource(property));
-		return map;
+		HikariDataSource dataSource = properties.initializeDataSourceBuilder().type(HikariDataSource.class).build();
+		if (StringUtils.hasText(properties.getName())) {
+			dataSource.setPoolName(properties.getName());
+		}
+		Binder.get(environment).bind("spring.datasource.hikari", Bindable.ofInstance(dataSource));
+		return Map.of(DS_MASTER, dataSource);
 	}
 
 }

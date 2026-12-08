@@ -40,8 +40,11 @@ pnpm dev
 
 | YAML 配置项 | 默认值或用途 |
 | --- | --- |
-| `spring.datasource.druid.url` | MySQL JDBC 地址，默认连接 `127.0.0.1:3306/pig` |
-| `spring.datasource.druid.username`、`spring.datasource.druid.password` | `root`、空字符串 |
+| `spring.datasource.url` | MySQL JDBC 地址，默认连接 `127.0.0.1:3306/pig` |
+| `spring.datasource.username`、`spring.datasource.password` | `root`、空字符串 |
+| `spring.datasource.hikari.*` | 主数据源连接池参数，默认使用 HikariCP 默认值 |
+| `spring.datasource.dynamic.query-ds-enabled` | 启动时加载代码生成器的扩展数据源，默认开启 |
+| `spring.datasource.dynamic.lazy` | 扩展数据源在首次使用时连接，默认开启 |
 | `spring.data.redis.host`、`spring.data.redis.port`、`spring.data.redis.database` | `127.0.0.1`、`6379`、`5` |
 | `spring.data.redis.password` | Redis 密码，默认空字符串 |
 | `file.local.base-path` | 本地附件目录，默认 `./upload` |

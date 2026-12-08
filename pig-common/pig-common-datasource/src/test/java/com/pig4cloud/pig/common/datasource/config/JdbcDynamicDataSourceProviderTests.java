@@ -3,6 +3,7 @@ package com.pig4cloud.pig.common.datasource.config;
 import com.baomidou.dynamic.datasource.creator.DefaultDataSourceCreator;
 import org.jasypt.encryption.StringEncryptor;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -16,7 +17,7 @@ class JdbcDynamicDataSourceProviderTests {
 
 	@Test
 	void enablesJdbcTableLoadingByDefault() {
-		DruidDataSourceProperties properties = druidProperties();
+		DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
 		JdbcDynamicDataSourceProvider provider = newProvider(properties);
 
 		assertThat(provider.isQueryDsEnabled()).isTrue();
@@ -24,7 +25,7 @@ class JdbcDynamicDataSourceProviderTests {
 
 	@Test
 	void skipsJdbcTableLoadingWhenDisabledExplicitly() {
-		DruidDataSourceProperties properties = druidProperties();
+		DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
 		properties.setQueryDsEnabled(false);
 
 		JdbcDynamicDataSourceProvider provider = newProvider(properties);
@@ -33,7 +34,7 @@ class JdbcDynamicDataSourceProviderTests {
 		assertThat(provider.isQueryDsEnabled()).isFalse();
 	}
 
-	private static JdbcDynamicDataSourceProvider newProvider(DruidDataSourceProperties properties) {
+	private static JdbcDynamicDataSourceProvider newProvider(DynamicDataSourceQueryProperties queryProperties) {
 		StringEncryptor stringEncryptor = new StringEncryptor() {
 			@Override
 			public String encrypt(String message) {
@@ -45,16 +46,8 @@ class JdbcDynamicDataSourceProviderTests {
 				return encryptedMessage;
 			}
 		};
-		return new JdbcDynamicDataSourceProvider(new DefaultDataSourceCreator(), stringEncryptor, properties);
-	}
-
-	private static DruidDataSourceProperties druidProperties() {
-		DruidDataSourceProperties properties = new DruidDataSourceProperties();
-		properties.setDriverClassName("not.exists.Driver");
-		properties.setUrl("jdbc:not-executed");
-		properties.setUsername("root");
-		properties.setPassword("root");
-		return properties;
+		return new JdbcDynamicDataSourceProvider(new DefaultDataSourceCreator(), stringEncryptor, new DataSourceProperties(),
+				queryProperties);
 	}
 
 }
