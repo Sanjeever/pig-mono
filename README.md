@@ -34,13 +34,13 @@ pnpm dev
 
 ## 运行依赖
 
-准备 MySQL 8 和 Redis。在空的开发实例中导入 `db/pig.sql`。脚本会重建同名表，适用于初始化。Quartz 通过 JDBC 将调度数据存储在 MySQL 中。在表名区分大小写的系统上，初始化 MySQL 实例时使用 `lower_case_table_names=1`，使种子表和 Quartz 查询匹配。
+准备 MySQL 8 和 Redis。在空的开发实例中导入 `db/pig_mono.sql`，创建 `pig_mono` 数据库并加载初始数据。Quartz 通过 JDBC 将调度数据存储在 MySQL 的小写 `qrtz_*` 表中。
 
 后端默认启用 `dev`，开发配置直接写在 [application-dev.yml](pig-boot/src/main/resources/application-dev.yml)。生产部署时，将 [application-prod.yml](pig-boot/src/main/resources/application-prod.yml) 作为模板，在运行目录的 `config/application-prod.yml` 填写实际配置，并在启动命令中传入 `--spring.profiles.active=prod`。
 
 | YAML 配置项 | 默认值或用途 |
 | --- | --- |
-| `spring.datasource.url` | MySQL JDBC 地址，默认连接 `127.0.0.1:3306/pig` |
+| `spring.datasource.url` | MySQL JDBC 地址，生产模板默认连接 `127.0.0.1:3306/pig_mono` |
 | `spring.datasource.username`、`spring.datasource.password` | `root`、空字符串 |
 | `spring.datasource.hikari.*` | 主数据源连接池参数，默认使用 HikariCP 默认值 |
 | `spring.datasource.dynamic.query-ds-enabled` | 启动时加载代码生成器的扩展数据源，默认开启 |
@@ -53,7 +53,7 @@ pnpm dev
 
 ## 默认登录账号
 
-首次导入 `db/pig.sql` 后，默认用户名为 `admin`，密码为 `123456`。
+首次导入 `db/pig_mono.sql` 后，默认用户名为 `admin`，密码为 `123456`。
 
 正式部署前请修改默认密码，配置数据库和 Redis 凭据，并更新 OAuth 客户端密钥。需要调整 OAuth 客户端时，同时设置前端构建使用的 `VITE_OAUTH2_*_CLIENT`。
 

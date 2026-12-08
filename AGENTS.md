@@ -6,7 +6,7 @@
 
 - `pig-auth` 负责 OAuth2、登录和令牌。 `pig-upms/pig-upms-api` 保存共享类型和进程内接口，`pig-upms/pig-upms-biz` 实现用户、权限及其他系统管理功能。
 - `pig-common` 保存公共代码。 `pig-visual/pig-codegen` 和 `pig-visual/pig-quartz` 分别负责代码生成和调度。
-- `pig-ui` 是 Vue 管理端。 `db/pig.sql` 包含业务表、种子数据和 Quartz 表。MySQL 与 Redis 独立运行。
+- `pig-ui` 是 Vue 管理端。 `db/pig_mono.sql` 包含业务表、种子数据和 Quartz 表。MySQL 与 Redis 独立运行。
 
 跨模块调用使用 Spring Bean 或已有应用事件。共享接口放在 API 模块，避免业务实现模块互相依赖。保持现有 REST 路径、OAuth2 协议、权限和存量数据格式。开源版范围沿用上游，包括用户权限、消息、文件、代码生成和定时任务。
 

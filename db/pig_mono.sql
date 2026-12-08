@@ -1,7 +1,7 @@
--- pig 业务数据库
-CREATE DATABASE IF NOT EXISTS `pig` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+-- pig_mono 业务数据库
+CREATE DATABASE IF NOT EXISTS `pig_mono` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
-USE `pig`;
+USE `pig_mono`;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -1307,7 +1307,7 @@ CREATE TABLE `qrtz_simple_triggers` (
                                         `repeat_interval` bigint NOT NULL,
                                         `times_triggered` bigint NOT NULL,
                                         PRIMARY KEY (`sched_name`,`trigger_name`,`trigger_group`) USING BTREE,
-                                        CONSTRAINT `QRTZ_SIMPLE_TRIGGERS_IBFK_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
+                                        CONSTRAINT `qrtz_simple_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- ----------------------------
@@ -1336,7 +1336,7 @@ CREATE TABLE `qrtz_simprop_triggers` (
                                          `bool_prop_1` varchar(1) CHARACTER SET utf8mb4  DEFAULT NULL,
                                          `bool_prop_2` varchar(1) CHARACTER SET utf8mb4  DEFAULT NULL,
                                          PRIMARY KEY (`sched_name`,`trigger_name`,`trigger_group`) USING BTREE,
-                                         CONSTRAINT `QRTZ_SIMPROP_TRIGGERS_IBFK_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
+                                         CONSTRAINT `qrtz_simprop_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- ----------------------------
