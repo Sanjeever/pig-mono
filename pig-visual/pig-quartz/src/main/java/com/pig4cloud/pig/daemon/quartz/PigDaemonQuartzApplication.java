@@ -11,7 +11,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  * @author frwcloud
  * @date 2019/01/23 定时任务模块
  */
-@EnableOpenApi("job")
+@EnableOpenApi
 @EnablePigFeignClients
 @EnablePigResourceServer
 @EnableDiscoveryClient

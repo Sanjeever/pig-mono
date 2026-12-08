@@ -15,13 +15,10 @@
  * Author: lengleng (wangiegie@gmail.com)
  */
 
-package com.pig4cloud.pig.common.sentinel.handle;
+package com.pig4cloud.pig.common.core.web;
 
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.csp.sentinel.Tracer;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pig4cloud.pig.common.core.util.R;
-import feign.FeignException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -48,7 +45,6 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
-import java.nio.ByteBuffer;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -56,7 +52,7 @@ import java.util.stream.Collectors;
 /**
  * 全局异常处理器
  * <p>
- * 适配 Spring Boot 4.0+/Spring Framework 7.0+，统一拦截 Web、参数校验、Feign、IO 等异常。
+ * 适配 Spring Boot 4.0+/Spring Framework 7.0+，统一拦截 Web、参数校验、IO 等异常。
  *
  * @author lengleng
  * @date 2026-05-18
@@ -67,11 +63,6 @@ import java.util.stream.Collectors;
 public class GlobalBizExceptionHandler {
 
 	/**
-	 * JSON 序列化工具，用于解析 Feign 透传的远端 R 响应体。
-	 */
-	private final ObjectMapper objectMapper = new ObjectMapper();
-
-	/**
 	 * 全局兜底异常
 	 * @param e 未被更具体处理器捕获的异常
 	 * @return 统一失败响应，消息来自异常本地化描述
@@ -80,8 +71,6 @@ public class GlobalBizExceptionHandler {
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	public R handleGlobalException(Exception e) {
 		log.error("全局异常信息 ex={}", e.getMessage(), e);
-		// 业务异常交由 sentinel 记录
-		Tracer.trace(e);
 		return R.failed(e.getLocalizedMessage());
 	}
 
@@ -122,31 +111,6 @@ public class GlobalBizExceptionHandler {
 	public R handleDataAccessException(DataAccessException exception) {
 		log.error("数据库调用异常 ex={}", exception.getMessage(), exception);
 		return R.failed("数据库调用异常，请联系管理员处理");
-	}
-
-	/**
-	 * Feign 远程调用异常，透传远端 R 响应体
-	 * @param e Feign 调用异常
-	 * @return 远端 R 响应体或本地统一失败响应
-	 */
-	@ExceptionHandler(FeignException.class)
-	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-	public R handleFeignException(FeignException e) {
-		log.error("Feign 调用异常 ex={}", e.getMessage(), e);
-		Tracer.trace(e);
-
-		if (e.responseBody().isPresent()) {
-			try {
-				ByteBuffer responseBody = e.responseBody().get();
-				byte[] body = new byte[responseBody.remaining()];
-				responseBody.get(body);
-				return objectMapper.readValue(body, R.class);
-			}
-			catch (Exception ex) {
-				log.warn("Feign 响应体反序列化失败 ex={}", ex.getMessage());
-			}
-		}
-		return R.failed(e.getLocalizedMessage());
 	}
 
 	/**

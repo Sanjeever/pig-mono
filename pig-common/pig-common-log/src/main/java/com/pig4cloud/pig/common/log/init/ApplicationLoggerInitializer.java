@@ -9,7 +9,7 @@ import org.springframework.core.env.ConfigurableEnvironment;
  * @author lengleng
  * @date 2019-05-22
  * <p>
- * 通过环境变量的形式注入 logging.file 自动维护 Spring Boot Admin Logger Viewer
+ * 根据应用名和日志目录设置日志文件
  */
 public class ApplicationLoggerInitializer implements EnvironmentPostProcessor, Ordered {
 
@@ -18,10 +18,7 @@ public class ApplicationLoggerInitializer implements EnvironmentPostProcessor, O
 		String appName = environment.getProperty("spring.application.name");
 		String logBase = environment.getProperty("LOGGING_PATH", "logs");
 
-		// spring boot admin 直接加载日志
 		System.setProperty("logging.file.name", String.format("%s/%s/debug.log", logBase, appName));
-		// 避免 sentinel 1.8.4+ 心跳日志过大
-		System.setProperty("csp.sentinel.log.level", "OFF");
 		// 避免各种依赖的地方组件造成 BeanPostProcessorChecker 警告
 		System.setProperty("logging.level.org.springframework.context.support.PostProcessorRegistrationDelegate",
 				"ERROR");

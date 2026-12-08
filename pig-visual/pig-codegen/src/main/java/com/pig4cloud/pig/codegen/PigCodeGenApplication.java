@@ -31,7 +31,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  */
 @EnableDynamicDataSource
 @EnablePigFeignClients
-@EnableOpenApi("gen")
+@EnableOpenApi
 @EnableDiscoveryClient
 @EnablePigResourceServer
 @SpringBootApplication

@@ -15,7 +15,7 @@
  * Author: lengleng (wangiegie@gmail.com)
  */
 
-package com.pig4cloud.pig.common.sentinel.handle;
+package com.pig4cloud.pig.common.core.web;
 
 import com.pig4cloud.pig.common.core.constant.CommonConstants;
 import java.sql.SQLException;

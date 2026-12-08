@@ -24,7 +24,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * @author lengleng 单体版本启动器，只需要运行此模块则整个系统启动
  */
-@EnableOpenApi(value = "admin", isMicro = false)
+@EnableOpenApi
 @EnablePigResourceServer
 @SpringBootApplication
 public class PigBootApplication {

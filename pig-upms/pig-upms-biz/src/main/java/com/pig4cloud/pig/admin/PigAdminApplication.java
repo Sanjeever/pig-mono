@@ -31,7 +31,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  * <p>
  * 用户统一管理系统
  */
-@EnableOpenApi("admin")
+@EnableOpenApi
 @EnablePigResourceServer
 @EnableDiscoveryClient
 @SpringBootApplication
