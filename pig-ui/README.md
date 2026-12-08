@@ -1,54 +1,14 @@
-<p align="center">
- <img src="https://img.shields.io/badge/Pig-4.2.0-success.svg" alt="Build Status">
- <img src="https://img.shields.io/badge/Spring%20Cloud-2026.0.0-blue.svg" alt="Coverage Status">
- <img src="https://img.shields.io/badge/Spring%20Boot-4.2.0-blue.svg" alt="Downloads">
- <img src="https://img.shields.io/badge/Vue-3.5.45-blue.svg" alt="Downloads">
- <img src="https://img.shields.io/github/license/pig-mesh/pig"/>
- <img src="https://gitcode.com/pig-mesh/pig/star/badge.svg"/>
-</p>
+# PIG 管理端
 
-## 概述
+Vue 3 管理端沿用 PIG UI 4.2.0，使用 Vite、Element Plus 和 Hash 路由。
 
-**pig-ui** 是一个为 PIGCLOUD 微服务开发平台开发的前端项目。它利用了现代 Web 技术，包括 Vue.js 3、Element Plus 和 Vite，提供了一个健壮且高效的开发环境。
+使用 Node.js 22.12+ 和 `package.json` 锁定的 pnpm 版本。
 
-## 核心依赖
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-| 依赖 | 版本 |
-| --- | --- |
-| Vue | 3.5.45 |
-| Element Plus | 2.13.7 |
-| Vite | 8.1.6 |
-| TypeScript | 4.9.5 |
-| Tailwind CSS | 3.4.19 |
+开发站点默认运行在 `http://localhost:8888`，通过 `/admin/**` 代理至 `pig-boot`。后端地址可在 `.env.development.local` 设置 `VITE_BACKEND_URL`。
 
-## 快速开始
-
-### 先决条件
-
-- **Node.js**: 版本 22.12.0 或更高。
-- **npm**: 版本 7.0.0 或更高。
-
-### 使用文档
-
-PIG 提供了详尽的部署文档 👉 [docs.pig4cloud.com/open](https://docs.pig4cloud.com/open)，涵盖开发环境配置、服务端启动、前端运行等关键步骤。
-
-重要的事情说三遍：
-
-- 🔥 [ 配套文档 docs.pig4cloud.com/open](https://docs.pig4cloud.com/open)
-- 🔥 [ 配套文档 docs.pig4cloud.com/open](https://docs.pig4cloud.com/open)
-- 🔥 [ 配套文档 docs.pig4cloud.com/open](https://docs.pig4cloud.com/open)
-
-
-## 浏览器支持
-
-- 现代浏览器的最后两个版本。
-- 不支持 IE 11 及更低版本。
-
-## 贡献
-欢迎贡献！在开始之前，请阅读[贡献指南](https://www.yuque.com/pig4cloud/pig/lceu0v)。
-
-## 许可证
-本项目采用 Apache-2.0 许可证。
-
-## 问题和反馈
-如果遇到任何问题，请在 [PIGCLOUD 问题追踪](https://gitee.com/log4j/pig/issues)上报告。
+`pnpm build` 生成 `dist`，供 JAR 内嵌或独立发布。构建和部署细节见 [仓库 README](../README.md)。上游源码、版权与第三方归属见 [NOTICE](../NOTICE)。

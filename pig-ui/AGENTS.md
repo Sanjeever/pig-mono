@@ -2,14 +2,14 @@
 
 ## Project Structure & Module Organization
 - `src/` is the app: `api/` HTTP clients (built on `/@/utils/request`), `components/` shared UI, `views/` feature pages, `router/` backend-controlled routes, `stores/` Pinia state, plus `utils/`, `i18n/`, `types/`, `layout/`, `theme/`, `assets/`.
-- `public/` holds static assets; build output lands in `dist/`; main config lives in `vite.config.ts` and `tailwind.config.js`.
+- `public/` holds static assets; build output lands in `dist/`; main config lives in `vite.config.mts` and `tailwind.config.js`.
 - Path alias `/@` maps to `src/` (for example `import Foo from '/@/components/Foo/index.vue'`). Feature directories use `FeatureName/index.vue` as the entry.
 - If you add tests, keep unit specs near code under `src/**` (e.g., `feature/MyThing.spec.ts`).
 
 ## Build, Test, and Development Commands
-- `pnpm install` install dependencies (Node >= 16).
+- `pnpm install --frozen-lockfile` installs dependencies (Node >= 22.12).
 - `pnpm dev` start Vite dev server (default http://localhost:8888) for local work.
-- `pnpm build` production build to `dist/`; `pnpm build:docker` outputs to `docker/dist/` for containerization.
+- `pnpm build` packages `dist/` for either deployment described in the root README.
 - `pnpm lint:eslint` run ESLint with autofix for `.js/.ts/.vue`.
 - `pnpm prettier` format the repository; run before committing.
 
@@ -25,16 +25,16 @@
 - Run relevant tests locally before pushing or opening a PR.
 
 ## Commit & Pull Request Guidelines
-- Conventional Commits (e.g., `feat(auth): add token refresh`, `refactor(ui): streamline menu`); keep subjects imperative and <=72 chars. Mixed Chinese/English is fine.
+- Conventional Commits (e.g., `feat(auth): add token refresh`, `refactor(ui): streamline menu`); keep subjects imperative and <=72 chars. Write commit subjects in Simplified Chinese.
 - PRs need scope/description, linked issues (`Fixes #123`), UI screenshots/GIFs when applicable, and validation steps.
 - Before opening a PR: run `pnpm lint:eslint`, `pnpm prettier`, ensure `pnpm build` passes, and remove any `console.*`.
 
 ## Security & Configuration Tips
-- Configure via `.env*` (`VITE_PORT`, `VITE_API_URL`, `VITE_PUBLIC_PATH`, proxies); never commit secrets.
+- Configure via `.env*` (`VITE_PORT`, `VITE_BACKEND_URL`); never commit secrets.
 - Auth headers and request encryption are centralized in `/@/utils/request.ts`; do not duplicate auth logic in components or new APIs.
 
 ## Agent-Specific Notes
-- Keep changes minimal and aligned with the structure above. Place new APIs in `src/api/`, types in `src/types/`, and integrate routes via `src/router/` while following backend-controlled routing.
+- Use the root AGENTS.md for repository-wide guidance. Keep changes minimal and aligned with the structure above. Place new APIs in `src/api/`, types in `src/types/`, and integrate routes via `src/router/` while following backend-controlled routing.
 
 ## Behavioral Guidelines
 

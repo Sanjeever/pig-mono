@@ -19,7 +19,6 @@ pnpm dev                 # 启动本地开发服务 (默认端口 localhost:8888
 
 # Build
 pnpm build               # 生产环境构建 (最大堆内存 8GB)
-pnpm build:docker        # 构建用于 Docker 部署的版本
 
 # Code Quality
 pnpm lint:eslint         # 使用 ESLint 检查并自动修复 JS/TS/Vue 代码
@@ -97,7 +96,7 @@ Environment variables are defined in `.env.development`, `.env.local`, etc.:
 - `VITE_PORT` - Dev server port (default: 8888)
 - `VITE_API_URL` - API base URL
 - `VITE_ADMIN_PROXY_PATH` - Backend proxy target
-- `VITE_PUBLIC_PATH` - Public path for production builds
+- `VITE_BACKEND_URL` - Local Spring Boot target for the Vite `/admin/**` proxy
 - `VITE_GRAY_VERSION` - Gray version header for canary deployments
 
 ## Code Style Guidelines

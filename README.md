@@ -1,129 +1,76 @@
-<p align="center">
- <img src="https://img.shields.io/badge/Pig-4.2.0-success.svg" alt="Pig">
- <img src="https://img.shields.io/badge/Spring%20Cloud-2026.0.0-blue.svg" alt="Spring Cloud">
- <img src="https://img.shields.io/badge/Spring%20Boot-4.2.0-blue.svg" alt="Spring Boot">
- <img src="https://img.shields.io/badge/Vue-3.5.45-blue.svg" alt="Vue">
- <img src="https://img.shields.io/github/license/pig-mesh/pig" alt="License">
- <img src="https://gitcode.com/pig-mesh/pig/star/badge.svg" alt="Stars">
-</p>
+# PIG 模块化单体
 
-## 系统说明
+A modular monolith distribution of PIG, combining the Spring Boot backend and Vue admin frontend in a single repository.
 
-- Pig 是基于 Spring Cloud、Spring Boot、OAuth2 的 RBAC 企业级快速开发平台，同时支持微服务架构和单体架构。
-- 认证中心基于 Spring Authorization Server 落地生产级 OAuth2 实践，支持授权码、密码、刷新令牌等常见登录与授权场景。
-- 当前开源版本保留认证、网关、用户权限、监控、代码生成和定时任务等核心能力，移除了商业版中的多租户、数据权限、动态路由、流程、支付、公众号、报表和移动端服务等扩展模块。
-- 提供 Docker Compose 本地编排，支持快速启动 MySQL、Redis、Nacos 和业务服务。
+`pig-boot` 是唯一 Spring Boot 应用。Maven 保留认证、权限管理、代码生成、Quartz 和公共模块，`pig-ui` 保存 Vue 管理端源码。
 
-## 使用文档
+## 构建
 
-PIG 提供了完整的部署与开发文档：[docs.pig4cloud.com/open](https://docs.pig4cloud.com/open)，涵盖开发环境配置、服务端启动、前端运行、微服务部署和单体部署等关键步骤。
+使用 Java 17、Maven、Node.js 22.12+ 和 `pig-ui/package.json` 锁定的 pnpm 版本。在仓库根目录执行以下命令。
 
-### 其他产品
-
-- [PIGX 在线体验](http://home.pig4cloud.com:38081)
-- [自研 BPMN 工作流引擎](http://home.pig4cloud.com:38082)
-- [大模型 RAG 知识库](http://home.pig4cloud.com:38083)
-
-## 快速开始
-
-### 基础环境
-
-- JDK 17+
-- Maven 3.9+
-- Docker 和 Docker Compose
-- Node.js 22.12.0+（运行 `pig-ui` 前端时需要）
-
-### 微服务模式
-
-在项目根目录执行完整编译，再构建并启动本地服务栈：
-
-```bash
-mvn clean install -T 4 -Pcloud
-docker compose build && docker compose up
+```sh
+cd pig-ui
+pnpm install --frozen-lockfile
+pnpm build
+cd ..
+mvn -B -ntp -DskipTests=false clean verify
 ```
 
-服务启动后，默认通过网关端口 `9999` 访问后端接口，Nacos 控制台端口为 `8848`。
+构建生成 `pig-boot/target/pig-boot.jar` 和 `pig-ui/dist`。Maven 打包会原样嵌入 `dist`，缺少前端构建时会提示先运行 `pnpm build`。
 
-### 单体模式
+开发时可在 `pig-ui` 运行 `pnpm dev`，访问 `http://localhost:8888`。Vite 通过 `/admin/**` 直连本地后端，`VITE_BACKEND_URL` 可在 `.env.development.local` 中覆盖。
 
-单体模式通过 `boot` profile 启用 `pig-boot` 模块：
+## 运行依赖
 
-```bash
-mvn clean install -T 4 -Pboot
-docker compose -f docker-compose-boot.yml build && docker compose -f docker-compose-boot.yml up
-```
+准备 MySQL 8 和 Redis。在空的开发实例中导入 `db/pig.sql`。脚本会重建同名表，适用于初始化。Quartz 继续使用 JDBC JobStore。在表名区分大小写的系统上，初始化 MySQL 实例时使用 `lower_case_table_names=1`，使种子表和 Quartz 查询匹配。
 
-单体服务默认监听 `9999` 端口。
-
-## 核心依赖
-
-| 依赖 | 版本 |
+| 环境变量 | 默认值或用途 |
 | --- | --- |
-| Pig | 4.2.0 |
-| JDK | 17+ |
-| Spring Boot | 4.2.0 |
-| Spring Cloud | 2026.0.0 |
-| Spring Cloud Alibaba | 2025.1.0.0 |
-| Spring Security OAuth2 Authorization Server | 7.2.0 |
-| MyBatis Plus | 3.5.18.1 |
-| Nacos Client | 3.2.4 |
-| Druid | 1.2.28 |
-| Vue | 3.5.45 |
-| Element Plus | 2.13.7 |
-| Vite | 8.1.6 |
+| `PIG_DB_HOST`、`PIG_DB_PORT`、`PIG_DB_NAME` | `127.0.0.1`、`3306`、`pig` |
+| `PIG_DB_USER`、`PIG_DB_PASSWORD` | `root`、空。按实例设置生产凭据 |
+| `PIG_DB_URL` | 可覆盖完整 JDBC URL |
+| `PIG_REDIS_HOST`、`PIG_REDIS_PORT`、`PIG_REDIS_DATABASE` | `127.0.0.1`、`6379`、`5` |
+| `PIG_REDIS_PASSWORD` | Redis 密码，默认空 |
+| `PIG_FILE_BASE_PATH` | 本地附件目录，默认 `./upload` |
+| `PIG_ENCODE_KEY` | 登录报文加密密钥，需与前端构建时的 `VITE_PWD_ENC_KEY` 一致 |
+| `PIG_JASYPT_PASSWORD` | 读取 `ENC(...)` 配置项的密码 |
 
-## 模块说明
+正式部署时设置数据库和 Redis 凭据，更新种子账号及 OAuth 客户端密钥。需要调整 OAuth 客户端时，同时设置前端构建使用的 `VITE_OAUTH2_*_CLIENT`。
 
-```lua
-pig-ui -- https://github.com/pig-mesh/pig-ui
+## 内嵌部署
 
-pig
-├── pig-register -- Nacos Server [8848/9848/18080]
-├── pig-gateway -- Spring Cloud Gateway 网关 [9999]
-├── pig-auth -- 授权服务 [3000]
-├── pig-upms -- 通用用户权限管理模块
-│   ├── pig-upms-api -- 通用用户权限管理公共 API
-│   └── pig-upms-biz -- 通用用户权限业务服务 [4000]
-├── pig-common -- 系统公共模块
-│   ├── pig-common-bom -- 全局依赖版本管理
-│   ├── pig-common-core -- 公共工具类核心包
-│   ├── pig-common-data -- MyBatis Plus 与缓存扩展
-│   ├── pig-common-datasource -- 动态数据源封装
-│   ├── pig-common-log -- 日志服务
-│   ├── pig-common-oss -- 文件上传工具类
-│   ├── pig-common-security -- 安全工具类
-│   ├── pig-common-sentinel -- Sentinel 与异常处理封装
-│   ├── pig-common-swagger -- 接口文档封装
-│   ├── pig-common-feign -- OpenFeign 扩展封装
-│   ├── pig-common-excel -- Excel 导入导出封装
-│   └── pig-common-xss -- XSS 安全封装
-├── pig-visual -- 可视化支撑服务
-│   ├── pig-monitor -- 服务监控 [5001]
-│   ├── pig-codegen -- 图形化代码生成 [5003]
-│   └── pig-quartz -- 定时任务管理台 [5007]
-└── pig-boot -- 单体模式启动器 [9999]，通过 `-Pboot` 启用
+```sh
+java -jar pig-boot/target/pig-boot.jar
 ```
 
-## 配置说明
+打开 `http://localhost:9999/admin/`。管理页面和 API 由同一个后端提供。
 
-- 微服务模式使用 `cloud` profile，默认激活 `dev` 环境配置。
-- 单体模式使用 `boot` profile，`pig-boot` 模块只在该 profile 下参与构建。
-- 网关路由由 `pig-gateway/src/main/resources/application.yml` 和 Nacos 配置维护，不再依赖动态路由表。
-- 默认数据库脚本位于 `db/`，业务表初始化到 `pig`，Nacos 配置初始化到 `pig_config`。
-- 包名已统一为 `com.pig4cloud.pig`。
+## 前端独立部署
 
-## 开源共建
-
-### 开源协议
-
-Pig 开源软件遵循 [Apache 2.0 协议](https://www.apache.org/licenses/LICENSE-2.0.html)，允许商业使用，但务必保留类作者、Copyright 信息。
-
-### 其他说明
-
-1. 欢迎提交 [PR](https://github.com/pig-mesh/pig/pulls)，请基于当前开发分支提交。
-2. 欢迎提交 [Issue](https://github.com/pig-mesh/pig/issues)，请写清楚问题现象、开发环境和复现步骤。
-3. 代码格式遵循 Spring Java Format，提交前可在项目根目录运行：
-
-```bash
-mvn spring-javaformat:apply
+```sh
+java -jar pig-boot/target/pig-boot.jar --pig.ui.embedded=false
 ```
+
+用静态站点发布同一份 `pig-ui/dist` 到站点根目录。将同源 `/admin/**` 原路径转发给后端，并清除外部请求携带的 `from` 标头。以下示例用于 Nginx 的 `server` 块，`root` 指向发布目录。按业务要求设置上传大小限制。
+
+```nginx
+root /srv/pig-ui/dist;
+index index.html;
+client_max_body_size 100m;
+
+location /admin/ {
+    proxy_pass http://127.0.0.1:9999;
+    proxy_set_header Host $host;
+    proxy_set_header from "";
+}
+
+location / {
+    try_files $uri $uri/ =404;
+}
+```
+
+打开静态站点的 `/`。两种部署均使用 Hash 路由，API 前缀为 `/admin`。
+
+## 来源和许可证
+
+本仓库基于 PIG 4.2.0，沿用 Apache 2.0 许可证，保留上游作者、版权和第三方许可证信息。[后端源码基线](https://github.com/pig-mesh/pig/tree/0d57d08ff047ee7ec2c224f6e5702c23851949c7) · [前端源码基线](https://github.com/pig-mesh/pig-ui/tree/ecdb12baaf81cbcd0ff68164ee0b1adbb5434f52) · [LICENSE](LICENSE) · [NOTICE](NOTICE)
