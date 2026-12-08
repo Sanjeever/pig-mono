@@ -260,12 +260,11 @@ const onSignIn = async () => {
 	}
 };
 
-/**
- * 组件挂载时初始化
- */
-onMounted(() => {
-	if (verifyImageEnable.value) {
-		getVerifyImageCode();
-	}
-});
+watch(
+	verifyImageEnable,
+	(enabled) => {
+		if (enabled) getVerifyImageCode();
+	},
+	{ immediate: true }
+);
 </script>
