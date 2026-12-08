@@ -17,7 +17,7 @@
 
 package com.pig4cloud.pig.admin.controller;
 
-import com.pig4cloud.pig.admin.api.feign.RemoteTokenService;
+import com.pig4cloud.pig.admin.api.service.TokenService;
 import com.pig4cloud.pig.common.core.util.R;
 import com.pig4cloud.pig.common.log.annotation.SysLog;
 import com.pig4cloud.pig.common.security.annotation.HasPermission;
@@ -43,7 +43,7 @@ import java.util.Map;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class SysTokenController {
 
-	private final RemoteTokenService remoteTokenService;
+	private final TokenService tokenService;
 
 	/**
 	 * 分页token 信息
@@ -53,7 +53,7 @@ public class SysTokenController {
 	@RequestMapping("/page")
 	@HasPermission("sys_token_del")
 	public R getTokenPage(@RequestBody Map<String, Object> params) {
-		return remoteTokenService.getTokenPage(params);
+		return tokenService.getTokenPage(params);
 	}
 
 	/**
@@ -66,7 +66,7 @@ public class SysTokenController {
 	@HasPermission("sys_token_del")
 	public R removeById(@RequestBody String[] tokens) {
 		for (String token : tokens) {
-			remoteTokenService.removeTokenById(token);
+			tokenService.removeToken(token);
 		}
 		return R.ok();
 	}
