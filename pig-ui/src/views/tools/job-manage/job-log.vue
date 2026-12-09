@@ -3,14 +3,7 @@
 		<div class="layout-padding-auto layout-padding-view">
 			<el-row>
 				<div class="mb8" style="width: 100%">
-					<el-button
-						:disabled="multiple"
-						icon="Delete"
-						type="primary"
-						class="ml10"
-						v-auth="'sys_log_del'"
-						@click="handleDelete(selectObjs)"
-					>
+					<el-button :disabled="multiple" icon="Delete" type="primary" class="ml10" v-auth="'sys_log_del'" @click="handleDelete(selectObjs)">
 						{{ $t('common.delBtn') }}
 					</el-button>
 					<right-toolbar

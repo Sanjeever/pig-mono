@@ -16,8 +16,7 @@
 		<el-tabs v-model="activeName">
 			<!-- 属性设置面板 -->
 			<el-tab-pane label="字段设置" name="field">
-				<sc-form-table ref="fieldTable" v-model="fieldList" :hideAdd="true" :hideDelete="true" drag-sort
-					placeholder="暂无数据">
+				<sc-form-table ref="fieldTable" v-model="fieldList" :hideAdd="true" :hideDelete="true" drag-sort placeholder="暂无数据">
 					<el-table-column label="主键" prop="primaryPk" width="80" show-overflow-tooltip>
 						<template #default="{ row }">
 							<el-checkbox v-model="row.primaryPk" true-value="1" false-value="0" disabled></el-checkbox>
@@ -34,34 +33,28 @@
 							<el-input v-model="row.fieldComment" placeholder="请输入说明"></el-input>
 						</template>
 					</el-table-column>
-					<el-table-column v-if="fieldColVisible.fieldType" label="字段类型" prop="fieldType" width="150"
-						show-overflow-tooltip></el-table-column>
+					<el-table-column v-if="fieldColVisible.fieldType" label="字段类型" prop="fieldType" width="150" show-overflow-tooltip></el-table-column>
 					<el-table-column label="属性类型" prop="attrType" width="150" show-overflow-tooltip>
 						<template #default="{ row }">
 							<el-select v-model="row.attrType" placeholder="请选择属性类型" @change="handleChangeRow(row)">
-								<el-option v-for="item in typeList" :key="item.value" :label="item.label"
-									:value="item.value" />
+								<el-option v-for="item in typeList" :key="item.value" :label="item.label" :value="item.value" />
 							</el-select>
 						</template>
 					</el-table-column>
 					<el-table-column v-if="fieldColVisible.autoFill" label="自动填充" prop="autoFill" show-overflow-tooltip>
 						<template #default="{ row }">
 							<el-select v-model="row.autoFill" placeholder="请选择类型">
-								<el-option v-for="item in fillList" :key="item.value" :label="item.label"
-									:value="item.value" />
+								<el-option v-for="item in fillList" :key="item.value" :label="item.label" :value="item.value" />
 							</el-select>
 						</template>
 					</el-table-column>
 					<el-table-column label="字典名称" prop="fieldDict" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-select v-model="row.fieldDict" placeholder="请选择类型" filterable clearable
-								:disabled="row.primaryPk === '1'">
+							<el-select v-model="row.fieldDict" placeholder="请选择类型" filterable clearable :disabled="row.primaryPk === '1'">
 								<template #prefix>
-									<el-button icon="Plus" type="primary" link
-										@click.stop="handleAddDict(row)"></el-button>
+									<el-button icon="Plus" type="primary" link @click.stop="handleAddDict(row)"></el-button>
 								</template>
-								<el-option v-for="item in fieldDictList" :key="item.value" :label="item.label"
-									:value="item.value" />
+								<el-option v-for="item in fieldDictList" :key="item.value" :label="item.label" :value="item.value" />
 							</el-select>
 						</template>
 					</el-table-column>
@@ -69,81 +62,79 @@
 			</el-tab-pane>
 			<!-- 列表设置面板 -->
 			<el-tab-pane label="表格页面" name="third">
-				<sc-form-table ref="gridTable" v-model="fieldList" :hideAdd="true" :hideDelete="true"
-					placeholder="暂无数据">
+				<sc-form-table ref="gridTable" v-model="fieldList" :hideAdd="true" :hideDelete="true" placeholder="暂无数据">
 					<el-table-column label="属性名" prop="attrName" show-overflow-tooltip></el-table-column>
 					<el-table-column label="标题" prop="fieldComment" show-overflow-tooltip></el-table-column>
 					<el-table-column label="列表显示" prop="gridItem" width="100" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-checkbox v-model="row.gridItem" true-value="1" false-value="0"
-								:disabled="row.primaryPk === '1'"></el-checkbox>
+							<el-checkbox v-model="row.gridItem" true-value="1" false-value="0" :disabled="row.primaryPk === '1'"></el-checkbox>
 						</template>
 					</el-table-column>
 					<el-table-column label="是否排序" prop="gridSort" width="100" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-checkbox v-model="row.gridSort" true-value="1" false-value="0"
-								:disabled="row.primaryPk === '1'"></el-checkbox>
+							<el-checkbox v-model="row.gridSort" true-value="1" false-value="0" :disabled="row.primaryPk === '1'"></el-checkbox>
 						</template>
 					</el-table-column>
 					<el-table-column label="查询显示" prop="gridSort" width="100" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-checkbox v-model="row.queryItem" true-value="1" false-value="0"
-								:disabled="row.primaryPk === '1'"></el-checkbox>
+							<el-checkbox v-model="row.queryItem" true-value="1" false-value="0" :disabled="row.primaryPk === '1'"></el-checkbox>
 						</template>
 					</el-table-column>
 					<el-table-column label="查询类型" prop="queryFormType" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-select v-model="row.queryFormType" placeholder="请选择查询表单类型"
+							<el-select
+								v-model="row.queryFormType"
+								placeholder="请选择查询表单类型"
 								:disabled="row.primaryPk === '1' || row.queryItem !== '1'"
-								@change="handleQueryFormTypeChange(row)">
-								<el-option v-for="item in queryTypeList" :key="item.value" :label="item.label"
-									:value="item.value" />
+								@change="handleQueryFormTypeChange(row)"
+							>
+								<el-option v-for="item in queryTypeList" :key="item.value" :label="item.label" :value="item.value" />
 							</el-select>
 						</template>
 					</el-table-column>
 					<el-table-column label="查询方式" prop="queryType" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-select v-model="row.queryType" placeholder="请选择查询方式"
-								:disabled="row.primaryPk === '1' || row.queryItem !== '1' || isRangeQueryFormType(row.queryFormType)">
-								<el-option v-for="item in queryList" :key="item.value" :label="item.label"
-									:value="item.value" />
+							<el-select
+								v-model="row.queryType"
+								placeholder="请选择查询方式"
+								:disabled="row.primaryPk === '1' || row.queryItem !== '1' || isRangeQueryFormType(row.queryFormType)"
+							>
+								<el-option v-for="item in queryList" :key="item.value" :label="item.label" :value="item.value" />
 							</el-select>
 						</template>
 					</el-table-column>
 				</sc-form-table>
 			</el-tab-pane>
 			<el-tab-pane label="表单页面" name="form">
-				<sc-form-table ref="formTable" v-model="fieldList" :hideAdd="true" :hideDelete="true"
-					placeholder="暂无数据">
+				<sc-form-table ref="formTable" v-model="fieldList" :hideAdd="true" :hideDelete="true" placeholder="暂无数据">
 					<el-table-column label="属性名" prop="attrName" show-overflow-tooltip></el-table-column>
 					<el-table-column label="标题" prop="fieldComment" show-overflow-tooltip></el-table-column>
 					<el-table-column label="是否显示" prop="formItem" width="100" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-checkbox v-model="row.formItem" true-value="1" false-value="0"
-								:disabled="row.primaryPk === '1'"></el-checkbox>
+							<el-checkbox v-model="row.formItem" true-value="1" false-value="0" :disabled="row.primaryPk === '1'"></el-checkbox>
 						</template>
 					</el-table-column>
 					<el-table-column label="表单类型" prop="formType" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-select v-model="row.formType" placeholder="请选择表单类型"
-								:disabled="row.primaryPk === '1' || row.formItem !== '1'">
-								<el-option v-for="item in formTypeList" :key="item.value" :label="item.label"
-									:value="item.value" />
+							<el-select v-model="row.formType" placeholder="请选择表单类型" :disabled="row.primaryPk === '1' || row.formItem !== '1'">
+								<el-option v-for="item in formTypeList" :key="item.value" :label="item.label" :value="item.value" />
 							</el-select>
 						</template>
 					</el-table-column>
 					<el-table-column label="表单必填" prop="formRequired" width="100" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-checkbox v-model="row.formRequired" true-value="1" false-value="0"
-								:disabled="row.primaryPk === '1' || row.formItem !== '1'"></el-checkbox>
+							<el-checkbox
+								v-model="row.formRequired"
+								true-value="1"
+								false-value="0"
+								:disabled="row.primaryPk === '1' || row.formItem !== '1'"
+							></el-checkbox>
 						</template>
 					</el-table-column>
 					<el-table-column label="表单效验" prop="formValidator" show-overflow-tooltip>
 						<template #default="{ row }">
-							<el-select v-model="row.formValidator" placeholder="请选择表单效验"
-								:disabled="row.primaryPk === '1' || row.formItem !== '1'" clearable>
-								<el-option v-for="item in formValidatorList" :key="item.value" :label="item.label"
-									:value="item.value" />
+							<el-select v-model="row.formValidator" placeholder="请选择表单效验" :disabled="row.primaryPk === '1' || row.formItem !== '1'" clearable>
+								<el-option v-for="item in formValidatorList" :key="item.value" :label="item.label" :value="item.value" />
 							</el-select>
 						</template>
 					</el-table-column>

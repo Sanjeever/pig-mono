@@ -101,12 +101,12 @@ export default {
 		title5: 'Full Screen On',
 		title6: 'Full Screen Off',
 		dropdownLarge: 'Large',
-			dropdownDefault: 'Default',
-			dropdownSmall: 'Small',
-			dropdown1: 'Home Page',
-			dropdown2: 'Personal Center',
-			dropdown4: 'Department Switch',
-			dropdown5: 'Log Out',
+		dropdownDefault: 'Default',
+		dropdownSmall: 'Small',
+		dropdown1: 'Home Page',
+		dropdown2: 'Personal Center',
+		dropdown4: 'Department Switch',
+		dropdown5: 'Log Out',
 		searchPlaceholder: 'Menu Search: Supports Chinese and Routing Path',
 		newDelete: 'Delete',
 		newDeleteTitle: 'Delete notification',
@@ -126,10 +126,10 @@ export default {
 		theme: 'Theme Settings',
 		language: 'Language',
 		fullscreen: 'Fullscreen',
-			exitFullscreen: 'Exit Fullscreen',
-			lockScreen: 'Lock Screen',
-			selectDept: 'Select Department',
-		},
+		exitFullscreen: 'Exit Fullscreen',
+		lockScreen: 'Lock Screen',
+		selectDept: 'Select Department',
+	},
 	tagsView: {
 		refresh: 'Refresh',
 		close: 'Close',
@@ -138,7 +138,7 @@ export default {
 		fullscreen: 'Fullscreen',
 		closeFullscreen: 'Close Fullscreen',
 		favorite: 'Favorite',
-		favoriteMax: 'The number of shortcut navigation exceeds the upper limit. Please remove some shortcuts'
+		favoriteMax: 'The number of shortcut navigation exceeds the upper limit. Please remove some shortcuts',
 	},
 	notFound: {
 		foundTitle: 'Wrong Address Input, Please Re-enter the Address~',
@@ -213,7 +213,7 @@ export default {
 		btnTwo: 'Update Now',
 		btnTwoLoading: 'Updating',
 	},
-		deptSelector: {
+	deptSelector: {
 		title: 'Switch Department',
 		noData: 'No switchable departments',
 		current: 'Current',
@@ -221,12 +221,12 @@ export default {
 		selectTip: 'Please select a department to switch',
 		sameError: 'Already in this department, no need to switch',
 		switchSuccess: 'Department switched successfully',
-		switchError: 'Failed to switch department'
+		switchError: 'Failed to switch department',
 	},
 	message: {
 		box: {
-			title: 'Tips'
-		}
+			title: 'Tips',
+		},
 	},
 	validate: {
 		overLength: 'Input is too long, please re-enter',

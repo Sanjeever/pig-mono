@@ -25,9 +25,9 @@
 				<el-button circle icon="Refresh" @click="handleRefresh()" />
 			</el-tooltip>
 
-      <!-- 插槽 -->
-      <slot></slot>
-    </el-row>
+			<!-- 插槽 -->
+			<slot></slot>
+		</el-row>
 	</div>
 </template>
 

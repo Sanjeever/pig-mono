@@ -1,6 +1,6 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["device-distribution"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['device-distribution'];
 </script>
 <template>
 	<el-card v-loading="loading" class="box-card h-[340px] min-[992px]:h-96">

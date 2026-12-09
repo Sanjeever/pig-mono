@@ -83,7 +83,6 @@ export function formatTwoStageRoutes(arr: any) {
 	return newArr;
 }
 
-
 // 路由加载前
 router.beforeEach(async (to, _from, next) => {
 	// 检测并处理 URL 中的 access_token（支持任意页面携带 token 访问）
@@ -170,7 +169,6 @@ function getFirstQueryValue(value: unknown): string {
 	}
 	return typeof value === 'string' ? value : '';
 }
-
 
 // 路由加载后
 router.afterEach(() => {

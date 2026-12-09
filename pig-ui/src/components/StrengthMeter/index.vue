@@ -96,7 +96,9 @@ watch(
 			height: inherit;
 			background-color: transparent;
 			border-radius: inherit;
-			transition: width 0.5s ease-in-out, background 0.25s;
+			transition:
+				width 0.5s ease-in-out,
+				background 0.25s;
 
 			&[data-score='1'] {
 				width: 33%;

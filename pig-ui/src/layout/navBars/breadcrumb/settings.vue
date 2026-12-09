@@ -320,12 +320,7 @@
 				<div class="layout-breadcrumb-seting-bar-flex mt15" :style="{ opacity: isMobile ? 0.5 : 1 }">
 					<div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsSortableTagsView') }}</div>
 					<div class="layout-breadcrumb-seting-bar-flex-value">
-						<el-switch
-							v-model="getThemeConfig.isSortableTagsView"
-							:disabled="isMobile"
-							size="small"
-							@change="onSortableTagsViewChange"
-						></el-switch>
+						<el-switch v-model="getThemeConfig.isSortableTagsView" :disabled="isMobile" size="small" @change="onSortableTagsViewChange"></el-switch>
 					</div>
 				</div>
 				<div class="layout-breadcrumb-seting-bar-flex mt15">
@@ -471,7 +466,9 @@ const onColorPickerChange = () => {
 	setDispatchThemeConfig();
 };
 // 菜单/顶栏颜色
-const onBgColorPickerChange = (bg: 'topBar' | 'topBarColor' | 'menuBar' | 'menuBarColor' | 'menuBarActiveColor' | 'columnsMenuBar' | 'columnsMenuBarColor') => {
+const onBgColorPickerChange = (
+	bg: 'topBar' | 'topBarColor' | 'menuBar' | 'menuBarColor' | 'menuBarActiveColor' | 'columnsMenuBar' | 'columnsMenuBarColor'
+) => {
 	document.documentElement.style.setProperty(`--next-bg-${bg}`, themeConfig.value[bg]);
 	if (bg === 'menuBar') {
 		document.documentElement.style.setProperty(`--next-bg-menuBar-light-1`, getLightColor(getThemeConfig.value.menuBar, 0.05));
@@ -660,14 +657,18 @@ watchImmediate([watermarkText, () => getThemeConfig.value.isWartermark], () => {
 	syncWatermark();
 });
 
-const { start: startInitialStyleSync } = useTimeoutFn(() => {
-	onColorPickerChange();
-	if (getThemeConfig.value.isGrayscale) onAddFilterChange('grayscale');
-	if (getThemeConfig.value.isInvert) onAddFilterChange('invert');
-	onAddDarkChange();
-	if (Local.get('themeConfig')) locale.value = Local.get('themeConfig').globalI18n;
-	initSetStyle();
-}, 100, { immediate: false });
+const { start: startInitialStyleSync } = useTimeoutFn(
+	() => {
+		onColorPickerChange();
+		if (getThemeConfig.value.isGrayscale) onAddFilterChange('grayscale');
+		if (getThemeConfig.value.isInvert) onAddFilterChange('invert');
+		onAddDarkChange();
+		if (Local.get('themeConfig')) locale.value = Local.get('themeConfig').globalI18n;
+		initSetStyle();
+	},
+	100,
+	{ immediate: false }
+);
 
 onMounted(() => {
 	nextTick(() => {

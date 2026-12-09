@@ -31,9 +31,9 @@ const SECURITY_WARNING_TEMPLATE = `
  * http://localhost/?ddtk=pig#/flow/task/started
  */
 export function initAntiDebug(debugKey?: string): void {
-  DisableDevtool({
-    md5: DisableDevtool.md5(debugKey || 'pig'),
-    disableMenu: false,
-    rewriteHTML: SECURITY_WARNING_TEMPLATE,
-  });
+	DisableDevtool({
+		md5: DisableDevtool.md5(debugKey || 'pig'),
+		disableMenu: false,
+		rewriteHTML: SECURITY_WARNING_TEMPLATE,
+	});
 }

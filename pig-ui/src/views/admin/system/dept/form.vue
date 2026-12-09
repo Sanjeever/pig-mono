@@ -138,11 +138,13 @@ const onSubmit = async () => {
 const getDeptData = async () => {
 	try {
 		const { data } = await deptTree();
-		parentData.value = [{
-			id: '0',
-			name: t('sysdept.rootDept'),
-			children: data,
-		}];
+		parentData.value = [
+			{
+				id: '0',
+				name: t('sysdept.rootDept'),
+				children: data,
+			},
+		];
 	} catch (err: any) {
 		useMessage().error(err.msg);
 	}

@@ -12,31 +12,31 @@
 
 `src/components/Verifition` 提供登录、注册、找回密码、修改手机号和消息发送等场景需要的验证码能力。
 
-| 组件 | 角色 | 适用场景 |
-| --- | --- | --- |
-| `MathCaptcha.vue` | 数学图形验证码弹窗 | 站点配置为 `math` 时使用，或在短信、邮件发送前做二次校验 |
-| `SmsCodeButton.vue` | 短信验证码按钮 | 登录、注册、找回密码、修改手机号等发送短信验证码场景 |
+| 组件                | 角色               | 适用场景                                                 |
+| ------------------- | ------------------ | -------------------------------------------------------- |
+| `MathCaptcha.vue`   | 数学图形验证码弹窗 | 站点配置为 `math` 时使用，或在短信、邮件发送前做二次校验 |
+| `SmsCodeButton.vue` | 短信验证码按钮     | 登录、注册、找回密码、修改手机号等发送短信验证码场景     |
 
 `MathCaptcha.vue` 负责显示验证码题目并返回答案凭据。`SmsCodeButton.vue` 负责调用短信发送接口和管理 60 秒倒计时。
 
 ## 核心依赖
 
-| 依赖 | 版本 | 用途 |
-| --- | --- | --- |
-| Pig UI | 4.1.2 | 当前前端工程版本 |
-| Vue | 3.5.34 | 组件运行框架 |
-| Element Plus | 2.13.7 | 弹窗、按钮、输入框等基础组件 |
-| Vite | 5.4.21 | 本地开发与构建 |
-| TypeScript | 4.9.5 | 类型约束 |
-| VueUse | 10.11.1 | `SmsCodeButton` 倒计时管理 |
+| 依赖         | 版本    | 用途                         |
+| ------------ | ------- | ---------------------------- |
+| Pig UI       | 4.1.2   | 当前前端工程版本             |
+| Vue          | 3.5.34  | 组件运行框架                 |
+| Element Plus | 2.13.7  | 弹窗、按钮、输入框等基础组件 |
+| Vite         | 5.4.21  | 本地开发与构建               |
+| TypeScript   | 4.9.5   | 类型约束                     |
+| VueUse       | 10.11.1 | `SmsCodeButton` 倒计时管理   |
 
 ## 验证码类型
 
 验证码类型来自 `src/stores/siteConfig.ts` 的 `CaptchaType` 枚举：
 
-| 值 | 说明 | 使用组件 |
-| --- | --- | --- |
-| `math` | 数学图形验证码 | 密码登录页、`MathCaptcha.vue` |
+| 值     | 说明           | 使用组件                                       |
+| ------ | -------------- | ---------------------------------------------- |
+| `math` | 数学图形验证码 | 密码登录页、`MathCaptcha.vue`                  |
 | `none` | 关闭登录验证码 | 密码登录页隐藏验证码；短信发送仍要求数学验证码 |
 
 ## 后端接口约定
@@ -59,12 +59,12 @@ ${randomStr}---${code}
 
 短信验证码发送由 `SmsCodeButton.vue` 调用 `sendMobileCode`，请求参数包含：
 
-| 参数 | 说明 |
-| --- | --- |
-| `mobile` | 目标手机号 |
-| `registered` | 是否要求手机号已注册，注册场景传 `false` |
-| `captchaType` | 固定为 `math` |
-| `captchaVerification` | 数学验证码凭据 |
+| 参数                  | 说明                                     |
+| --------------------- | ---------------------------------------- |
+| `mobile`              | 目标手机号                               |
+| `registered`          | 是否要求手机号已注册，注册场景传 `false` |
+| `captchaType`         | 固定为 `math`                            |
+| `captchaVerification` | 数学验证码凭据                           |
 
 ## MathCaptcha
 
@@ -72,24 +72,24 @@ ${randomStr}---${code}
 
 ### Props
 
-| 名称 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `placeholder` | `string` | `''` | 输入框占位文案 |
-| `emptyMessage` | `string` | `''` | 用户未输入验证码时的错误提示；为空时不提示 |
-| `loading` | `boolean` | `false` | 确认按钮加载状态，由父组件请求状态驱动 |
+| 名称           | 类型      | 默认值  | 说明                                       |
+| -------------- | --------- | ------- | ------------------------------------------ |
+| `placeholder`  | `string`  | `''`    | 输入框占位文案                             |
+| `emptyMessage` | `string`  | `''`    | 用户未输入验证码时的错误提示；为空时不提示 |
+| `loading`      | `boolean` | `false` | 确认按钮加载状态，由父组件请求状态驱动     |
 
 ### 暴露方法
 
-| 方法 | 说明 |
-| --- | --- |
-| `show()` | 打开弹窗，并刷新验证码图片 |
-| `close()` | 关闭弹窗 |
+| 方法        | 说明                                     |
+| ----------- | ---------------------------------------- |
+| `show()`    | 打开弹窗，并刷新验证码图片               |
+| `close()`   | 关闭弹窗                                 |
 | `refresh()` | 重新生成 `randomStr`、清空输入并刷新图片 |
 
 ### 事件
 
-| 事件 | 载荷 | 触发条件 |
-| --- | --- | --- |
+| 事件      | 载荷                              | 触发条件                         |
+| --------- | --------------------------------- | -------------------------------- |
 | `success` | `{ captchaVerification: string }` | 用户输入验证码并点击确认或按回车 |
 
 ### 使用示例
@@ -156,12 +156,12 @@ const handleCaptchaSuccess = async (params: { captchaVerification: string }) => 
 
 ### Props
 
-| 名称 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `mobile` | `string` | - | 目标手机号 |
-| `registered` | `boolean` | `true` | 是否要求手机号已注册 |
-| `textKey` | `string` | `'mobile'` | i18n 文案命名空间前缀 |
-| `validate` | `() => Promise<unknown> \| unknown` | - | 点击按钮前执行的表单校验函数 |
+| 名称         | 类型                                | 默认值     | 说明                         |
+| ------------ | ----------------------------------- | ---------- | ---------------------------- |
+| `mobile`     | `string`                            | -          | 目标手机号                   |
+| `registered` | `boolean`                           | `true`     | 是否要求手机号已注册         |
+| `textKey`    | `string`                            | `'mobile'` | i18n 文案命名空间前缀        |
+| `validate`   | `() => Promise<unknown> \| unknown` | -          | 点击按钮前执行的表单校验函数 |
 
 按钮的 `class`、`size`、`type` 等额外属性会透传到内部 `el-button`。
 
@@ -169,12 +169,12 @@ const handleCaptchaSuccess = async (params: { captchaVerification: string }) => 
 
 调用方需要在对应 i18n 文件中提供以下 key：
 
-| key | 说明 |
-| --- | --- |
-| `${textKey}.codeText` | 按钮默认文案 |
-| `${textKey}.seconds` | 倒计时后缀 |
-| `${textKey}.sendSuccess` | 发送成功提示 |
-| `${textKey}.sendFailed` | 发送失败兜底提示 |
+| key                       | 说明                       |
+| ------------------------- | -------------------------- |
+| `${textKey}.codeText`     | 按钮默认文案               |
+| `${textKey}.seconds`      | 倒计时后缀                 |
+| `${textKey}.sendSuccess`  | 发送成功提示               |
+| `${textKey}.sendFailed`   | 发送失败兜底提示           |
 | `${textKey}.codeRequired` | 数学验证码为空时的错误提示 |
 
 项目已有 `mobile.*` 和 `register.*` 两套文案，分别用于登录类页面和注册页。
@@ -188,11 +188,7 @@ const handleCaptchaSuccess = async (params: { captchaVerification: string }) => 
 	<el-form-item prop="code">
 		<div class="flex gap-3">
 			<el-input v-model="loginForm.code" placeholder="请输入验证码" />
-			<SmsCodeButton
-				:mobile="loginForm.mobile"
-				:validate="() => loginFormRef?.validateField('mobile')"
-				class="w-[120px] h-11"
-			/>
+			<SmsCodeButton :mobile="loginForm.mobile" :validate="() => loginFormRef?.validateField('mobile')" class="w-[120px] h-11" />
 		</div>
 	</el-form-item>
 </template>
@@ -220,13 +216,13 @@ const loginForm = reactive({ mobile: '', code: '' });
 
 ### 行为流程
 
-| 步骤 | 组件行为 |
-| --- | --- |
-| 点击按钮 | 调用 `validate()`；校验失败时退出 |
-| 表单校验通过 | 打开 `MathCaptcha.vue` 数学验证码 |
-| 验证完成 | 调用 `sendMobileCode` 发送短信 |
-| 发送成功 | 关闭数学验证码弹窗并开始 60 秒倒计时 |
-| 发送失败 | 数学验证码场景自动刷新图片，等待用户重试 |
+| 步骤         | 组件行为                                 |
+| ------------ | ---------------------------------------- |
+| 点击按钮     | 调用 `validate()`；校验失败时退出        |
+| 表单校验通过 | 打开 `MathCaptcha.vue` 数学验证码        |
+| 验证完成     | 调用 `sendMobileCode` 发送短信           |
+| 发送成功     | 关闭数学验证码弹窗并开始 60 秒倒计时     |
+| 发送失败     | 数学验证码场景自动刷新图片，等待用户重试 |
 
 ## 接入约定
 

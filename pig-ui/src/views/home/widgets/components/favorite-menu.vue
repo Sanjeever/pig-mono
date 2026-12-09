@@ -1,6 +1,6 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["favorite-menu"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['favorite-menu'];
 </script>
 <template>
 	<Shortcut :title="$t('home.quickNavigationToolsTip')" :empty-description="$t('home.addFavoriteRoutesTip')" type="menu"></Shortcut>

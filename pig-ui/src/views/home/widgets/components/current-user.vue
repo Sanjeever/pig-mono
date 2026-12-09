@@ -1,6 +1,6 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["current-user"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['current-user'];
 </script>
 
 <template>
@@ -15,7 +15,12 @@ export default dashboardWidgets["current-user"];
 					alt="Avatar"
 					@error="avatarError = true"
 				/>
-				<NameAvatar v-else :name="userData.name || userData.username" :size="64" class="transition-transform duration-200 shadow-md shadow-black/5 dark:shadow-black/20 ring-2 ring-white dark:ring-gray-700 group-hover:scale-105" />
+				<NameAvatar
+					v-else
+					:name="userData.name || userData.username"
+					:size="64"
+					class="transition-transform duration-200 shadow-md shadow-black/5 dark:shadow-black/20 ring-2 ring-white dark:ring-gray-700 group-hover:scale-105"
+				/>
 			</div>
 
 			<!-- 信息区域：主 → 次 → 辅 三层 -->

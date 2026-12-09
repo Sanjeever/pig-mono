@@ -3,33 +3,31 @@
 		<!-- 遮罩层 -->
 		<div class="fixed inset-0 z-[9999990] bg-white"></div>
 		<!-- 背景图 -->
-		<div class="lock-screen-bg fixed inset-0 z-[9999991] bg-cover" :class="{ 'blur-sm': state.isShowLoockLogin }">
-		</div>
+		<div class="lock-screen-bg fixed inset-0 z-[9999991] bg-cover" :class="{ 'blur-sm': state.isShowLoockLogin }"></div>
 		<!-- 主容器 -->
 		<div class="fixed inset-0 z-[9999992]">
 			<!-- 时间显示区域 -->
 			<div ref="layoutLockScreenDateRef" class="absolute inset-0 z-[9999993] select-none text-white">
 				<!-- 时间信息 -->
 				<div class="absolute bottom-[50px] left-[30px]">
-					<div class="text-[100px] text-white">
-						{{ state.time.hm }}<span class="text-base">{{ state.time.s }}</span>
-					</div>
+					<div class="text-[100px] text-white">{{ state.time.hm }}<span class="text-base">{{ state.time.s }}</span></div>
 					<div class="text-[40px] text-white">{{ state.time.mdq }}</div>
 				</div>
 				<!-- 滑动解锁提示 -->
 				<div
-					class="group absolute bottom-[50px] right-[30px] size-10 overflow-hidden rounded-full border border-white/30 bg-white/10 text-center leading-10 text-white opacity-80 transition-all duration-300 hover:border-white/50 hover:bg-white/20 hover:opacity-100 hover:shadow-[0_0_12px_rgba(255,255,255,0.5)]">
+					class="group absolute bottom-[50px] right-[30px] size-10 overflow-hidden rounded-full border border-white/30 bg-white/10 text-center leading-10 text-white opacity-80 transition-all duration-300 hover:border-white/50 hover:bg-white/20 hover:opacity-100 hover:shadow-[0_0_12px_rgba(255,255,255,0.5)]"
+				>
 					<SvgIcon name="ele-Top" class="transition-transform duration-300 group-hover:-translate-y-10" />
 					<div
-						class="pointer-events-none absolute left-1/2 top-[150%] w-9 -translate-x-1/2 -translate-y-1/2 text-xs leading-tight text-white opacity-0 transition-all duration-300 group-hover:top-1/2 group-hover:opacity-100">
+						class="pointer-events-none absolute left-1/2 top-[150%] w-9 -translate-x-1/2 -translate-y-1/2 text-xs leading-tight text-white opacity-0 transition-all duration-300 group-hover:top-1/2 group-hover:opacity-100"
+					>
 						{{ t('lockScreen.slideToUnlock') }}
 					</div>
 				</div>
 			</div>
 			<!-- 登录面板 -->
 			<transition name="el-zoom-in-center">
-				<div v-show="state.isShowLoockLogin"
-					class="relative z-[9999994] flex h-full w-full flex-col justify-center text-white">
+				<div v-show="state.isShowLoockLogin" class="relative z-[9999994] flex h-full w-full flex-col justify-center text-white">
 					<div class="m-auto text-center">
 						<!-- 头像 -->
 						<div class="mx-auto size-[180px]">
@@ -40,9 +38,13 @@
 						<div class="my-4 mb-8 text-2xl">{{ formData.username }}</div>
 						<!-- 密码输入 -->
 						<div>
-							<el-input ref="layoutLockScreenInputRef" v-model="state.lockScreenPassword"
-								:placeholder="t('lockScreen.enterPassword')" type="password"
-								@keyup.enter.native.stop="onLockScreenSubmit()">
+							<el-input
+								ref="layoutLockScreenInputRef"
+								v-model="state.lockScreenPassword"
+								:placeholder="t('lockScreen.enterPassword')"
+								type="password"
+								@keyup.enter.native.stop="onLockScreenSubmit()"
+							>
 								<template #append>
 									<el-button @click="onLockScreenSubmit">
 										<el-icon class="el-input__icon"><ele-Right /></el-icon>
@@ -56,8 +58,7 @@
 					<div class="absolute bottom-[30px] right-[30px] flex gap-4">
 						<SvgIcon name="ele-Microphone" :size="20" class="cursor-pointer opacity-80 hover:opacity-100" />
 						<SvgIcon name="ele-AlarmClock" :size="20" class="cursor-pointer opacity-80 hover:opacity-100" />
-						<SvgIcon name="ele-SwitchButton" :size="20"
-							class="cursor-pointer opacity-80 hover:opacity-100" />
+						<SvgIcon name="ele-SwitchButton" :size="20" class="cursor-pointer opacity-80 hover:opacity-100" />
 					</div>
 				</div>
 			</transition>
@@ -158,11 +159,7 @@ const handleLockScreenCountdown = () => {
 	}
 };
 
-const { pause: pauseLockScreenTimer, resume: resumeLockScreenTimer } = useIntervalFn(
-	handleLockScreenCountdown,
-	1000,
-	{ immediate: false }
-);
+const { pause: pauseLockScreenTimer, resume: resumeLockScreenTimer } = useIntervalFn(handleLockScreenCountdown, 1000, { immediate: false });
 
 const initLockScreen = () => {
 	if (themeConfig.value.isLockScreen) {

@@ -12,14 +12,7 @@
 					<div class="flex flex-wrap items-center gap-2">
 						<el-checkbox :label="$t('common.expand')" @change="handleExpand" size="small" />
 						<el-checkbox :label="$t('common.selectAll')" @change="handleSelectAll" size="small" />
-						<el-button
-							link
-							v-auth="'sys_role_edit'"
-							size="small"
-							class="ml-3"
-							:loading="cacheLoading"
-							@click="handleClearCache"
-						>
+						<el-button link v-auth="'sys_role_edit'" size="small" class="ml-3" :loading="cacheLoading" @click="handleClearCache">
 							{{ $t('sysrole.refreshCache') }}
 						</el-button>
 					</div>
@@ -185,9 +178,7 @@ const SUPER_ADMIN_ROLE_ID = '1';
 const onSubmit = async () => {
 	// 超级管理员角色必须包含【分配权限】菜单
 	if (state.roleId === SUPER_ADMIN_ROLE_ID) {
-		const checkedMenuNames = menuTree.value
-			.getCheckedNodes()
-			.map((item: { name: string }) => item.name);
+		const checkedMenuNames = menuTree.value.getCheckedNodes().map((item: { name: string }) => item.name);
 
 		if (!checkedMenuNames.includes(t('sysrole.assignPermissionMenu'))) {
 			useMessage().error(t('sysrole.mustCheckOneTip'));
@@ -232,4 +223,3 @@ defineExpose({
 	openDialog,
 });
 </script>
-

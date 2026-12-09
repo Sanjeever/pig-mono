@@ -18,7 +18,6 @@ export function list(query?: Object) {
 	});
 }
 
-
 export function getParserPlugins() {
 	return request({
 		url: '/admin/dsconf/parser-plugins',

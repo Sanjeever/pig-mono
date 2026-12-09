@@ -15,23 +15,10 @@
 		</el-row>
 		<el-row>
 			<div class="mb8" style="width: 100%">
-				<el-button
-					icon="folder-add"
-					type="primary"
-					class="ml10"
-					@click="formDialogRef.openDialog()"
-					v-auth="'sys_message_add'"
-				>
+				<el-button icon="folder-add" type="primary" class="ml10" @click="formDialogRef.openDialog()" v-auth="'sys_message_add'">
 					{{ $t('common.addBtn') }}
 				</el-button>
-				<el-button
-					plain
-					:disabled="multiple"
-					icon="Delete"
-					type="primary"
-					v-auth="'sys_message_del'"
-					@click="handleDelete(selectObjs)"
-				>
+				<el-button plain :disabled="multiple" icon="Delete" type="primary" v-auth="'sys_message_del'" @click="handleDelete(selectObjs)">
 					{{ $t('common.delBtn') }}
 				</el-button>
 				<right-toolbar
@@ -74,9 +61,7 @@
 			<el-table-column prop="sort" :label="t('internal.sort')" show-overflow-tooltip />
 			<el-table-column :label="$t('common.action')" width="300">
 				<template #default="scope">
-					<el-button icon="view" text type="primary" @click="contentRef.openDialog(scope.row)"
-						>{{ t('internal.detail') }}
-					</el-button>
+					<el-button icon="view" text type="primary" @click="contentRef.openDialog(scope.row)">{{ t('internal.detail') }} </el-button>
 					<el-button
 						icon="BellFilled"
 						text
@@ -149,8 +134,7 @@ const state: BasicTableProps = reactive<BasicTableProps>({
 	pageList: fetchList,
 });
 
-const { getDataList, currentChangeHandle, sizeChangeHandle, sortChangeHandle, downBlobFile, tableStyle } =
-	useTable(state);
+const { getDataList, currentChangeHandle, sizeChangeHandle, sortChangeHandle, downBlobFile, tableStyle } = useTable(state);
 
 const resetQuery = (): void => {
 	queryRef.value?.resetFields();
@@ -199,4 +183,3 @@ const handleSend = async (id: string): Promise<void> => {
 	}
 };
 </script>
-

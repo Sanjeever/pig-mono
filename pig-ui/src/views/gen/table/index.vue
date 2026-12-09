@@ -159,5 +159,4 @@ const handleSelectionChange = (selection: any[]) => {
 const openBatchGenDialog = () => {
 	batchGenDialogRef.value.openDialog(state.selectObjs, state.queryForm.dsName);
 };
-
 </script>

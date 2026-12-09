@@ -84,15 +84,7 @@ interface Pager {
  * ```
  */
 export function usePaging(options: Options) {
-	const {
-		page = 1,
-		size = 15,
-		fetchFun,
-		params = {},
-		firstLoading = false,
-		beforeRequest,
-		afterRequest,
-	} = options;
+	const { page = 1, size = 15, fetchFun, params = {}, firstLoading = false, beforeRequest, afterRequest } = options;
 
 	/** 记录分页初始参数，用于重置 */
 	const paramsInit: Record<any, any> = Object.assign({}, toRaw(params));

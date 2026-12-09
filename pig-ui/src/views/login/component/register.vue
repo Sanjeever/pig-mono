@@ -9,8 +9,14 @@
 	<el-form size="large" class="login-content-form" :rules="dataRules" ref="dataFormRef" :model="state.ruleForm">
 		<!-- 用户名 -->
 		<el-form-item class="mb-6 login-animation1" prop="username">
-			<el-input text :placeholder="$t('password.accountPlaceholder1')" v-model="state.ruleForm.username" clearable
-				autocomplete="off" class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200">
+			<el-input
+				text
+				:placeholder="$t('password.accountPlaceholder1')"
+				v-model="state.ruleForm.username"
+				clearable
+				autocomplete="off"
+				class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
+			>
 				<template #prefix>
 					<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
 						<ele-User />
@@ -21,9 +27,14 @@
 
 		<!-- 密码 -->
 		<el-form-item class="mb-6 login-animation2" prop="password">
-			<strength-meter :placeholder="$t('password.accountPlaceholder2')" v-model="state.ruleForm.password"
-				autocomplete="off" class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
-				:maxLength="12" :minLength="10">
+			<strength-meter
+				:placeholder="$t('password.accountPlaceholder2')"
+				v-model="state.ruleForm.password"
+				autocomplete="off"
+				class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
+				:maxLength="12"
+				:minLength="10"
+			>
 				<template #prefix>
 					<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
 						<ele-Unlock />
@@ -34,8 +45,15 @@
 
 		<!-- 手机号 -->
 		<el-form-item class="mb-6 login-animation3" prop="phone">
-			<el-input text type="tel" :placeholder="$t('password.phonePlaceholder4')" v-model="state.ruleForm.phone"
-				clearable autocomplete="off" class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200">
+			<el-input
+				text
+				type="tel"
+				:placeholder="$t('password.phonePlaceholder4')"
+				v-model="state.ruleForm.phone"
+				clearable
+				autocomplete="off"
+				class="rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
+			>
 				<template #prefix>
 					<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
 						<ele-Position />
@@ -47,9 +65,15 @@
 		<!-- 验证码 -->
 		<el-form-item class="mb-6 login-animation3" prop="code">
 			<div class="flex w-full gap-3">
-				<el-input text maxlength="4" :placeholder="$t('register.codePlaceholder')" v-model="state.ruleForm.code"
-					clearable autocomplete="off"
-					class="flex-1 rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200">
+				<el-input
+					text
+					maxlength="4"
+					:placeholder="$t('register.codePlaceholder')"
+					v-model="state.ruleForm.code"
+					clearable
+					autocomplete="off"
+					class="flex-1 rounded-md h-11 bg-gray-50 dark:bg-slate-700 dark:text-slate-200"
+				>
 					<template #prefix>
 						<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
 							<ele-Message />
@@ -61,7 +85,8 @@
 					:registered="false"
 					:validate="() => dataFormRef?.validateField('phone')"
 					text-key="register"
-					class="w-[120px] h-11 text-[13px] rounded-md font-medium transition-all duration-200">
+					class="w-[120px] h-11 text-[13px] rounded-md font-medium transition-all duration-200"
+				>
 				</SmsCodeButton>
 			</div>
 		</el-form-item>
@@ -70,24 +95,26 @@
 		<el-form-item prop="checked" class="mb-6">
 			<el-checkbox v-model="state.ruleForm.checked" class="text-sm">
 				<span class="text-gray-500 dark:text-slate-400">{{ $t('password.readAccept') }}</span>
-				<a href="#" class="mx-1 text-blue-600 dark:text-blue-400 hover:underline">{{
-					$t('password.privacyPolicy') }}</a>
+				<a href="#" class="mx-1 text-blue-600 dark:text-blue-400 hover:underline">{{ $t('password.privacyPolicy') }}</a>
 			</el-checkbox>
 		</el-form-item>
 
 		<!-- 注册按钮 -->
 		<el-form-item class="login-animation4">
-			<el-button type="primary"
+			<el-button
+				type="primary"
 				class="w-full h-11 rounded-md bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 font-medium text-base transition-all duration-200 hover:-translate-y-[1px] active:scale-[0.98]"
-				v-waves @click="handleRegister" :loading="loading">
+				v-waves
+				@click="handleRegister"
+				:loading="loading"
+			>
 				<span class="font-semibold tracking-wide">{{ $t('password.registerBtnText') }}</span>
 			</el-button>
 		</el-form-item>
 
 		<!-- 返回登录链接 -->
 		<div class="flex items-center justify-center mt-3 text-sm font-medium">
-			<a href="#" class="text-blue-600 cursor-pointer dark:text-blue-400 hover:underline"
-				@click.prevent="emit('change', LoginTypeEnum.PASSWORD)">
+			<a href="#" class="text-blue-600 cursor-pointer dark:text-blue-400 hover:underline" @click.prevent="emit('change', LoginTypeEnum.PASSWORD)">
 				{{ $t('password.backToLogin') }}
 			</a>
 		</div>
@@ -132,11 +159,11 @@ interface RuleForm {
 // 组件内部状态
 const state = reactive({
 	// 是否显示密码
-		isShowPassword: false,
-		// 表单内容
-		ruleForm: {
-			username: '', // 用户名
-			password: '', // 密码
+	isShowPassword: false,
+	// 表单内容
+	ruleForm: {
+		username: '', // 用户名
+		password: '', // 密码
 		phone: '', // 手机号
 		code: '', // 验证码
 		checked: false, // 是否同意条款
@@ -196,7 +223,7 @@ const dataRules = reactive({
 				}
 			},
 			trigger: ['change', 'blur'],
-		}
+		},
 	],
 });
 
@@ -207,7 +234,7 @@ const dataRules = reactive({
  */
 const handleRegister = async () => {
 	// 验证表单是否符合规则
-	const valid = await dataFormRef.value?.validate().catch(() => { });
+	const valid = await dataFormRef.value?.validate().catch(() => {});
 	if (!valid) {
 		return false;
 	}
@@ -225,5 +252,4 @@ const handleRegister = async () => {
 		loading.value = false;
 	}
 };
-
 </script>

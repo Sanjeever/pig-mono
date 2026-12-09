@@ -30,11 +30,7 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 			svgBuilder('./src/assets/icons/'), // 将 SVG 文件转换成 Vue 组件
 			vueSetupExtend(), // setup语法糖增强插件
 			AutoImport({
-				imports: [
-					'vue',
-					'vue-router',
-					'pinia',
-				],
+				imports: ['vue', 'vue-router', 'pinia'],
 				dts: './auto-imports.d.ts', // 自动导入类型定义文件路径
 			}),
 			{

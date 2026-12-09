@@ -30,7 +30,7 @@
 </template>
 <script setup lang="ts" name="tree">
 import { useListTableColumnApi } from '/@/api/gen/table';
-import { useMessage } from "/@/hooks/message";
+import { useMessage } from '/@/hooks/message';
 import Tip from '/@/components/Tip/index.vue';
 
 const emit = defineEmits(['update:modelValue']);

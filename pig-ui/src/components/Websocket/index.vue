@@ -49,8 +49,8 @@ onUnmounted(() => {
 
 /**
  * 初始化 WebSocket 连接
-	 * 根据当前页面协议自动选择 ws/wss，URL 中携带 access_token 进行鉴权
-	 */
+ * 根据当前页面协议自动选择 ws/wss，URL 中携带 access_token 进行鉴权
+ */
 const initWebSocket = () => {
 	const { host, protocol: pageProtocol } = window.location;
 	const protocol = pageProtocol === 'https:' ? 'wss' : 'ws';

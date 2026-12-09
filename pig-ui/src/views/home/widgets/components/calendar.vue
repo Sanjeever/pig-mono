@@ -1,13 +1,25 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["calendar"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['calendar'];
 </script>
 
 <template>
 	<el-card class="h-[360px] min-[992px]:h-96 box-card">
-		<Calendar :first-day-of-week="1" view="weekly" :locale="locale" :attributes="reminders" ref="calendar"
-			title-position="center" @did-move="weeknumberClick" @dayclick="dayClick" :masks="masks"
-			v-bind="themeConfig?.isDark ? { 'is-dark': true } : {}" transparent borderless expanded />
+		<Calendar
+			:first-day-of-week="1"
+			view="weekly"
+			:locale="locale"
+			:attributes="reminders"
+			ref="calendar"
+			title-position="center"
+			@did-move="weeknumberClick"
+			@dayclick="dayClick"
+			:masks="masks"
+			v-bind="themeConfig?.isDark ? { 'is-dark': true } : {}"
+			transparent
+			borderless
+			expanded
+		/>
 		<div v-if="calendar" class="py-4 px-6 w-full h-[18rem] overflow-y-auto">
 			<template v-for="{ day, cells } in Object.values(dayCells)">
 				<ul v-if="cells.length > 0" class="py-2 space-y-2" :key="day">

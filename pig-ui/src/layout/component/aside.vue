@@ -10,11 +10,11 @@
 </template>
 
 <script setup lang="ts" name="layoutAside">
-import {useRoutesList} from '/@/stores/routesList';
-import {useThemeConfig} from '/@/stores/themeConfig';
-import {useTagsViewRoutes} from '/@/stores/tagsViewRoutes';
+import { useRoutesList } from '/@/stores/routesList';
+import { useThemeConfig } from '/@/stores/themeConfig';
+import { useTagsViewRoutes } from '/@/stores/tagsViewRoutes';
 import mittBus from '/@/utils/mitt';
-import {useI18n} from 'vue-i18n';
+import { useI18n } from 'vue-i18n';
 
 const Logo = defineAsyncComponent(() => import('/@/layout/logo/index.vue'));
 const Vertical = defineAsyncComponent(() => import('/@/layout/navMenu/vertical.vue'));
@@ -52,16 +52,20 @@ const setCollapseStyle = computed(() => {
 	}
 
 	const widthClass = isCollapse
-		? (layout === 'columns' ? 'layout-aside-pc-1' : 'layout-aside-pc-64')
-		: (locale.value === 'en' ? 'layout-aside-pc-250' : 'layout-aside-pc-220');
+		? layout === 'columns'
+			? 'layout-aside-pc-1'
+			: 'layout-aside-pc-64'
+		: locale.value === 'en'
+			? 'layout-aside-pc-250'
+			: 'layout-aside-pc-220';
 	return [asideBrColor, widthClass];
 });
 
 // 设置是否显示左侧菜单栏
 const setShowAside = computed(() => {
-  const { layout } = themeConfig.value;
-  if (layout !== 'classic') return true;
-  return route.path !== '/home';
+	const { layout } = themeConfig.value;
+	if (layout !== 'classic') return true;
+	return route.path !== '/home';
 });
 
 const setShowLogo = computed(() => {
@@ -132,15 +136,8 @@ watch(themeConfig.value, (val) => {
 	}
 });
 // 监听路由列表和布局配置变化
-watch(
-	[
-		() => routesList.value,
-		() => themeConfig.value.layout,
-		() => themeConfig.value.isClassicSplitMenu
-	],
-		([, layout, isClassicSplitMenu]) => {
-		if (layout === 'classic' && isClassicSplitMenu) return;
-		setFilterRoutes();
-	}
-);
+watch([() => routesList.value, () => themeConfig.value.layout, () => themeConfig.value.isClassicSplitMenu], ([, layout, isClassicSplitMenu]) => {
+	if (layout === 'classic' && isClassicSplitMenu) return;
+	setFilterRoutes();
+});
 </script>

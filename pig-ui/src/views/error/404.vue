@@ -13,9 +13,7 @@
 					</div>
 				</div>
 				<div class="right">
-					<img
-						:src="errorPng"
-					/>
+					<img :src="errorPng" />
 				</div>
 			</div>
 		</div>

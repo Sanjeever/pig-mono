@@ -10,10 +10,11 @@ export function useParam(paramType: string) {
 	if (cached) return ref(cached);
 
 	const { state } = useAsyncState(
-		() => getValue(paramType).then(({ data }) => {
-			if (data) setParam(paramType, data);
-			return data || '';
-		}),
+		() =>
+			getValue(paramType).then(({ data }) => {
+				if (data) setParam(paramType, data);
+				return data || '';
+			}),
 		''
 	);
 

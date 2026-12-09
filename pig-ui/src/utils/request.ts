@@ -6,9 +6,9 @@ import { wrapEncryption, encryptRequestParams, decrypt } from './apiCrypto';
 
 // 常用header
 export enum CommonHeaderEnum {
-	'ENC_FLAG' = 'Enc-Flag',
-	'AUTHORIZATION' = 'Authorization',
-	'VERSION' = 'VERSION',
+	ENC_FLAG = 'Enc-Flag',
+	AUTHORIZATION = 'Authorization',
+	VERSION = 'VERSION',
 }
 
 /**
@@ -32,15 +32,14 @@ const service: AxiosInstance = axios.create({
  */
 service.interceptors.request.use(
 	(config: InternalAxiosRequestConfig) => {
-
 		// 统一增加Authorization请求头, skipToken 跳过增加token
 		const token = Session.getToken();
 		if (token && !config.headers?.skipToken) {
 			config.headers![CommonHeaderEnum.AUTHORIZATION] = `Bearer ${token}`;
 		}
 
-			// 增加 gray_version 请求头
-			const version = import.meta.env.VITE_GRAY_VERSION;
+		// 增加 gray_version 请求头
+		const version = import.meta.env.VITE_GRAY_VERSION;
 		if (version) {
 			config.headers![CommonHeaderEnum.VERSION] = version;
 		}

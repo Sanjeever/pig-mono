@@ -8,9 +8,6 @@ export function fetchList(query?: Object) {
 	});
 }
 
-
-
-
 export function putObj(obj?: Object) {
 	return request({
 		url: '/admin/table',

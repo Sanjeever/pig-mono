@@ -1,37 +1,35 @@
 <template>
-  <el-dialog :title="form.sensitiveId ? $t('common.editBtn') : $t('common.addBtn')" v-model="visible"
-             :close-on-click-modal="false" draggable>
-    <el-form ref="dataFormRef" :model="form" :rules="dataRules" formDialogRef label-width="90px" v-loading="loading">
-      <el-row :gutter="24">
-        <el-col :span="24" class="mb20">
-          <el-form-item :label="t('sensitive.sensitiveWord')" prop="sensitiveWord">
-            <el-input v-model="form.sensitiveWord" :placeholder="t('sensitive.inputSensitiveWordTip')"/>
-          </el-form-item>
-        </el-col>
+	<el-dialog :title="form.sensitiveId ? $t('common.editBtn') : $t('common.addBtn')" v-model="visible" :close-on-click-modal="false" draggable>
+		<el-form ref="dataFormRef" :model="form" :rules="dataRules" formDialogRef label-width="90px" v-loading="loading">
+			<el-row :gutter="24">
+				<el-col :span="24" class="mb20">
+					<el-form-item :label="t('sensitive.sensitiveWord')" prop="sensitiveWord">
+						<el-input v-model="form.sensitiveWord" :placeholder="t('sensitive.inputSensitiveWordTip')" />
+					</el-form-item>
+				</el-col>
 
-        <el-col :span="24" class="mb20">
-          <el-form-item :label="t('sensitive.sensitiveType')" prop="sensitiveType">
-            <el-radio-group v-model="form.sensitiveType">
-              <el-radio :value="item.value" v-for="(item, index) in sensitive_type" border :key="index">{{ item.label }}
-              </el-radio>
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
+				<el-col :span="24" class="mb20">
+					<el-form-item :label="t('sensitive.sensitiveType')" prop="sensitiveType">
+						<el-radio-group v-model="form.sensitiveType">
+							<el-radio :value="item.value" v-for="(item, index) in sensitive_type" border :key="index">{{ item.label }} </el-radio>
+						</el-radio-group>
+					</el-form-item>
+				</el-col>
 
-        <el-col :span="24" class="mb20">
-          <el-form-item :label="t('sensitive.remark')" prop="remark">
-            <el-input v-model="form.remark" :placeholder="t('sensitive.inputRemarkTip')"/>
-          </el-form-item>
-        </el-col>
-      </el-row>
-    </el-form>
-    <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="visible = false">{{ $t('common.cancelButtonText') }}</el-button>
-          <el-button type="primary" @click="onSubmit" :disabled="loading">{{ $t('common.confirmButtonText') }}</el-button>
-        </span>
-    </template>
-  </el-dialog>
+				<el-col :span="24" class="mb20">
+					<el-form-item :label="t('sensitive.remark')" prop="remark">
+						<el-input v-model="form.remark" :placeholder="t('sensitive.inputRemarkTip')" />
+					</el-form-item>
+				</el-col>
+			</el-row>
+		</el-form>
+		<template #footer>
+			<span class="dialog-footer">
+				<el-button @click="visible = false">{{ $t('common.cancelButtonText') }}</el-button>
+				<el-button type="primary" @click="onSubmit" :disabled="loading">{{ $t('common.confirmButtonText') }}</el-button>
+			</span>
+		</template>
+	</el-dialog>
 </template>
 
 <script setup lang="ts" name="SysSensitiveWordDialog">

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["sys-log"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['sys-log'];
 </script>
 <template>
 	<el-card class="min-h-[300px] min-[992px]:h-96 box-card">
@@ -59,5 +59,4 @@ const handleRoutr = () => {
 };
 </script>
 
-<style scoped lang="scss">
-</style>
+<style scoped lang="scss"></style>

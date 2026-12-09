@@ -10,13 +10,13 @@ export const useUserInfo = defineStore('userInfo', {
 	state: (): UserInfosState => ({
 		userInfos: {
 			userName: '',
-				photo: '',
-				time: 0,
-				roles: [],
-				authBtnList: [],
-				deptId: '',
-				deptName: '',
-				deptList: [],
+			photo: '',
+			time: 0,
+			roles: [],
+			authBtnList: [],
+			deptId: '',
+			deptName: '',
+			deptList: [],
 		},
 	}),
 
@@ -125,28 +125,28 @@ export const useUserInfo = defineStore('userInfo', {
 		 * @function setUserInfos
 		 * @async
 		 */
-			async setUserInfos() {
-				await getUserInfo().then((res) => {
-					// 解构后台返回数据
-					const { deptList = [], deptId, roleList, permissions } = res.data;
+		async setUserInfos() {
+			await getUserInfo().then((res) => {
+				// 解构后台返回数据
+				const { deptList = [], deptId, roleList, permissions } = res.data;
 
-					const userInfo: any = {
-						user: res.data,
-						time: new Date().getTime(),
-						roles: roleList,
-						authBtnList: permissions,
-						deptId: deptId || '',
-						deptList
-					};
-					this.userInfos = userInfo;
+				const userInfo: any = {
+					user: res.data,
+					time: new Date().getTime(),
+					roles: roleList,
+					authBtnList: permissions,
+					deptId: deptId || '',
+					deptList,
+				};
+				this.userInfos = userInfo;
 
-					//设置部门（使用主部门）
-					this.updateDeptInfo(deptId);
-				});
-			},
+				//设置部门（使用主部门）
+				this.updateDeptInfo(deptId);
+			});
+		},
 
-			/**
-			 * 更新部门信息方法
+		/**
+		 * 更新部门信息方法
 		 * @function updateDeptInfo
 		 * @param {string} deptId - 部门ID
 		 */

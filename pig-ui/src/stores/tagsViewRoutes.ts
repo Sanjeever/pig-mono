@@ -28,8 +28,8 @@ export const useTagsViewRoutes = defineStore('tagsViewRoutes', {
 			const { themeConfig } = storeToRefs(storesThemeConfig);
 			// 判断已经存储的长度,如果超过主题设置则警告
 			if (this.favoriteRoutes.length > themeConfig.value.quickLinkNum) {
-				useMessage().error(i18n.global.t('tagsView.favoriteMax'))
-				return
+				useMessage().error(i18n.global.t('tagsView.favoriteMax'));
+				return;
 			}
 			this.favoriteRoutes.unshift(item);
 		},

@@ -81,6 +81,6 @@ watch(
 			item.meta.loading = true;
 			closeIframeLoading(route.fullPath, item);
 		});
-	},
+	}
 );
 </script>

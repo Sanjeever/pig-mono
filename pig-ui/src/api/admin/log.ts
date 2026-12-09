@@ -16,7 +16,6 @@ export const delObj = (ids: object) => {
 	});
 };
 
-
 export const getSum = (params?: Object) => {
 	return request({
 		url: '/admin/log/sum',

@@ -1,10 +1,5 @@
 <template>
-	<el-dialog
-		:title="form.id ? $t('common.editBtn') : $t('common.addBtn')"
-		v-model="visible"
-		:close-on-click-modal="false"
-		draggable
-	>
+	<el-dialog :title="form.id ? $t('common.editBtn') : $t('common.addBtn')" v-model="visible" :close-on-click-modal="false" draggable>
 		<el-form ref="dataFormRef" :model="form" :rules="dataRules" formDialogRef label-width="100px" v-loading="loading">
 			<el-form-item :label="t('email.configName')" prop="configName">
 				<el-input v-model="form.configName" :placeholder="t('email.inputConfigNameTip')" />
@@ -30,9 +25,7 @@
 				<el-col :span="12" class="mb20">
 					<el-form-item :label="t('email.isSSL')" prop="configValue.isSSL">
 						<el-radio-group v-model="form.configValue.isSSL">
-							<el-radio :key="index" :value="item.value" border v-for="(item, index) in yes_no_type">{{
-								item.label
-							}}</el-radio>
+							<el-radio :key="index" :value="item.value" border v-for="(item, index) in yes_no_type">{{ item.label }}</el-radio>
 						</el-radio-group>
 					</el-form-item>
 				</el-col>
@@ -55,18 +48,14 @@
 				<el-col :span="12" class="mb20">
 					<el-form-item :label="t('email.isAuth')" prop="configValue.isAuth">
 						<el-radio-group v-model="form.configValue.isAuth">
-							<el-radio :key="index" :value="item.value" border v-for="(item, index) in yes_no_type">{{
-								item.label
-							}}</el-radio>
+							<el-radio :key="index" :value="item.value" border v-for="(item, index) in yes_no_type">{{ item.label }}</el-radio>
 						</el-radio-group>
 					</el-form-item>
 				</el-col>
 				<el-col :span="12" class="mb20">
 					<el-form-item :label="t('email.configStatus')" prop="configStatus">
 						<el-radio-group v-model="form.configStatus">
-							<el-radio :key="index" :value="item.value" border v-for="(item, index) in yes_no_type">{{
-								item.label
-							}}</el-radio>
+							<el-radio :key="index" :value="item.value" border v-for="(item, index) in yes_no_type">{{ item.label }}</el-radio>
 						</el-radio-group>
 					</el-form-item>
 				</el-col>

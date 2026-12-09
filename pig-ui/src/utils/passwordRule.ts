@@ -35,14 +35,12 @@ const PASSWORD_RULE_ERROR_KEYS: Record<PasswordRule, string> = {
  * 由 PASSWORD_RULE_SYMBOLS 与长度常量动态拼装，避免符号集和长度散落在多处。
  */
 const PASSWORD_RULE_PATTERNS: Record<PasswordRule, RegExp> = {
-	[PasswordRule.LetterNumber]: new RegExp(
-		`^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`,
-	),
+	[PasswordRule.LetterNumber]: new RegExp(`^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`),
 	[PasswordRule.LetterNumberSymbol]: new RegExp(
-		`^(?=.*[A-Za-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`,
+		`^(?=.*[A-Za-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`
 	),
 	[PasswordRule.UpperLowerNumberSymbol]: new RegExp(
-		`^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`,
+		`^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`
 	),
 };
 

@@ -48,14 +48,14 @@ const notifyParentWindow = (message: Record<string, any>) => {
  * 绑定社交账号
  */
 const bindSocialAccount = async (state: string, code: string) => {
-		await bindSocialAccountRequest(state, code);
+	await bindSocialAccountRequest(state, code);
 
-		await useMessageBox().confirm(t('socialLogin.bindSuccess'));
+	await useMessageBox().confirm(t('socialLogin.bindSuccess'));
 
-		// 通知父窗口绑定成功
-		notifyParentWindow({ type: 'social-bind-success' });
+	// 通知父窗口绑定成功
+	notifyParentWindow({ type: 'social-bind-success' });
 
-		window.close();
+	window.close();
 };
 
 /**

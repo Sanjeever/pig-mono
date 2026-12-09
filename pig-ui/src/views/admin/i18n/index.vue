@@ -55,7 +55,7 @@
 				@selection-change="handleSelectionChange"
 				@sort-change="sortChangeHandle"
 				style="width: 100%"
-        row-key="id"
+				row-key="id"
 				v-loading="state.loading"
 				border
 				:cell-style="tableStyle.cellStyle"

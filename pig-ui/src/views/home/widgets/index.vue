@@ -163,14 +163,14 @@ interface WidgetListItem {
 
 const { t } = useI18n();
 
-	const defaultGrid = ref({
-		layout: [7, 7, 10],
-		copmsList: [
-			['current-user', 'favorite-menu', 'sys-log-line', 'session-uv-summary'],
-			['news', 'sys-log', 'popular-pages'],
-			['calendar', 'device-distribution', 'browser-distribution'],
-		],
-	});
+const defaultGrid = ref({
+	layout: [7, 7, 10],
+	copmsList: [
+		['current-user', 'favorite-menu', 'sys-log-line', 'session-uv-summary'],
+		['news', 'sys-log', 'popular-pages'],
+		['calendar', 'device-distribution', 'browser-distribution'],
+	],
+});
 
 const roleDefaultGrid = ref(JSON.parse(JSON.stringify(defaultGrid.value)));
 const allowedWidgetKeys = ref<Set<string> | null>(null);
@@ -186,9 +186,7 @@ const loadRoleDefaultGrid = async (): Promise<boolean> => {
 		if (config.layoutConfig) {
 			const layout = JSON.parse(config.layoutConfig);
 			// 过滤掉不在允许列表中的组件
-			layout.copmsList = layout.copmsList.map((col: string[]) =>
-				col.filter((key: string) => allowedKeys.has(key))
-			);
+			layout.copmsList = layout.copmsList.map((col: string[]) => col.filter((key: string) => allowedKeys.has(key)));
 			roleDefaultGrid.value = layout;
 		}
 		allowedWidgetKeys.value = allowedKeys;
@@ -307,11 +305,7 @@ onMounted(async () => {
 				// 后台新增/删除组件时，强制重置为后台配置
 				// API 失败时（roleLoaded=false）拒绝使用本地配置
 				const allowed = allowedWidgetKeys.value;
-				const allAllowed =
-					roleLoaded &&
-					allowed !== null &&
-					localKeys.length === allowed.size &&
-					localKeys.every((k) => allowed.has(k));
+				const allAllowed = roleLoaded && allowed !== null && localKeys.length === allowed.size && localKeys.every((k) => allowed.has(k));
 				if (allAllowed) {
 					grid.value = local;
 					layoutReady.value = true;
@@ -381,7 +375,9 @@ onMounted(async () => {
 	margin-bottom: 12px;
 	min-height: 100px;
 	position: relative;
-	transition: box-shadow 0.2s ease, border-color 0.2s ease;
+	transition:
+		box-shadow 0.2s ease,
+		border-color 0.2s ease;
 
 	&:hover {
 		border-color: var(--el-border-color-light);

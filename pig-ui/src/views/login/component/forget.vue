@@ -41,7 +41,7 @@
 				>
 					<template #prefix>
 						<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
-							<ele-Position/>
+							<ele-Position />
 						</el-icon>
 					</template>
 				</el-input>
@@ -65,7 +65,7 @@
 			>
 				<template #prefix>
 					<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
-						<ele-Unlock/>
+						<ele-Unlock />
 					</el-icon>
 				</template>
 			</strength-meter>
@@ -83,7 +83,7 @@
 			>
 				<template #prefix>
 					<el-icon class="text-gray-400 el-input__icon dark:text-slate-400">
-						<ele-Unlock/>
+						<ele-Unlock />
 					</el-icon>
 				</template>
 			</strength-meter>
@@ -104,116 +104,112 @@
 
 		<!-- 返回登录链接 -->
 		<div class="flex items-center justify-center mt-3 text-sm font-medium">
-			<a
-				href="#"
-				class="text-blue-600 cursor-pointer dark:text-blue-400 hover:underline"
-				@click.prevent="emit('change', LoginTypeEnum.PASSWORD)"
-			>
+			<a href="#" class="text-blue-600 cursor-pointer dark:text-blue-400 hover:underline" @click.prevent="emit('change', LoginTypeEnum.PASSWORD)">
 				{{ $t('password.backToLogin') }}
 			</a>
 		</div>
 	</el-form>
 </template>
 
-  <script setup lang="ts" name="forget">
-  import {LoginTypeEnum} from '/@/api/login';
-  import {forgetUserPassword} from '/@/api/admin/user';
-  import SmsCodeButton from '/@/components/Verifition/SmsCodeButton.vue';
-  import {useMessage} from '/@/hooks/message';
-  import {rule} from '/@/utils/validate';
-  import {useI18n} from 'vue-i18n';
-  import type { FormInstance } from 'element-plus';
-  import { useSiteConfig } from '/@/stores/siteConfig';
-  import { createPasswordRuleValidator } from '/@/utils/passwordRule';
-  
-  const {t} = useI18n();
-  const { siteConfig } = storeToRefs(useSiteConfig());
-  const emit = defineEmits(['afterSuccess', 'change']);
-  
-  // 按需加载组件
-  const StrengthMeter = defineAsyncComponent(() => import('/@/components/StrengthMeter/index.vue'));
+<script setup lang="ts" name="forget">
+import { LoginTypeEnum } from '/@/api/login';
+import { forgetUserPassword } from '/@/api/admin/user';
+import SmsCodeButton from '/@/components/Verifition/SmsCodeButton.vue';
+import { useMessage } from '/@/hooks/message';
+import { rule } from '/@/utils/validate';
+import { useI18n } from 'vue-i18n';
+import type { FormInstance } from 'element-plus';
+import { useSiteConfig } from '/@/stores/siteConfig';
+import { createPasswordRuleValidator } from '/@/utils/passwordRule';
 
-  // 表单引用
-  const dataFormRef = ref<FormInstance>();
+const { t } = useI18n();
+const { siteConfig } = storeToRefs(useSiteConfig());
+const emit = defineEmits(['afterSuccess', 'change']);
 
-  // 加载中状态
-  const loading = ref(false);
+// 按需加载组件
+const StrengthMeter = defineAsyncComponent(() => import('/@/components/StrengthMeter/index.vue'));
 
-  const forgetFormData = reactive({
-    phone: '',
-    code: '',
-    newpassword1: '',
-    newpassword2: '',
-  });
+// 表单引用
+const dataFormRef = ref<FormInstance>();
 
-  const validatorPassword2 = (rule: any, value: any, callback: any) => {
-    if (value !== forgetFormData.newpassword1) {
-        callback(new Error(t('forget.passwordRule')));
-    } else {
-        callback();
-    }
-  };
+// 加载中状态
+const loading = ref(false);
 
-  const passwordRuleValidator = createPasswordRuleValidator(() => siteConfig.value.passwordRule, t);
+const forgetFormData = reactive({
+	phone: '',
+	code: '',
+	newpassword1: '',
+	newpassword2: '',
+});
 
-  // 表单验证规则
-  const dataRules = reactive({
-    phone: [{required: true, trigger: 'blur', validator: rule.validatePhone}],
-    code: [
-      { pattern: /^\d{4}$/, message: t('mobile.codeLength'), trigger: 'blur' },
-      {
-        required: true,
-        trigger: 'blur',
-        message: t('mobile.codeRequired'),
-      },
-    ],
-    newpassword1: [
-        {
-            required: true,
-            message: t('forget.passwordEmpty'),
-            trigger: 'blur',
-        },
-        {validator: passwordRuleValidator, trigger: 'blur'},
-    ],
-    newpassword2: [
-        {
-            required: true,
-            message: t('forget.passwordEmpty'),
-            trigger: 'blur',
-        },
-        {validator: validatorPassword2, trigger: 'blur'},
-    ]
-  });
+const validatorPassword2 = (rule: any, value: any, callback: any) => {
+	if (value !== forgetFormData.newpassword1) {
+		callback(new Error(t('forget.passwordRule')));
+	} else {
+		callback();
+	}
+};
 
-  /**
-   * 处理重置密码事件
-   * @description 验证表单并执行密码重置操作
-   * @returns 重置是否成功
-   */
-  const handleResetPassword = async () => {
-    if (!dataFormRef.value) return false;
+const passwordRuleValidator = createPasswordRuleValidator(() => siteConfig.value.passwordRule, t);
 
-    // 验证表单是否符合规则
-    const valid = await dataFormRef.value.validate().catch(() => false);
-    if (!valid) return false;
+// 表单验证规则
+const dataRules = reactive({
+	phone: [{ required: true, trigger: 'blur', validator: rule.validatePhone }],
+	code: [
+		{ pattern: /^\d{4}$/, message: t('mobile.codeLength'), trigger: 'blur' },
+		{
+			required: true,
+			trigger: 'blur',
+			message: t('mobile.codeRequired'),
+		},
+	],
+	newpassword1: [
+		{
+			required: true,
+			message: t('forget.passwordEmpty'),
+			trigger: 'blur',
+		},
+		{ validator: passwordRuleValidator, trigger: 'blur' },
+	],
+	newpassword2: [
+		{
+			required: true,
+			message: t('forget.passwordEmpty'),
+			trigger: 'blur',
+		},
+		{ validator: validatorPassword2, trigger: 'blur' },
+	],
+});
 
-    try {
-        // 开始加载
-        loading.value = true;
-        // 调用重置密码API
-        await forgetUserPassword(forgetFormData);
-        // 成功提示
-        useMessage().success(t('forget.resetSuccess'));
-        // 触发跳转到登录页面
-        emit('change', LoginTypeEnum.PASSWORD);
-        return true;
-    } catch (err: any) {
-        // 提示错误信息
-        useMessage().error(err.msg || t('errors.networkError'));
-        return false;
-    } finally {
-        // 结束加载状态
-        loading.value = false;
-    }
-  };
-  </script>
+/**
+ * 处理重置密码事件
+ * @description 验证表单并执行密码重置操作
+ * @returns 重置是否成功
+ */
+const handleResetPassword = async () => {
+	if (!dataFormRef.value) return false;
+
+	// 验证表单是否符合规则
+	const valid = await dataFormRef.value.validate().catch(() => false);
+	if (!valid) return false;
+
+	try {
+		// 开始加载
+		loading.value = true;
+		// 调用重置密码API
+		await forgetUserPassword(forgetFormData);
+		// 成功提示
+		useMessage().success(t('forget.resetSuccess'));
+		// 触发跳转到登录页面
+		emit('change', LoginTypeEnum.PASSWORD);
+		return true;
+	} catch (err: any) {
+		// 提示错误信息
+		useMessage().error(err.msg || t('errors.networkError'));
+		return false;
+	} finally {
+		// 结束加载状态
+		loading.value = false;
+	}
+};
+</script>

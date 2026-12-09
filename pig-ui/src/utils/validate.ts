@@ -1,5 +1,5 @@
 // @ts-nocheck
-import {i18n} from '/@/i18n/index';
+import { i18n } from '/@/i18n/index';
 
 /**
  * 判断是否为空
@@ -344,7 +344,7 @@ export const getRegExp = function (validatorName: string): string {
 		noChinese: '^[^\u4e00-\u9fa5]+$',
 		chinese: '^[\u4e00-\u9fa5]+$',
 		email: '^([-_A-Za-z0-9.]+)@([_A-Za-z0-9]+\\.)+[A-Za-z0-9]{2,3}$',
-		url: '(https?|ftp|file)://[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]'
+		url: '(https?|ftp|file)://[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]',
 	};
 	return commonRegExp[validatorName];
 };
@@ -358,19 +358,19 @@ export const getRegExp = function (validatorName: string): string {
  * @param defaultErrorMsg - 默认错误消息
  */
 const validateFn = (validatorName: string, rule: any, value: any, callback: any, defaultErrorMsg: string) => {
-  if (validateNull(value) || value.length <= 0) {
-    callback();
-    return;
-  }
+	if (validateNull(value) || value.length <= 0) {
+		callback();
+		return;
+	}
 
-  const reg = new RegExp(getRegExp(validatorName));
+	const reg = new RegExp(getRegExp(validatorName));
 
-  if (!reg.test(value)) {
-    const errTxt = rule.errorMsg || defaultErrorMsg;
-    callback(new Error(errTxt));
-  } else {
-    callback();
-  }
+	if (!reg.test(value)) {
+		const errTxt = rule.errorMsg || defaultErrorMsg;
+		callback(new Error(errTxt));
+	} else {
+		callback();
+	}
 };
 
 /**
@@ -426,11 +426,7 @@ export const clearMaskedField = (value: string | undefined, maskChar: string = '
  * clearMaskedFields(user, ['phone', 'password']);
  * // user = { phone: undefined, password: undefined, name: 'John' }
  */
-export const clearMaskedFields = <T extends Record<string, any>>(
-	obj: T,
-	fields: (keyof T)[],
-	maskChar: string = '**'
-): T => {
+export const clearMaskedFields = <T extends Record<string, any>>(obj: T, fields: (keyof T)[], maskChar: string = '**'): T => {
 	fields.forEach((field) => {
 		if (obj[field] !== undefined && isMaskedValue(obj[field], maskChar)) {
 			obj[field] = undefined;

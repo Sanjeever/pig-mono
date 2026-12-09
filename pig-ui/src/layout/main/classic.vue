@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts" name="layoutClassic">
-import {useThemeConfig} from '/@/stores/themeConfig';
+import { useThemeConfig } from '/@/stores/themeConfig';
 import { until } from '@vueuse/core';
 
 const LayoutAside = defineAsyncComponent(() => import('/@/layout/component/aside.vue'));
@@ -25,8 +25,8 @@ const route = useRoute();
 const { themeConfig } = storeToRefs(useThemeConfig());
 
 const isTagsview = computed(() => {
-  const { layout } = themeConfig.value;
-  if (layout === 'classic' && route.path === '/home') return false;
+	const { layout } = themeConfig.value;
+	if (layout === 'classic' && route.path === '/home') return false;
 	return themeConfig.value.isTagsview;
 });
 
@@ -35,7 +35,7 @@ const updateScrollbar = () => {
 };
 
 const initScrollBarHeight = async () => {
-	await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch(v => !!v, { timeout: 3000 });
+	await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch((v) => !!v, { timeout: 3000 });
 	await nextTick();
 	updateScrollbar();
 	if (layoutMainRef.value?.layoutMainScrollbarRef?.wrapRef) {
@@ -47,17 +47,15 @@ onMounted(() => {
 	initScrollBarHeight();
 });
 
-watch(() => route.path, () => {
-	initScrollBarHeight();
-});
+watch(
+	() => route.path,
+	() => {
+		initScrollBarHeight();
+	}
+);
 
 watch(
-	[
-		() => themeConfig.value.isCollapse,
-		() => themeConfig.value.isShowLogo,
-		() => themeConfig.value.isTagsview,
-		() => themeConfig.value.layout
-	],
+	[() => themeConfig.value.isCollapse, () => themeConfig.value.isShowLogo, () => themeConfig.value.isTagsview, () => themeConfig.value.layout],
 	() => {
 		updateScrollbar();
 	}

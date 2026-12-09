@@ -1,6 +1,6 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["session-uv-summary"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['session-uv-summary'];
 </script>
 <template>
 	<el-card v-loading="loading" class="box-card h-96">

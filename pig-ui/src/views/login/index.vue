@@ -1,7 +1,5 @@
 <template>
-	<div class="relative flex items-center justify-center min-h-screen overflow-hidden min-w-screen"
-		:style="backgroundStyle">
-
+	<div class="relative flex items-center justify-center min-h-screen overflow-hidden min-w-screen" :style="backgroundStyle">
 		<!-- 右上角控制组件 -->
 		<div class="absolute z-20 top-6 right-6">
 			<Control />
@@ -9,15 +7,12 @@
 
 		<!-- 居中登录卡片 -->
 		<div
-			class="login-card relative z-10 w-full md:w-[560px] h-auto min-h-[690px] rounded-none md:rounded-2xl px-8 py-10 md:px-[120px] md:py-[80px] transition-all duration-600 animate-slide-in-up">
+			class="login-card relative z-10 w-full md:w-[560px] h-auto min-h-[690px] rounded-none md:rounded-2xl px-8 py-10 md:px-[120px] md:py-[80px] transition-all duration-600 animate-slide-in-up"
+		>
 			<!-- Logo 和品牌区域 -->
 			<div class="flex items-center justify-center mb-8">
 				<div class="flex items-center justify-center rounded-lg logo-container w-14 h-14">
-					<img v-if="!logoError"
-						class="object-contain w-9 h-9"
-						:src="logoSrc"
-						alt="Logo"
-						@error="logoError = true" />
+					<img v-if="!logoError" class="object-contain w-9 h-9" :src="logoSrc" alt="Logo" @error="logoError = true" />
 					<img v-else class="object-contain w-9 h-9" :src="logo" alt="Logo" />
 				</div>
 				<div class="ml-5 text-4xl font-bold text-gray-900 dark:text-white">
@@ -25,17 +20,13 @@
 				</div>
 			</div>
 
-				<!-- 登录表单组件 -->
-				<div class="w-full">
-				<register v-if="loginType === LoginTypeEnum.REGISTER && siteConfig.registerEnable"
-					@change="changeLoginType" />
-				<password v-if="loginType === LoginTypeEnum.PASSWORD" @signInSuccess="signInSuccess"
-					@change="changeLoginType" />
-				<mobile v-if="loginType === LoginTypeEnum.MOBILE && siteConfig.smsLoginEnable"
-					@signInSuccess="signInSuccess" @change="changeLoginType" />
+			<!-- 登录表单组件 -->
+			<div class="w-full">
+				<register v-if="loginType === LoginTypeEnum.REGISTER && siteConfig.registerEnable" @change="changeLoginType" />
+				<password v-if="loginType === LoginTypeEnum.PASSWORD" @signInSuccess="signInSuccess" @change="changeLoginType" />
+				<mobile v-if="loginType === LoginTypeEnum.MOBILE && siteConfig.smsLoginEnable" @signInSuccess="signInSuccess" @change="changeLoginType" />
 				<expire v-if="loginType === LoginTypeEnum.EXPIRE" :username="username" @change="changeLoginType" />
-				<forget v-if="loginType === LoginTypeEnum.FORGET && siteConfig.resetPassword"
-					@change="changeLoginType" />
+				<forget v-if="loginType === LoginTypeEnum.FORGET && siteConfig.resetPassword" @change="changeLoginType" />
 
 				<!-- 社交登录（包含内置分割线） -->
 				<social @signInSuccess="signInSuccess" v-if="siteConfig.socialLoginEnable" />
@@ -90,9 +81,7 @@ const router = useRouter();
 // 登录方式
 const loginType = ref(LoginTypeEnum.PASSWORD);
 const logoError = ref(false);
-const logoSrc = computed(() =>
-  siteConfig.value.logo || logo
-);
+const logoSrc = computed(() => siteConfig.value.logo || logo);
 // 用户名
 const username = ref('');
 
@@ -106,13 +95,11 @@ const { width: windowWidth } = useWindowSize();
 const backgroundStyle = computed(() => {
 	const isDark = themeConfig.value.isDark;
 	const isMobile = windowWidth.value < 768; // md 断点
-	const bgUrl = isMobile
-		? (isDark ? loginBgPhoneDark : loginBgPhoneLight)
-		: (isDark ? loginBgDark : loginBgLight);
+	const bgUrl = isMobile ? (isDark ? loginBgPhoneDark : loginBgPhoneLight) : isDark ? loginBgDark : loginBgLight;
 
 	return {
 		background: `url(${bgUrl}) no-repeat center/cover`,
-		userSelect: 'none'
+		userSelect: 'none',
 	};
 });
 
@@ -168,9 +155,9 @@ const signInSuccess = async () => {
 
 		// 添加 loading，防止第一次进入界面时出现短暂空白
 		NextLoading.start();
-		} catch {
-			useMessage().error(t('errors.networkError'));
-		}
+	} catch {
+		useMessage().error(t('errors.networkError'));
+	}
 };
 
 /**

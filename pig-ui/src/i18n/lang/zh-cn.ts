@@ -94,12 +94,12 @@ export default {
 		title5: '开全屏',
 		title6: '关全屏',
 		dropdownLarge: '大型',
-			dropdownDefault: '默认',
-			dropdownSmall: '小型',
-			dropdown1: '首页',
-			dropdown2: '个人中心',
-			dropdown4: '切换部门',
-			dropdown5: '退出登录',
+		dropdownDefault: '默认',
+		dropdownSmall: '小型',
+		dropdown1: '首页',
+		dropdown2: '个人中心',
+		dropdown4: '切换部门',
+		dropdown5: '退出登录',
 		searchPlaceholder: '菜单搜索：支持中文、路由路径',
 		newDelete: '删除',
 		newDeleteTitle: '删除消息',
@@ -119,10 +119,10 @@ export default {
 		theme: '主题设置',
 		language: '语言',
 		fullscreen: '全屏',
-			exitFullscreen: '退出全屏',
-			lockScreen: '锁屏',
-			selectDept: '选择部门',
-		},
+		exitFullscreen: '退出全屏',
+		lockScreen: '锁屏',
+		selectDept: '选择部门',
+	},
 	tagsView: {
 		refresh: '刷新',
 		close: '关闭',
@@ -131,7 +131,7 @@ export default {
 		fullscreen: '当前页全屏',
 		closeFullscreen: '关闭全屏',
 		favorite: '收藏',
-		favoriteMax: '快捷导航数量超过上限，请移除部分'
+		favoriteMax: '快捷导航数量超过上限，请移除部分',
 	},
 	notFound: {
 		foundTitle: '地址输入错误，请重新输入地址~',
@@ -206,7 +206,7 @@ export default {
 		btnTwo: '马上更新',
 		btnTwoLoading: '更新中',
 	},
-		deptSelector: {
+	deptSelector: {
 		title: '切换部门',
 		noData: '暂无可切换的部门',
 		current: '当前部门',
@@ -214,12 +214,12 @@ export default {
 		selectTip: '请选择要切换的部门',
 		sameError: '当前已是该部门，无需切换',
 		switchSuccess: '部门切换成功',
-		switchError: '部门切换失败'
+		switchError: '部门切换失败',
 	},
 	message: {
 		box: {
-			title: '提示'
-		}
+			title: '提示',
+		},
 	},
 	validate: {
 		overLength: '输入内容过长，请重新输入',

@@ -59,15 +59,7 @@
 				<template #default="{ row, $index }">
 					<div :class="['form-table-handle', { 'form-table-handle-delete': !hideDelete }]">
 						<span v-if="showIndex">{{ $index + 1 }}</span>
-						<el-button
-							v-if="!hideDelete"
-							type="danger"
-							icon="Delete"
-							size="small"
-							plain
-							circle
-							@click="rowDel(row, $index)"
-						/>
+						<el-button v-if="!hideDelete" type="danger" icon="Delete" size="small" plain circle @click="rowDel(row, $index)" />
 					</div>
 				</template>
 			</el-table-column>

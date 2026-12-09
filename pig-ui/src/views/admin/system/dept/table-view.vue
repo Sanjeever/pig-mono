@@ -1,39 +1,34 @@
 <template>
-  <el-table
-      ref="tableRef"
-      :data="state.dataList"
-      v-loading="state.loading"
-      style="width: 100%"
-      row-key="id"
-      default-expand-all
-      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-      border
-      :cell-style="tableStyle.cellStyle"
-      :header-cell-style="tableStyle?.headerCellStyle"
-  >
-    <el-table-column :label="$t('sysdept.name')" prop="name" width="400" show-overflow-tooltip></el-table-column>
-    <el-table-column :label="$t('sysdept.weight')" prop="weight" show-overflow-tooltip width="80"></el-table-column>
-    <el-table-column prop="createTime" :label="$t('sysdept.createTime')" show-overflow-tooltip></el-table-column>
-    <el-table-column :label="$t('common.action')" show-overflow-tooltip width="250">
-      <template #default="scope">
-        <el-button text type="primary" icon="folder-add" @click="deptDialogRef.openDialog('add', scope.row?.id)"
-                   v-auth="'sys_dept_add'">
-          {{ $t('common.addBtn') }}
-        </el-button
-        >
-        <el-button text type="primary" icon="edit-pen" @click="deptDialogRef.openDialog('edit', scope.row?.id)"
-                   v-auth="'sys_dept_edit'">{{
-            $t('common.editBtn')
-          }}
-        </el-button>
-        <el-button text type="primary" icon="delete" @click="handleDelete(scope.row)" v-auth="'sys_dept_del'">
-          {{ $t('common.delBtn') }}
-        </el-button
-        >
-      </template>
-    </el-table-column>
-  </el-table>
-  <dept-form ref="deptDialogRef" @refresh="getDataList()"/>
+	<el-table
+		ref="tableRef"
+		:data="state.dataList"
+		v-loading="state.loading"
+		style="width: 100%"
+		row-key="id"
+		default-expand-all
+		:tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+		border
+		:cell-style="tableStyle.cellStyle"
+		:header-cell-style="tableStyle?.headerCellStyle"
+	>
+		<el-table-column :label="$t('sysdept.name')" prop="name" width="400" show-overflow-tooltip></el-table-column>
+		<el-table-column :label="$t('sysdept.weight')" prop="weight" show-overflow-tooltip width="80"></el-table-column>
+		<el-table-column prop="createTime" :label="$t('sysdept.createTime')" show-overflow-tooltip></el-table-column>
+		<el-table-column :label="$t('common.action')" show-overflow-tooltip width="250">
+			<template #default="scope">
+				<el-button text type="primary" icon="folder-add" @click="deptDialogRef.openDialog('add', scope.row?.id)" v-auth="'sys_dept_add'">
+					{{ $t('common.addBtn') }}
+				</el-button>
+				<el-button text type="primary" icon="edit-pen" @click="deptDialogRef.openDialog('edit', scope.row?.id)" v-auth="'sys_dept_edit'"
+					>{{ $t('common.editBtn') }}
+				</el-button>
+				<el-button text type="primary" icon="delete" @click="handleDelete(scope.row)" v-auth="'sys_dept_del'">
+					{{ $t('common.delBtn') }}
+				</el-button>
+			</template>
+		</el-table-column>
+	</el-table>
+	<dept-form ref="deptDialogRef" @refresh="getDataList()" />
 </template>
 
 <script setup lang="ts" name="systemDept">

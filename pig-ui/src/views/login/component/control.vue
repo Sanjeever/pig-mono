@@ -19,7 +19,11 @@
 		</el-dropdown>
 
 		<!-- 主题切换 -->
-		<el-tooltip v-if="isDarkModeEnabled" :content="themeConfig.isDark ? t('control.toggleLightMode') : t('control.toggleDarkMode')" placement="bottom">
+		<el-tooltip
+			v-if="isDarkModeEnabled"
+			:content="themeConfig.isDark ? t('control.toggleLightMode') : t('control.toggleDarkMode')"
+			placement="bottom"
+		>
 			<div
 				class="flex items-center justify-center transition-colors rounded-lg cursor-pointer w-9 h-9 backdrop-blur-sm bg-white/80 dark:bg-slate-800/80 hover:bg-gray-100 dark:hover:bg-slate-700"
 				@click="onThemeClick"

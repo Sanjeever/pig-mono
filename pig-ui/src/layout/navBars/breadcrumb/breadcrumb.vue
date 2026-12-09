@@ -15,7 +15,9 @@
 						<div v-else>{{ v.meta.tagsViewName }}</div>
 					</span>
 					<a v-else @click.prevent="onBreadcrumbClick(v)">
-						<SvgIcon :name="v.meta.icon" class="layout-navbars-breadcrumb-iconfont" v-if="themeConfig.isBreadcrumbIcon" />{{ $t(v.meta.title || v.name) }}
+						<SvgIcon :name="v.meta.icon" class="layout-navbars-breadcrumb-iconfont" v-if="themeConfig.isBreadcrumbIcon" />{{
+							$t(v.meta.title || v.name)
+						}}
 					</a>
 				</el-breadcrumb-item>
 			</transition-group>
@@ -80,21 +82,21 @@ const getBreadcrumbList = (arr: RouteItems) => {
 
 // 当前路由字符串切割成数组
 const initRouteSplit = (toRoute: RouteLocationNormalized) => {
-  const path = toRoute.path;
-  if (!themeConfig.value.isBreadcrumb) return;
-  state.breadcrumbList = [routesList.value[0]];
-  state.routeSplit = path.split('/');
-  state.routeSplit.shift();
-  state.routeSplitFirst = `/${state.routeSplit[0]}`;
-  state.routeSplitIndex = 1;
-  getBreadcrumbList(routesList.value);
-  state.breadcrumbList.push(route);
-  // 首页或异常页只显示第一个
-  if (toRoute.name === 'router.home' || (toRoute.name === 'staticRoutes.notFound' && state.breadcrumbList.length > 1)) {
-    state.breadcrumbList.splice(0, state.breadcrumbList.length - 1);
-  } else if (state.breadcrumbList.length > 0) {
-    state.breadcrumbList[state.breadcrumbList.length - 1].meta.tagsViewName = other.setTagsViewNameI18n(<RouteToFrom>route);
-  }
+	const path = toRoute.path;
+	if (!themeConfig.value.isBreadcrumb) return;
+	state.breadcrumbList = [routesList.value[0]];
+	state.routeSplit = path.split('/');
+	state.routeSplit.shift();
+	state.routeSplitFirst = `/${state.routeSplit[0]}`;
+	state.routeSplitIndex = 1;
+	getBreadcrumbList(routesList.value);
+	state.breadcrumbList.push(route);
+	// 首页或异常页只显示第一个
+	if (toRoute.name === 'router.home' || (toRoute.name === 'staticRoutes.notFound' && state.breadcrumbList.length > 1)) {
+		state.breadcrumbList.splice(0, state.breadcrumbList.length - 1);
+	} else if (state.breadcrumbList.length > 0) {
+		state.breadcrumbList[state.breadcrumbList.length - 1].meta.tagsViewName = other.setTagsViewNameI18n(<RouteToFrom>route);
+	}
 };
 
 onMounted(() => {

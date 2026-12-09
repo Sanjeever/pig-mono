@@ -1,13 +1,18 @@
 <template>
 	<div class="flex items-center justify-end pr-[15px]" :style="{ flex: layoutUserFlexNum }">
 		<!-- 全局搜索 -->
-		<div class="px-2 md:px-[6px] lg:px-2 cursor-pointer text-[var(--next-bg-topBarColor)] h-[50px] leading-[50px] flex items-center transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]" @click="onSearchClick">
+		<div
+			class="px-2 md:px-[6px] lg:px-2 cursor-pointer text-[var(--next-bg-topBarColor)] h-[50px] leading-[50px] flex items-center transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]"
+			@click="onSearchClick"
+		>
 			<el-icon :title="$t('user.title2')" :size="18">
 				<ele-Search />
 			</el-icon>
 		</div>
 		<!-- 通知消息 -->
-		<div class="px-2 md:px-[6px] lg:px-2 cursor-pointer text-[var(--next-bg-topBarColor)] h-[50px] leading-[50px] flex items-center transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]">
+		<div
+			class="px-2 md:px-[6px] lg:px-2 cursor-pointer text-[var(--next-bg-topBarColor)] h-[50px] leading-[50px] flex items-center transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]"
+		>
 			<el-popover placement="bottom" trigger="click" transition="el-zoom-in-top" :width="300" :persistent="false">
 				<template #reference>
 					<el-badge :is-dot="isDot">
@@ -29,7 +34,9 @@
 			</span>
 			<!-- 多个部门时，显示下拉选择 -->
 			<el-dropdown v-else @command="onDeptChange" :show-timeout="70" :hide-timeout="50">
-				<span class="flex items-center whitespace-nowrap cursor-pointer text-[var(--next-bg-topBarColor)] text-sm transition-opacity duration-300 hover:opacity-80">
+				<span
+					class="flex items-center whitespace-nowrap cursor-pointer text-[var(--next-bg-topBarColor)] text-sm transition-opacity duration-300 hover:opacity-80"
+				>
 					{{ currentDeptName }}
 					<el-icon class="el-icon--right">
 						<ele-ArrowDown />
@@ -37,12 +44,7 @@
 				</span>
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item
-							v-for="dept in deptList"
-							:key="dept.deptId"
-							:command="dept.deptId"
-							:disabled="dept.deptId === currentDeptId"
-						>
+						<el-dropdown-item v-for="dept in deptList" :key="dept.deptId" :command="dept.deptId" :disabled="dept.deptId === currentDeptId">
 							{{ dept.name }}
 						</el-dropdown-item>
 					</el-dropdown-menu>
@@ -53,28 +55,35 @@
 		<div class="w-px h-[18px] bg-[var(--next-border-color-light)] mx-[2px] md:mx-[6px] lg:mx-[2px] opacity-60"></div>
 		<div class="px-2 md:px-[6px] lg:px-2">
 			<el-dropdown :show-timeout="70" :hide-timeout="50" @command="onHandleCommandClick">
-				<span class="h-full flex items-center whitespace-nowrap cursor-pointer transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]">
-					<img v-if="userInfos.user.avatar && !avatarError" :src="userInfos.user.avatar" class="w-[25px] h-[25px] rounded-full mr-[5px]" @error="avatarError = true" />
+				<span
+					class="h-full flex items-center whitespace-nowrap cursor-pointer transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]"
+				>
+					<img
+						v-if="userInfos.user.avatar && !avatarError"
+						:src="userInfos.user.avatar"
+						class="w-[25px] h-[25px] rounded-full mr-[5px]"
+						@error="avatarError = true"
+					/>
 					<NameAvatar v-else :name="userInfos.user.name || userInfos.user.username" :size="25" class="mr-[5px]" />
 					<span class="text-sm md:text-sm">{{ userInfos.user.username }}</span>
 					<el-icon class="el-icon--right">
 						<ele-ArrowDown />
 					</el-icon>
 				</span>
-			<template #dropdown>
+				<template #dropdown>
 					<el-dropdown-menu>
 						<el-dropdown-item command="/home">{{ $t('user.dropdown1') }}</el-dropdown-item>
-	          <el-dropdown-item command="personal">{{ $t('user.dropdown2') }}</el-dropdown-item>
+						<el-dropdown-item command="personal">{{ $t('user.dropdown2') }}</el-dropdown-item>
 						<el-dropdown-item divided command="logOut">{{ $t('user.dropdown5') }}</el-dropdown-item>
 					</el-dropdown-menu>
-			</template>
-		</el-dropdown>
+				</template>
+			</el-dropdown>
 		</div>
-			<Search ref="searchRef" />
-			<global-websocket uri="/admin/ws/info" v-if="websocketEnable" @rollback="rollback" />
-			<personal-drawer ref="personalDrawerRef"></personal-drawer>
-		</div>
-	</template>
+		<Search ref="searchRef" />
+		<global-websocket uri="/admin/ws/info" v-if="websocketEnable" @rollback="rollback" />
+		<personal-drawer ref="personalDrawerRef"></personal-drawer>
+	</div>
+</template>
 
 <script setup lang="ts" name="layoutBreadcrumbUser">
 import { logout } from '/@/api/login';
@@ -84,11 +93,11 @@ import { useUserInfo } from '/@/stores/userInfo';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import mittBus from '/@/utils/mitt';
 import { Session } from '/@/utils/storage';
-	import { formatAxisI18n } from '/@/utils/formatTime';
-	import { useMsg } from '/@/stores/msg';
-	import { fetchUserMessageList } from '/@/api/admin/message';
-	import { switchPersonalDept } from '/@/api/admin/dept';
-	import type { Dept } from '/@/api/admin/dept';
+import { formatAxisI18n } from '/@/utils/formatTime';
+import { useMsg } from '/@/stores/msg';
+import { fetchUserMessageList } from '/@/api/admin/message';
+import { switchPersonalDept } from '/@/api/admin/dept';
+import type { Dept } from '/@/api/admin/dept';
 
 // 引入组件
 const GlobalWebsocket = defineAsyncComponent(() => import('/@/components/Websocket/index.vue'));
@@ -163,12 +172,12 @@ const onHandleCommandClick = (path: string) => {
 				window.location.reload();
 			})
 			.catch(() => {});
-		} else if (path === 'personal') {
-			// 打开个人页面
-			personalDrawerRef.value.open();
-		} else {
-			router.push(path);
-		}
+	} else if (path === 'personal') {
+		// 打开个人页面
+		personalDrawerRef.value.open();
+	} else {
+		router.push(path);
+	}
 };
 
 const onSearchClick = () => {
@@ -183,9 +192,9 @@ const onDeptChange = async (deptId: string) => {
 		stores.updateDeptInfo(deptId);
 		// 刷新页面
 		window.location.reload();
-		} catch {
-			return;
-		}
+	} catch {
+		return;
+	}
 };
 
 const rollback = (msg: string) => {

@@ -8,7 +8,7 @@
 			animation-name: error-num;
 			animation-duration: 0.5s;
 			animation-fill-mode: forwards;
-			animation-delay: calc($i/10) + s;
+			animation-delay: calc($i / 10) + s;
 		}
 	}
 
@@ -106,7 +106,12 @@
 .login-title {
 	font-size: 20px;
 	font-weight: 500;
-	font-family: PingFang SC, Arial, Hiragino Sans GB, Microsoft YaHei, sans-serif;
+	font-family:
+		PingFang SC,
+		Arial,
+		Hiragino Sans GB,
+		Microsoft YaHei,
+		sans-serif;
 	margin-bottom: 32px;
 }
 .login-box {
@@ -128,7 +133,10 @@
 	text-transform: uppercase;
 	margin: 15px 0;
 	color: #999;
-	font: bold 200% Consolas, Monaco, monospace;
+	font:
+		bold 200% Consolas,
+		Monaco,
+		monospace;
 }
 
 @media screen and (max-width: 1180px) {
@@ -179,12 +187,16 @@
 
 /* 优化阴影效果 */
 .shadow-lg {
-	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+	box-shadow:
+		0 10px 25px -5px rgba(0, 0, 0, 0.1),
+		0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 
 /* 深色模式下的阴影效果 */
 :deep(.dark) .shadow-lg {
-	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+	box-shadow:
+		0 10px 15px -3px rgba(0, 0, 0, 0.4),
+		0 4px 6px -2px rgba(0, 0, 0, 0.3);
 }
 
 /* 添加hover效果 */
@@ -268,7 +280,7 @@
 		// 聚焦状态
 		&.is-focus,
 		&:focus-within {
-			border-color: #618EFF;
+			border-color: #618eff;
 			box-shadow:
 				0 0 0 3px rgba(97, 142, 255, 0.12),
 				0 1px 2px rgba(0, 0, 0, 0.04);
@@ -288,7 +300,7 @@
 
 		&.is-focus,
 		&:focus-within {
-			border-color: #618EFF;
+			border-color: #618eff;
 			box-shadow:
 				0 0 0 3px rgba(97, 142, 255, 0.15),
 				0 1px 2px rgba(0, 0, 0, 0.1);
@@ -299,12 +311,12 @@
 // ===== 渐变登录按钮 =====
 
 .login-btn {
-	background: linear-gradient(135deg, #618EFF 0%, #0058FF 100%) !important;
+	background: linear-gradient(135deg, #618eff 0%, #0058ff 100%) !important;
 	border: none !important;
 	box-shadow: 0 4px 14px rgba(0, 88, 255, 0.3);
 
 	&:hover {
-		background: linear-gradient(135deg, #7398FF 0%, #1767F9 100%) !important;
+		background: linear-gradient(135deg, #7398ff 0%, #1767f9 100%) !important;
 		box-shadow: 0 6px 20px rgba(0, 88, 255, 0.4);
 		transform: translateY(-1px);
 	}
@@ -316,7 +328,7 @@
 
 	// 加载状态
 	&.is-loading {
-		background: linear-gradient(135deg, #7398FF 0%, #3d7aff 100%) !important;
+		background: linear-gradient(135deg, #7398ff 0%, #3d7aff 100%) !important;
 		box-shadow: 0 4px 14px rgba(0, 88, 255, 0.25);
 	}
 }
@@ -331,7 +343,7 @@
 	&:hover:not(:disabled) {
 		border-color: rgba(97, 142, 255, 0.6) !important;
 		background: rgba(97, 142, 255, 0.05) !important;
-		color: #618EFF !important;
+		color: #618eff !important;
 	}
 
 	&:disabled {
@@ -347,7 +359,7 @@
 	&:hover:not(:disabled) {
 		border-color: rgba(97, 142, 255, 0.6) !important;
 		background: rgba(97, 142, 255, 0.1) !important;
-		color: #618EFF !important;
+		color: #618eff !important;
 	}
 }
 
@@ -374,7 +386,7 @@
 // ===== 渐变链接悬停效果 =====
 
 .login-link:hover {
-	background: linear-gradient(135deg, #618EFF, #0058FF);
+	background: linear-gradient(135deg, #618eff, #0058ff);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-clip: text;

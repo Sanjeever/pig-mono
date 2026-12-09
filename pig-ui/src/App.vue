@@ -36,11 +36,16 @@ const { themeConfig } = storeToRefs(storesThemeConfig);
 const { siteConfig } = storeToRefs(useSiteConfig());
 
 // clarityId 变为 truthy 时立即初始化（whenever 默认 immediate，只在值非空时触发）
-whenever(() => siteConfig.value.clarityId, (id) => initClarity(id));
+whenever(
+	() => siteConfig.value.clarityId,
+	(id) => initClarity(id)
+);
 
 // antiDebugEnable 开启时初始化反调试保护
-whenever(() => siteConfig.value.antiDebugEnable, () => initAntiDebug(siteConfig.value.antiDebugKey));
-
+whenever(
+	() => siteConfig.value.antiDebugEnable,
+	() => initAntiDebug(siteConfig.value.antiDebugKey)
+);
 
 // 设置锁屏时组件显示隐藏
 const setLockScreen = computed(() => {
@@ -89,5 +94,8 @@ onUnmounted(() => {
 	mittBus.off('openSettingsDrawer', () => {});
 });
 // 监听路由的变化，设置网站标题
-watchDeep(() => route.path, () => other.useTitle());
+watchDeep(
+	() => route.path,
+	() => other.useTitle()
+);
 </script>

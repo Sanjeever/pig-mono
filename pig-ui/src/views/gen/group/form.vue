@@ -92,7 +92,7 @@ const onSubmit = async () => {
 		// 组合 groupName：tableType + 用户输入
 		const submitForm = {
 			...form,
-			groupName: form.tableType + form.actualGroupName
+			groupName: form.tableType + form.actualGroupName,
 		};
 		form.id ? await putObj(submitForm) : await addObj(submitForm);
 		useMessage().success(t(form.id ? 'common.editSuccessText' : 'common.addSuccessText'));
@@ -110,13 +110,13 @@ const getgenGroupData = (id: string) => {
 	// 获取数据
 	getObj(id).then((res: any) => {
 		Object.assign(form, res.data);
-		
+
 		// 解析 groupName，提取前缀和实际名称
 		const groupName = res.data.groupName || '';
 		const tableTypes = ['单表', '主子表', '树形表'];
 		let foundPrefix = '';
 		let actualName = groupName;
-		
+
 		// 查找匹配的前缀
 		for (const prefix of tableTypes) {
 			if (groupName.startsWith(prefix)) {
@@ -125,13 +125,11 @@ const getgenGroupData = (id: string) => {
 				break;
 			}
 		}
-		
+
 		form.tableType = foundPrefix || '单表';
 		form.actualGroupName = actualName;
-		
-		form.templateId = res.data.templateList
-			? res.data.templateList.map((item: any) => item.id)
-			: [];
+
+		form.templateId = res.data.templateList ? res.data.templateList.map((item: any) => item.id) : [];
 	});
 };
 

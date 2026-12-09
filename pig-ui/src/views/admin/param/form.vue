@@ -115,7 +115,10 @@ const dataRules = reactive({
 			trigger: 'blur',
 		},
 	],
-	publicValue: [{ validator: rule.overLength, trigger: 'blur' }, { required: true, message: t('param.valueRequired'), trigger: 'blur' }],
+	publicValue: [
+		{ validator: rule.overLength, trigger: 'blur' },
+		{ required: true, message: t('param.valueRequired'), trigger: 'blur' },
+	],
 	status: [{ required: true, message: t('param.statusRequired'), trigger: 'blur' }],
 	publicType: [{ required: true, message: t('param.typeRequired'), trigger: 'blur' }],
 	systemFlag: [{ required: true, message: t('param.systemFlagRequired'), trigger: 'blur' }],

@@ -17,9 +17,9 @@ export default {
 		editNodeText: 'Edit Department',
 		delNodeText: 'Delete Department',
 		view: 'Tree/Table View',
-			tenantNodeErrorText: 'The system root node cannot be operated',
+		tenantNodeErrorText: 'The system root node cannot be operated',
 		parentIdRequired: 'Parent department is required',
 		nameRequired: 'Department name is required',
-		sortOrderRequired: 'Sort order is required'
+		sortOrderRequired: 'Sort order is required',
 	},
 };

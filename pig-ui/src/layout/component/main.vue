@@ -28,9 +28,7 @@ const { isTagsViewCurrenFull } = storeToRefs(useTagsViewRoutes());
 const isFixedHeader = computed(() => themeConfig.value.isFixedHeader);
 
 const setBacktopClass = computed(() => {
-	return themeConfig.value.isFixedHeader
-		? `.layout-backtop-header-fixed .el-scrollbar__wrap`
-		: `.layout-backtop .el-scrollbar__wrap`;
+	return themeConfig.value.isFixedHeader ? `.layout-backtop-header-fixed .el-scrollbar__wrap` : `.layout-backtop .el-scrollbar__wrap`;
 });
 
 const setMainHeight = computed(() => {

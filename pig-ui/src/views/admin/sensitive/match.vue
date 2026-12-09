@@ -1,32 +1,30 @@
 <template>
-  <el-dialog :title="t('sensitive.matchTest')" v-model="visible"
-             :close-on-click-modal="false" draggable>
-    <el-form ref="dataFormRef" :model="form" :rules="dataRules" formDialogRef label-width="90px" v-loading="loading">
-      <el-row :gutter="24">
-        <el-col :span="24" class="mb20">
-          <el-form-item :label="t('sensitive.sensitiveWord')" prop="sensitiveWord">
-            <el-input type="textarea" :rows="3" v-model="form.sensitiveWord" :placeholder="t('sensitive.inputSensitiveWordTip')"
-                      @blur="onSubmit"/>
-          </el-form-item>
-        </el-col>
-        <el-col :span="24" class="mb20">
-          <el-form-item prop="result">
-            <template #label>
-              {{ t('sensitive.matchResult') }}
-              <tip :content="t('sensitive.matchResultTip')"/>
-            </template>
-            <div v-html="matchResult" @click="handleChildClick"/>
-          </el-form-item>
-        </el-col>
-      </el-row>
-    </el-form>
-    <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="visible = false">{{ $t('common.cancelButtonText') }}</el-button>
-          <el-button type="primary" @click="onSubmit" :disabled="loading">{{ $t('common.confirmButtonText') }}</el-button>
-        </span>
-    </template>
-  </el-dialog>
+	<el-dialog :title="t('sensitive.matchTest')" v-model="visible" :close-on-click-modal="false" draggable>
+		<el-form ref="dataFormRef" :model="form" :rules="dataRules" formDialogRef label-width="90px" v-loading="loading">
+			<el-row :gutter="24">
+				<el-col :span="24" class="mb20">
+					<el-form-item :label="t('sensitive.sensitiveWord')" prop="sensitiveWord">
+						<el-input type="textarea" :rows="3" v-model="form.sensitiveWord" :placeholder="t('sensitive.inputSensitiveWordTip')" @blur="onSubmit" />
+					</el-form-item>
+				</el-col>
+				<el-col :span="24" class="mb20">
+					<el-form-item prop="result">
+						<template #label>
+							{{ t('sensitive.matchResult') }}
+							<tip :content="t('sensitive.matchResultTip')" />
+						</template>
+						<div v-html="matchResult" @click="handleChildClick" />
+					</el-form-item>
+				</el-col>
+			</el-row>
+		</el-form>
+		<template #footer>
+			<span class="dialog-footer">
+				<el-button @click="visible = false">{{ $t('common.cancelButtonText') }}</el-button>
+				<el-button type="primary" @click="onSubmit" :disabled="loading">{{ $t('common.confirmButtonText') }}</el-button>
+			</span>
+		</template>
+	</el-dialog>
 </template>
 
 <script setup lang="ts" name="SysSensitiveWordDialog">

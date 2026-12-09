@@ -97,9 +97,7 @@ const openDialog = (row: any) => {
 
 const getAllTable = (dsName: string) => {
 	useListTableApi(dsName).then((res) => {
-		childTableList.value = res.data
-			.map((item: any) => item.name)
-			.filter((name: string) => name !== currentTableName.value);
+		childTableList.value = res.data.map((item: any) => item.name).filter((name: string) => name !== currentTableName.value);
 	});
 };
 

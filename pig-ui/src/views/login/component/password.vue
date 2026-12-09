@@ -1,5 +1,13 @@
 <template>
-	<el-form size="large" class="login-content-form" ref="loginFormRef" :rules="loginRules" :model="state.ruleForm" @submit.prevent="handleVerify" style="font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;">
+	<el-form
+		size="large"
+		class="login-content-form"
+		ref="loginFormRef"
+		:rules="loginRules"
+		:model="state.ruleForm"
+		@submit.prevent="handleVerify"
+		style="font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif"
+	>
 		<!-- 用户名输入框 -->
 		<el-form-item class="mb-6 login-animation1" prop="username">
 			<el-input
@@ -88,7 +96,7 @@
 				<a
 					href="#"
 					class="text-gray-500 transition-all duration-200 login-link dark:text-slate-400"
-					@click.prevent="emit('change',LoginTypeEnum.FORGET)"
+					@click.prevent="emit('change', LoginTypeEnum.FORGET)"
 				>
 					{{ $t('password.forgetPassword') }}
 				</a>
@@ -117,8 +125,7 @@
 
 		<!-- 服务协议提示 -->
 		<div v-if="siteConfig.privacyTip" class="flex items-center justify-center">
-			<span class="text-xs leading-relaxed text-center text-gray-400 dark:text-slate-500" v-html="privacyTip">
-			</span>
+			<span class="text-xs leading-relaxed text-center text-gray-400 dark:text-slate-500" v-html="privacyTip"> </span>
 		</div>
 	</el-form>
 </template>

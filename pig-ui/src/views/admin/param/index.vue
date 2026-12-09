@@ -58,7 +58,7 @@
 				:data="state.dataList"
 				@selection-change="handleSelectionChange"
 				style="width: 100%"
-        row-key="publicId"
+				row-key="publicId"
 				v-loading="state.loading"
 				border
 				:cell-style="tableStyle.cellStyle"

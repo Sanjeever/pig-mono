@@ -1,6 +1,6 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["sys-log-line"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['sys-log-line'];
 </script>
 <template>
 	<el-card class="box-card h-[340px] min-[992px]:h-96">

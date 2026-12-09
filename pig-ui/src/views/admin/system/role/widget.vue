@@ -8,14 +8,14 @@
 					<el-input v-model="searchKeyword" :placeholder="$t('sysrole.widget.searchPlaceholder')" clearable size="small" prefix-icon="Search" />
 				</div>
 				<div class="flex-1 overflow-auto">
-				<div v-for="item in filteredCompsList" :key="item.key" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50">
-					<el-checkbox v-model="item.checked" @change="onCheckChange" />
-					<el-icon class="text-primary"><component :is="item.icon" /></el-icon>
-					<div>
-						<div class="text-sm font-medium">{{ item.title }}</div>
-						<div class="text-xs text-gray-400">{{ item.description }}</div>
+					<div v-for="item in filteredCompsList" :key="item.key" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50">
+						<el-checkbox v-model="item.checked" @change="onCheckChange" />
+						<el-icon class="text-primary"><component :is="item.icon" /></el-icon>
+						<div>
+							<div class="text-sm font-medium">{{ item.title }}</div>
+							<div class="text-xs text-gray-400">{{ item.description }}</div>
+						</div>
 					</div>
-				</div>
 				</div>
 			</div>
 
@@ -27,17 +27,16 @@
 						v-for="opt in layoutOptions"
 						:key="opt.key"
 						class="relative p-1 transition-all border-2 rounded-lg cursor-pointer w-14 h-14"
-						:class="activeLayoutKey === opt.key
-							? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/20'
-							: 'border-gray-200 bg-white hover:border-gray-400'"
+						:class="
+							activeLayoutKey === opt.key
+								? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/20'
+								: 'border-gray-200 bg-white hover:border-gray-400'
+						"
 						@click="setLayout(opt.cols)"
 					>
 						<el-row :gutter="1" class="h-full">
 							<el-col v-for="(span, i) in opt.spans" :key="i" :span="span">
-								<div
-									class="h-full transition-colors rounded"
-									:class="activeLayoutKey === opt.key ? 'bg-primary' : 'bg-gray-200'"
-								/>
+								<div class="h-full transition-colors rounded" :class="activeLayoutKey === opt.key ? 'bg-primary' : 'bg-gray-200'" />
 							</el-col>
 						</el-row>
 						<!-- 选中勾 -->
@@ -108,30 +107,43 @@ const layoutOptions = [
 	{
 		key: '7,7,10',
 		cols: [7, 7, 10],
-			spans: [8, 8, 8],
-			defaultComps: [
-				['current-user', 'favorite-menu', 'sys-log-line', 'session-uv-summary'],
-				['news', 'sys-log', 'popular-pages'],
-				['calendar', 'device-distribution', 'browser-distribution'],
-			],
-		},
+		spans: [8, 8, 8],
+		defaultComps: [
+			['current-user', 'favorite-menu', 'sys-log-line', 'session-uv-summary'],
+			['news', 'sys-log', 'popular-pages'],
+			['calendar', 'device-distribution', 'browser-distribution'],
+		],
+	},
 	{
 		key: '24,16,8',
 		cols: [24, 16, 8],
-			spans: [24, 16, 8],
-			defaultComps: [
-				['current-user', 'favorite-menu'],
-				['news', 'sys-log-line', 'sys-log', 'device-distribution'],
-				['calendar', 'popular-pages', 'session-uv-summary', 'browser-distribution'],
-			],
-		},
+		spans: [24, 16, 8],
+		defaultComps: [
+			['current-user', 'favorite-menu'],
+			['news', 'sys-log-line', 'sys-log', 'device-distribution'],
+			['calendar', 'popular-pages', 'session-uv-summary', 'browser-distribution'],
+		],
+	},
 	{
-			key: '24',
-			cols: [24],
-			spans: [24],
-			defaultComps: [['current-user', 'favorite-menu', 'news', 'calendar', 'sys-log-line', 'sys-log', 'popular-pages', 'session-uv-summary', 'device-distribution', 'browser-distribution']],
-		},
-	];
+		key: '24',
+		cols: [24],
+		spans: [24],
+		defaultComps: [
+			[
+				'current-user',
+				'favorite-menu',
+				'news',
+				'calendar',
+				'sys-log-line',
+				'sys-log',
+				'popular-pages',
+				'session-uv-summary',
+				'device-distribution',
+				'browser-distribution',
+			],
+		],
+	},
+];
 
 interface GridConfig {
 	layout: number[];

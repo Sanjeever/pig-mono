@@ -65,13 +65,12 @@ export function password(obj: Object) {
 	});
 }
 
-
 export function unbindingUser(type: string) {
 	return request({
 		url: '/admin/user/unbinding',
 		method: 'post',
 		params: {
-			type
+			type,
 		},
 	});
 }
@@ -105,7 +104,7 @@ export const resetUserPassword = (userInfo: object) => {
 	});
 };
 
-export const forgetUserPassword = (userInfo: {code:string}) => {
+export const forgetUserPassword = (userInfo: { code: string }) => {
 	return request({
 		url: '/admin/register/forget/' + userInfo.code,
 		method: 'post',
@@ -125,15 +124,17 @@ export function validateUsername(rule: any, value: any, callback: any, isEdit: b
 		return callback();
 	}
 
-	getDetails({ username: value }).then((response) => {
-		const result = response.data;
-		if (result !== null) {
-			const errorMsg = t ? t('validation.usernameExists') : '用户名已经存在';
-			callback(new Error(errorMsg));
-		} else {
-			callback();
-		}
-	}).catch(() => callback(new Error('唯一性校验失败，请重试')));
+	getDetails({ username: value })
+		.then((response) => {
+			const result = response.data;
+			if (result !== null) {
+				const errorMsg = t ? t('validation.usernameExists') : '用户名已经存在';
+				callback(new Error(errorMsg));
+			} else {
+				callback();
+			}
+		})
+		.catch(() => callback(new Error('唯一性校验失败，请重试')));
 }
 
 export function validatePhone(rule: any, value: any, callback: any, isEdit: boolean, originalPhone?: string, t?: any) {
@@ -141,13 +142,15 @@ export function validatePhone(rule: any, value: any, callback: any, isEdit: bool
 	if (isEdit && originalPhone && value === originalPhone) {
 		return callback();
 	}
-	getDetails({ phone: value }).then((response) => {
-		const result = response.data;
-		if (result !== null) {
-			const errorMsg = t ? t('validation.phoneExists') : '手机号已经存在';
-			callback(new Error(errorMsg));
-		} else {
-			callback();
-		}
-	}).catch(() => callback(new Error('唯一性校验失败，请重试')));
+	getDetails({ phone: value })
+		.then((response) => {
+			const result = response.data;
+			if (result !== null) {
+				const errorMsg = t ? t('validation.phoneExists') : '手机号已经存在';
+				callback(new Error(errorMsg));
+			} else {
+				callback();
+			}
+		})
+		.catch(() => callback(new Error('唯一性校验失败，请重试')));
 }

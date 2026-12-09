@@ -37,7 +37,7 @@ export default {
 		passwordRequired: '密码不能为空',
 		selectDept: '请选择所属部门（可多选）',
 		selectRole: '请选择角色',
-		selectPost: '请选择岗位'
+		selectPost: '请选择岗位',
 	},
 	personal: {
 		name: '个人信息',

@@ -8,7 +8,7 @@
 		:collapse-transition="false"
 	>
 		<template v-for="val in menuLists">
-      <!-- 三级菜单 -->
+			<!-- 三级菜单 -->
 			<el-sub-menu :index="val.path" v-if="val.children && val.children.length > 0" :key="val.path">
 				<template #title>
 					<SvgIcon :name="val.meta.icon" />
@@ -17,7 +17,7 @@
 				<SubItem :chil="val.children" />
 			</el-sub-menu>
 			<template v-else>
-        <!-- 二级菜单       -->
+				<!-- 二级菜单       -->
 				<el-menu-item :index="val.path" :key="val.path">
 					<SvgIcon :name="val.meta.icon" />
 					<template #title v-if="!val.meta.isLink || (val.meta.isLink && val.meta.isIframe)">
@@ -33,8 +33,8 @@
 </template>
 
 <script setup lang="ts" name="navMenuVertical">
-import {RouteRecordRaw} from 'vue-router';
-import {useThemeConfig} from '/@/stores/themeConfig';
+import { RouteRecordRaw } from 'vue-router';
+import { useThemeConfig } from '/@/stores/themeConfig';
 import { useWindowSize } from '@vueuse/core';
 import other from '/@/utils/other';
 

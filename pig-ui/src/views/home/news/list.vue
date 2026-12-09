@@ -1,25 +1,26 @@
 <template>
-  <el-drawer v-model="visible" size="40%">
-    <el-table :data="state.dataList" v-loading="state.loading" style="width: 100%" @sort-change="sortChangeHandle"
-              @cell-click="cellClick">
-      <el-table-column type="index" :label="t('home.index')" width="60"/>
-      <el-table-column prop="title" :label="t('home.newsTitle')" show-overflow-tooltip/>
-      <el-table-column prop="readFlag" :label="t('home.newsStatus')" show-overflow-tooltip>
-        <template #default="scope">
-          <el-tag>{{ scope.row.readFlag === '1' ? $t('msg.readed') : $t('msg.unread') }}</el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column prop="createTime" :label="t('home.newsTime')"/>
-      <el-table-column :label="t('common.action')" width="90">
-        <template #default="scope">
-          <el-button type="danger" link :disabled="deleting || state.loading" @click.stop="removeMessage(scope.row.id)">{{ t('user.newDelete') }}</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <pagination @size-change="sizeChangeHandle" @current-change="currentChangeHandle" v-bind="state.pagination"/>
+	<el-drawer v-model="visible" size="40%">
+		<el-table :data="state.dataList" v-loading="state.loading" style="width: 100%" @sort-change="sortChangeHandle" @cell-click="cellClick">
+			<el-table-column type="index" :label="t('home.index')" width="60" />
+			<el-table-column prop="title" :label="t('home.newsTitle')" show-overflow-tooltip />
+			<el-table-column prop="readFlag" :label="t('home.newsStatus')" show-overflow-tooltip>
+				<template #default="scope">
+					<el-tag>{{ scope.row.readFlag === '1' ? $t('msg.readed') : $t('msg.unread') }}</el-tag>
+				</template>
+			</el-table-column>
+			<el-table-column prop="createTime" :label="t('home.newsTime')" />
+			<el-table-column :label="t('common.action')" width="90">
+				<template #default="scope">
+					<el-button type="danger" link :disabled="deleting || state.loading" @click.stop="removeMessage(scope.row.id)">{{
+						t('user.newDelete')
+					}}</el-button>
+				</template>
+			</el-table-column>
+		</el-table>
+		<pagination @size-change="sizeChangeHandle" @current-change="currentChangeHandle" v-bind="state.pagination" />
 
-    <news-content ref="contentRef" @refresh="refreshMessages"/>
-  </el-drawer>
+		<news-content ref="contentRef" @refresh="refreshMessages" />
+	</el-drawer>
 </template>
 
 <script setup lang="ts" name="newsList">
@@ -43,7 +44,6 @@ const state: BasicTableProps = reactive<BasicTableProps>({
 });
 
 const { getDataList, currentChangeHandle, sizeChangeHandle, sortChangeHandle } = useTable(state);
-
 
 const deleting = ref(false);
 const removeMessage = async (id: string | number) => {

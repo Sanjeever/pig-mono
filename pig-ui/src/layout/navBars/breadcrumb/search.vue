@@ -90,7 +90,7 @@ defineExpose({ openSearch });
 .layout-search-dialog {
 	position: relative;
 	:deep(.el-dialog) {
-    width: 560px;
+		width: 560px;
 		.el-dialog__header,
 		.el-dialog__body {
 			display: none;
@@ -103,8 +103,8 @@ defineExpose({ openSearch });
 		}
 	}
 	:deep(.el-autocomplete) {
-    position: absolute;
-    width: 560px;
+		position: absolute;
+		width: 560px;
 		top: 53vh;
 		left: 50%;
 		transform: translateX(-50%);

@@ -3,7 +3,6 @@
 		<span class="font-semibold">{{ buttonText }}</span>
 	</el-button>
 
-
 	<MathCaptcha
 		ref="mathRef"
 		:placeholder="t('mobile.placeholder2')"

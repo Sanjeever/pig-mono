@@ -21,7 +21,7 @@ const updateScrollbar = () => {
 };
 
 const initScrollBarHeight = async () => {
-	await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch(v => !!v, { timeout: 3000 });
+	await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch((v) => !!v, { timeout: 3000 });
 	await nextTick();
 	updateScrollbar();
 	if (layoutMainRef.value?.layoutMainScrollbarRef?.wrapRef) {
@@ -33,17 +33,15 @@ onMounted(() => {
 	initScrollBarHeight();
 });
 
-watch(() => route.path, () => {
-	initScrollBarHeight();
-});
+watch(
+	() => route.path,
+	() => {
+		initScrollBarHeight();
+	}
+);
 
 watch(
-	[
-		() => themeConfig.value.isCollapse,
-		() => themeConfig.value.isShowLogo,
-		() => themeConfig.value.isTagsview,
-		() => themeConfig.value.layout
-	],
+	[() => themeConfig.value.isCollapse, () => themeConfig.value.isShowLogo, () => themeConfig.value.isTagsview, () => themeConfig.value.layout],
 	() => {
 		updateScrollbar();
 	}

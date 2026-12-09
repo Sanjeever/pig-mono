@@ -1,6 +1,6 @@
 <script lang="ts">
-import { dashboardWidgets } from "/@/utils/dashboardWidgets";
-export default dashboardWidgets["news"];
+import { dashboardWidgets } from '/@/utils/dashboardWidgets';
+export default dashboardWidgets['news'];
 </script>
 <template>
 	<el-card class="min-h-[280px] min-[992px]:h-96">
@@ -36,7 +36,7 @@ export default dashboardWidgets["news"];
 	</el-card>
 
 	<!-- 消息列表 -->
-	<news-lists ref="listRef"/>
+	<news-lists ref="listRef" />
 
 	<!-- 消息内容 -->
 	<news-content ref="contentRef" @refresh="getUserMessage" />
@@ -68,5 +68,4 @@ onMounted(() => {
 	getUserMessage();
 });
 </script>
-<style scoped lang="scss">
-</style>
+<style scoped lang="scss"></style>

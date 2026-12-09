@@ -83,7 +83,7 @@ const { modelValue, orgList } = toRefs(props);
  * 优先使用 modelValue，回退到 orgList（兼容两种 v-model 写法）
  */
 const modelData = computed({
-	get: () => modelValue.value?.length ? modelValue.value : orgList.value || [],
+	get: () => (modelValue.value?.length ? modelValue.value : orgList.value || []),
 	set: (value: OrgItem[]) => {
 		emit('update:modelValue', value);
 		emit('update:orgList', value);

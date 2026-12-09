@@ -4,8 +4,7 @@
 			<el-col :span="24" class="mb20">
 				<el-form-item label="代码风格" prop="style">
 					<el-select v-model="dataForm.style">
-						<el-option :key="index" :label="item.groupName" :value="item.id"
-							v-for="(item, index) in groupDataList"></el-option>
+						<el-option :key="index" :label="item.groupName" :value="item.id" v-for="(item, index) in groupDataList"></el-option>
 					</el-select>
 				</el-form-item>
 			</el-col>
@@ -13,14 +12,14 @@
 			<el-col :span="24" class="mb20" v-if="showChildTableButton || showTreeTableButton || showLeftTreeRightTableButton">
 				<el-form-item label="表配置">
 					<div class="flex gap-2">
-						<el-button v-if="showChildTableButton" plain icon="Search"
-							@click="openChildTableConfigDialog">子表</el-button>
+						<el-button v-if="showChildTableButton" plain icon="Search" @click="openChildTableConfigDialog">子表</el-button>
 						<el-tag v-if="showChildTableButton && childForm?.childTableName" type="info" class="ml-1">{{ childForm.childTableName }}</el-tag>
-						<el-button v-if="showTreeTableButton" plain icon="Connection"
-							@click="openTreeTableConfigDialog">树表</el-button>
+						<el-button v-if="showTreeTableButton" plain icon="Connection" @click="openTreeTableConfigDialog">树表</el-button>
 						<el-tag v-if="showTreeTableButton && treeForm?.parentField" type="info" class="ml-1">{{ treeForm.parentField }}</el-tag>
 						<el-button v-if="showLeftTreeRightTableButton" plain @click="openLeftTreeRightTableConfigDialog">左树右表</el-button>
-						<el-tag v-if="showLeftTreeRightTableButton && leftTreeRightTableForm?.childTableName" type="info" class="ml-1">{{ leftTreeRightTableForm.childTableName }}</el-tag>
+						<el-tag v-if="showLeftTreeRightTableButton && leftTreeRightTableForm?.childTableName" type="info" class="ml-1">{{
+							leftTreeRightTableForm.childTableName
+						}}</el-tag>
 						<child-table-config v-if="showChildTableButton" v-model="childForm" ref="childTableRef" />
 						<tree-table-config v-if="showTreeTableButton" v-model="treeForm" ref="treeTableRef" />
 						<tree-table-config-dialog v-if="showLeftTreeRightTableButton" v-model="leftTreeRightTableForm" ref="leftTreeRightTableRef" />
@@ -79,9 +78,17 @@
 						所属菜单
 						<tip :content="`生成的 【${dataForm.tableComment}管理】菜单挂载在哪个目录下 `" />
 					</template>
-					<el-tree-select filterable v-model="dataForm.syncMenuId" :data="menuData"
-						:render-after-expand="false" :props="{ value: 'id', label: 'name', children: 'children' }"
-						class="w100" clearable check-strictly :placeholder="$t('sysmenu.inputParentIdTip')">
+					<el-tree-select
+						filterable
+						v-model="dataForm.syncMenuId"
+						:data="menuData"
+						:render-after-expand="false"
+						:props="{ value: 'id', label: 'name', children: 'children' }"
+						class="w100"
+						clearable
+						check-strictly
+						:placeholder="$t('sysmenu.inputParentIdTip')"
+					>
 					</el-tree-select>
 				</el-form-item>
 			</el-col>
@@ -284,14 +291,17 @@ type GeneratorDraft = {
 
 const GENERATOR_DRAFT_CACHE_KEY = 'gen:table:generator:base-info';
 const GENERATOR_SHARED_DRAFT_KEY = '__global__';
-const generatorDraftCache = useLocalStorage<Record<string, Partial<GeneratorDraft> | GeneratorBaseInfoDraft | Partial<SharedGeneratorBaseInfoDraft>>>(GENERATOR_DRAFT_CACHE_KEY, {});
+const generatorDraftCache = useLocalStorage<Record<string, Partial<GeneratorDraft> | GeneratorBaseInfoDraft | Partial<SharedGeneratorBaseInfoDraft>>>(
+	GENERATOR_DRAFT_CACHE_KEY,
+	{}
+);
 
 const groupDataList = ref<Array<{ id: string; groupName: string }>>([]);
 
 // 计算当前选择的模板类型
 const currentTemplateType = computed(() => {
 	if (!dataForm.style) return '';
-	const selectedGroup = groupDataList.value.find(group => group.id === dataForm.style);
+	const selectedGroup = groupDataList.value.find((group) => group.id === dataForm.style);
 	return selectedGroup?.groupName || '';
 });
 

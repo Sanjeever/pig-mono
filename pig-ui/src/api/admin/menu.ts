@@ -6,35 +6,35 @@ export interface MenuSortPayload {
 }
 
 export const pageList = (params?: Object) => {
-    return request({
-        url: '/admin/menu/tree',
-        method: 'get',
-        params,
-    });
+	return request({
+		url: '/admin/menu/tree',
+		method: 'get',
+		params,
+	});
 };
 
 export const getObj = (obj: object) => {
-    return request({
-        url: `/admin/menu/details`,
-        method: 'get',
-        params: obj
-    });
+	return request({
+		url: `/admin/menu/details`,
+		method: 'get',
+		params: obj,
+	});
 };
 
 export const save = (data: Object) => {
-    return request({
-        url: '/admin/menu',
-        method: 'post',
-        data: data,
-    });
+	return request({
+		url: '/admin/menu',
+		method: 'post',
+		data: data,
+	});
 };
 
 export const putObj = (data: Object) => {
-    return request({
-        url: '/admin/menu',
-        method: 'put',
-        data: data,
-    });
+	return request({
+		url: '/admin/menu',
+		method: 'put',
+		data: data,
+	});
 };
 
 export const sortMenu = (data: MenuSortPayload) => {
@@ -46,18 +46,18 @@ export const sortMenu = (data: MenuSortPayload) => {
 };
 
 export const addObj = (data: Object) => {
-    return request({
-        url: '/admin/menu',
-        method: 'post',
-        data: data,
-    });
+	return request({
+		url: '/admin/menu',
+		method: 'post',
+		data: data,
+	});
 };
 
 export const delObj = (id: string) => {
-    return request({
-        url: '/admin/menu/' + id,
-        method: 'delete',
-    });
+	return request({
+		url: '/admin/menu/' + id,
+		method: 'delete',
+	});
 };
 
 /**
@@ -65,29 +65,29 @@ export const delObj = (id: string) => {
  * @method getAdminMenu 获取后端动态路由菜单(admin)
  */
 export function useMenuApi() {
-    return {
-        getAdminMenu: (params?: object) => {
-            return request({
-                url: '/admin/menu',
-                method: 'get',
-                params,
-            });
-        },
-    };
+	return {
+		getAdminMenu: (params?: object) => {
+			return request({
+				url: '/admin/menu',
+				method: 'get',
+				params,
+			});
+		},
+	};
 }
 
 export function validateExist(rule: any, value: any, callback: any, isEdit: boolean) {
-    if (isEdit) {
-        return callback();
-    }
-    getObj({[rule.field]: value}).then((response) => {
-        const result = response.data;
-        if (result !== null && result.length > 0) {
-            callback(new Error('数据已经存在'));
-        } else {
-            callback();
-        }
-    });
+	if (isEdit) {
+		return callback();
+	}
+	getObj({ [rule.field]: value }).then((response) => {
+		const result = response.data;
+		if (result !== null && result.length > 0) {
+			callback(new Error('数据已经存在'));
+		} else {
+			callback();
+		}
+	});
 }
 
 /**
@@ -95,20 +95,20 @@ export function validateExist(rule: any, value: any, callback: any, isEdit: bool
  * @param menuId 菜单ID
  */
 export const setHomePage = (menuId: string) => {
-    return request({
-        url: `/admin/menu/homepage/${menuId}`,
-        method: 'put',
-    });
+	return request({
+		url: `/admin/menu/homepage/${menuId}`,
+		method: 'put',
+	});
 };
 
 /**
  * 获取首页菜单
  */
 export const getHomePage = () => {
-    return request({
-        url: '/admin/menu/homepage',
-        method: 'get',
-    });
+	return request({
+		url: '/admin/menu/homepage',
+		method: 'get',
+	});
 };
 
 /**

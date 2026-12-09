@@ -1,11 +1,26 @@
 <!-- 图片上传组件, 推荐使用 ImagePlus 组件，后续将删除 Image组件-->
 <template>
 	<div>
-		<el-upload multiple :drag="dragUpload" :action="uploadImgUrl" list-type="picture-card"
-			:on-success="handleUploadSuccess" :before-upload="handleBeforeUpload" :data="data" :limit="limit"
-			:on-error="handleUploadError" :on-exceed="handleExceed" ref="imageUpload" :on-remove="handleDelete"
-			:show-file-list="true" :headers="headers" :file-list="displayFileList" :on-preview="handlePictureCardPreview"
-			:class="{ hide: fileList.length >= limit }" :disabled="disabled">
+		<el-upload
+			multiple
+			:drag="dragUpload"
+			:action="uploadImgUrl"
+			list-type="picture-card"
+			:on-success="handleUploadSuccess"
+			:before-upload="handleBeforeUpload"
+			:data="data"
+			:limit="limit"
+			:on-error="handleUploadError"
+			:on-exceed="handleExceed"
+			ref="imageUpload"
+			:on-remove="handleDelete"
+			:show-file-list="true"
+			:headers="headers"
+			:file-list="displayFileList"
+			:on-preview="handlePictureCardPreview"
+			:class="{ hide: fileList.length >= limit }"
+			:disabled="disabled"
+		>
 			<slot name="empty">
 				<el-icon class="avatar-uploader-icon">
 					<Plus />
@@ -16,17 +31,12 @@
 		<!-- 上传提示 -->
 		<div class="el-upload__tip" v-if="showTip">
 			{{ t('uploadTipPrefix') }}
-			<template v-if="fileSize">
-				{{ t('sizeLimitTip') }} <b style="color: #f56c6c">{{ fileSize }}MB</b>
-			</template>
-			<template v-if="fileType">
-				{{ t('formatTip') }} <b style="color: #f56c6c">{{ fileType.join('/') }}</b>
-			</template>
+			<template v-if="fileSize"> {{ t('sizeLimitTip') }} <b style="color: #f56c6c">{{ fileSize }}MB</b> </template>
+			<template v-if="fileType"> {{ t('formatTip') }} <b style="color: #f56c6c">{{ fileType.join('/') }}</b> </template>
 			{{ t('fileSuffix') }}
 		</div>
 
-		<el-image-viewer :teleported="true" v-if="imgViewVisible" @close="imgViewVisible = false"
-			:url-list="previewImageList" />
+		<el-image-viewer :teleported="true" v-if="imgViewVisible" @close="imgViewVisible = false" :url-list="previewImageList" />
 	</div>
 </template>
 
@@ -214,9 +224,12 @@ const handleBeforeUpload = (file: UploadRawFile) => {
 	const extension = file.name.includes('.') ? file.name.slice(file.name.lastIndexOf('.') + 1).toLowerCase() : '';
 	const isImg = props.fileType.length
 		? props.fileType.some((type: string) => {
-			const normalized = type.toLowerCase().replace(/^image\//, '').replace(/^\./, '');
-			return extension === normalized || (normalized === 'jpeg' && extension === 'jpg');
-		})
+				const normalized = type
+					.toLowerCase()
+					.replace(/^image\//, '')
+					.replace(/^\./, '');
+				return extension === normalized || (normalized === 'jpeg' && extension === 'jpg');
+			})
 		: file.type.startsWith('image/');
 
 	if (!isImg) {

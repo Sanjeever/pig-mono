@@ -61,7 +61,6 @@
 				<el-table-column :label="$t('sysmenu.path')" prop="path" show-overflow-tooltip></el-table-column>
 				<el-table-column :label="$t('sysmenu.menuType')" show-overflow-tooltip>
 					<template #default="scope">
-
 						<el-tag v-if="scope.row.menuType === '0'">{{ $t('sysmenu.menuTypeLeft') }}</el-tag>
 						<el-tag v-if="scope.row.menuType === '2'">{{ $t('sysmenu.menuTypeTop') }}</el-tag>
 						<el-tag type="success" v-if="scope.row.menuType === '1'">{{ $t('sysmenu.menuTypeButton') }}</el-tag>
@@ -93,14 +92,7 @@
 							>
 								{{ $t('sysmenu.currentHomePage') }}
 							</el-button>
-							<el-button
-								v-else
-								icon="HomeFilled"
-								@click="handleSetHomePage(scope.row)"
-								text
-								type="primary"
-								v-auth="'sys_menu_edit'"
-							>
+							<el-button v-else icon="HomeFilled" @click="handleSetHomePage(scope.row)" text type="primary" v-auth="'sys_menu_edit'">
 								{{ $t('sysmenu.setHomePage') }}
 							</el-button>
 						</template>

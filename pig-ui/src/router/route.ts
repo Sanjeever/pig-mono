@@ -119,5 +119,4 @@ export const baseRoutes: Array<RouteRecordRaw> = [
 		},
 		children: [],
 	},
-
 ];

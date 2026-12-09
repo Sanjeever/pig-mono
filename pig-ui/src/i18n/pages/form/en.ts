@@ -14,7 +14,7 @@ export default {
 		importUserTip: 'Import user',
 		queryDeptTip: 'Enter department name',
 		resetBtn: 'Reset',
-		copyBtn:'Copy',
+		copyBtn: 'Copy',
 		action: 'Action',
 		optSuccessText: 'Operation successful',
 		optFailText: 'Operation failed',

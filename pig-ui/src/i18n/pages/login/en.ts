@@ -4,7 +4,8 @@
 export default {
 	// Common login texts
 	signInText: 'Welcome back!',
-	browserMsgText: 'Tip: For best results, we recommend using Google Chrome, Microsoft Edge (version 80 or higher), or the 360 browser with speed mode enabled.',
+	browserMsgText:
+		'Tip: For best results, we recommend using Google Chrome, Microsoft Edge (version 80 or higher), or the 360 browser with speed mode enabled.',
 
 	// Label texts
 	label: {
@@ -22,7 +23,7 @@ export default {
 
 	// Divider text
 	divider: {
-		or: 'OR'
+		or: 'OR',
 	},
 
 	// Password login texts
@@ -31,10 +32,10 @@ export default {
 		passwordLabel: 'Password',
 		codeLabel: 'Verification Code',
 		accountPlaceholder1: 'Please enter username',
-			accountPlaceholder2: 'Please enter password',
-			accountPlaceholder3: 'Please enter the verification code',
-			phonePlaceholder4: 'Please enter your phone number',
-			accountBtnText: 'Sign In',
+		accountPlaceholder2: 'Please enter password',
+		accountPlaceholder3: 'Please enter the verification code',
+		phonePlaceholder4: 'Please enter your phone number',
+		accountBtnText: 'Sign In',
 		resetBtnText: 'Reset',
 		registerBtnText: 'Create account',
 		mobileLogin: 'Mobile Login',
@@ -83,10 +84,10 @@ export default {
 		mobile: 'Mobile Number',
 		email: 'Email',
 		submit: 'Register',
-			backToLogin: 'Back to Login',
-			passwordMismatch: 'Passwords do not match',
-			registerSuccess: 'Registration successful',
-			usernameEmpty: 'Username cannot be empty',
+		backToLogin: 'Back to Login',
+		passwordMismatch: 'Passwords do not match',
+		registerSuccess: 'Registration successful',
+		usernameEmpty: 'Username cannot be empty',
 		usernameLength: 'Username length must be between 5 and 20 characters',
 		phoneEmpty: 'Phone number cannot be empty',
 		passwordEmpty: 'Password cannot be empty',
@@ -170,7 +171,7 @@ export default {
 		missingParams: 'Missing required parameters: code or state',
 	},
 
-		// Control component texts
+	// Control component texts
 	control: {
 		theme: 'Theme',
 		language: 'Language',

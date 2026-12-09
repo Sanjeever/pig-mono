@@ -3,10 +3,12 @@
 		<el-tabs class="demo-tabs">
 			<el-tab-pane :label="$t('personal.basicInfoTab')" v-loading="loading">
 				<template #label>
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-						stroke="currentColor" class="size-4">
-						<path stroke-linecap="round" stroke-linejoin="round"
-							d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+						/>
 					</svg>
 					{{ $t('personal.basicInfoTab') }}
 				</template>
@@ -32,21 +34,20 @@
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.phoneLabel')" prop="phone">
 								<div class="flex w-full gap-2">
-									<el-input v-model="formData.phone"
+									<el-input
+										v-model="formData.phone"
 										:placeholder="$t('personal.inputPhonePlaceholder')"
 										:style="{ width: showPhoneCodeInput ? '50%' : '100%' }"
-										@focus="handlePhoneFocus">
+										@focus="handlePhoneFocus"
+									>
 										<template #suffix>
 											<div class="flex items-center gap-1">
 												<!-- 恢复按钮 - 仅当手机号被修改时显示 -->
-												<el-icon v-if="showPhoneCodeInput"
-													class="cursor-pointer hover:text-blue-500" @click="handleResetPhone"
-													title="恢复原手机号">
+												<el-icon v-if="showPhoneCodeInput" class="cursor-pointer hover:text-blue-500" @click="handleResetPhone" title="恢复原手机号">
 													<ele-RefreshLeft />
 												</el-icon>
 												<!-- 清空按钮 - 当有内容时显示 -->
-												<el-icon v-if="formData.phone" class="cursor-pointer hover:text-red-500"
-													@click="formData.phone = undefined" title="清空">
+												<el-icon v-if="formData.phone" class="cursor-pointer hover:text-red-500" @click="formData.phone = undefined" title="清空">
 													<ele-CircleClose />
 												</el-icon>
 											</div>
@@ -55,8 +56,7 @@
 
 									<!-- 验证码输入框 - 仅在修改手机号时显示 -->
 									<el-form-item v-if="showPhoneCodeInput" prop="code" style="width: 30%">
-										<el-input v-model="formData.code" maxlength="4"
-											:placeholder="$t('mobile.placeholder2')" clearable style="width: 100%">
+										<el-input v-model="formData.code" maxlength="4" :placeholder="$t('mobile.placeholder2')" clearable style="width: 100%">
 											<template #prefix>
 												<el-icon><ele-Position /></el-icon>
 											</template>
@@ -76,26 +76,22 @@
 
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.emailLabel')" prop="email">
-								<el-input v-model="formData.email" :placeholder="$t('personal.inputEmailPlaceholder')"
-									clearable></el-input>
+								<el-input v-model="formData.email" :placeholder="$t('personal.inputEmailPlaceholder')" clearable></el-input>
 							</el-form-item>
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.nicknameLabel')" prop="nickname">
-								<el-input v-model="formData.nickname"
-									:placeholder="$t('personal.inputNicknamePlaceholder')" clearable></el-input>
+								<el-input v-model="formData.nickname" :placeholder="$t('personal.inputNicknamePlaceholder')" clearable></el-input>
 							</el-form-item>
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.nameLabel')" prop="name">
-								<el-input v-model="formData.name" :placeholder="$t('personal.inputNamePlaceholder')"
-									clearable></el-input>
+								<el-input v-model="formData.name" :placeholder="$t('personal.inputNamePlaceholder')" clearable></el-input>
 							</el-form-item>
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item>
-								<el-button type="primary" @click="handleSaveUser">{{ $t('personal.updatePersonalInfo')
-								}}</el-button>
+								<el-button type="primary" @click="handleSaveUser">{{ $t('personal.updatePersonalInfo') }}</el-button>
 							</el-form-item>
 						</el-col>
 					</el-row>
@@ -103,24 +99,31 @@
 			</el-tab-pane>
 			<el-tab-pane :label="$t('personal.securityInfoTab')">
 				<template #label>
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-						stroke="currentColor" class="size-4">
-						<path stroke-linecap="round" stroke-linejoin="round"
-							d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"
+						/>
 					</svg>
 					{{ $t('personal.securityInfoTab') }}
 				</template>
-				<el-form :model="passwordFormData" :rules="passwordRuleForm" label-width="100px" class="mt30"
-					ref="passwordFormdataRef">
+				<el-form :model="passwordFormData" :rules="passwordRuleForm" label-width="100px" class="mt30" ref="passwordFormdataRef">
 					<el-row :gutter="20">
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.oldPasswordLabel')" prop="password">
-								<el-input v-model="passwordFormData.password" :type="showPassword ? 'text' : 'password'"
-									:placeholder="$t('personal.oldPasswordPlaceholder')" clearable>
+								<el-input
+									v-model="passwordFormData.password"
+									:type="showPassword ? 'text' : 'password'"
+									:placeholder="$t('personal.oldPasswordPlaceholder')"
+									clearable
+								>
 									<template #suffix>
-										<i class="iconfont el-input__icon login-content-password"
+										<i
+											class="iconfont el-input__icon login-content-password"
 											:class="showPassword ? 'icon-yincangmima' : 'icon-xianshimima'"
-											@click="showPassword = !showPassword">
+											@click="showPassword = !showPassword"
+										>
 										</i>
 									</template>
 								</el-input>
@@ -128,7 +131,10 @@
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.newPasswordLabel')" prop="newpassword1">
-								<strength-meter v-model="passwordFormData.newpassword1" :minlength="10" :maxlength="12"
+								<strength-meter
+									v-model="passwordFormData.newpassword1"
+									:minlength="10"
+									:maxlength="12"
 									:placeholder="$t('personal.newPasswordPlaceholder')"
 								></strength-meter>
 								<!--									<el-input v-model="passwordFormData.newpassword1" clearable type="password"></el-input>-->
@@ -136,15 +142,17 @@
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item :label="$t('personal.confirmPasswordLabel')" prop="newpassword2">
-								<strength-meter v-model="passwordFormData.newpassword2" :minlength="10" :maxlength="12"
-									:placeholder="$t('personal.confirmPasswordPlaceholder')"></strength-meter>
+								<strength-meter
+									v-model="passwordFormData.newpassword2"
+									:minlength="10"
+									:maxlength="12"
+									:placeholder="$t('personal.confirmPasswordPlaceholder')"
+								></strength-meter>
 							</el-form-item>
 						</el-col>
 						<el-col :span="24" class="mb20">
 							<el-form-item>
-								<el-button type="primary" @click="handleChangePassword">{{
-									$t('personal.changePasswordBtn')
-								}}</el-button>
+								<el-button type="primary" @click="handleChangePassword">{{ $t('personal.changePasswordBtn') }}</el-button>
 							</el-form-item>
 						</el-col>
 					</el-row>
@@ -152,15 +160,23 @@
 			</el-tab-pane>
 			<el-tab-pane :label="$t('personal.socialAccountTab')">
 				<template #label>
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-						stroke="currentColor" class="size-4">
-						<path stroke-linecap="round" stroke-linejoin="round"
-							d="M7.864 4.243A7.5 7.5 0 0 1 19.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 0 0 4.5 10.5a7.464 7.464 0 0 1-1.15 3.993m1.989 3.559A11.209 11.209 0 0 0 8.25 10.5a3.75 3.75 0 1 1 7.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 0 1-3.6 9.75m6.633-4.596a18.666 18.666 0 0 1-2.485 5.33" />
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M7.864 4.243A7.5 7.5 0 0 1 19.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 0 0 4.5 10.5a7.464 7.464 0 0 1-1.15 3.993m1.989 3.559A11.209 11.209 0 0 0 8.25 10.5a3.75 3.75 0 1 1 7.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 0 1-3.6 9.75m6.633-4.596a18.666 18.666 0 0 1-2.485 5.33"
+						/>
 					</svg>
 
 					{{ $t('personal.socialAccountTab') }}
 				</template>
-				<el-table :data="socialList" border class="personal-table mt10" :cell-style="tableStyle.cellStyle" :header-cell-style="tableStyle.headerCellStyle">
+				<el-table
+					:data="socialList"
+					border
+					class="personal-table mt10"
+					:cell-style="tableStyle.cellStyle"
+					:header-cell-style="tableStyle.headerCellStyle"
+				>
 					<el-table-column type="index" :label="$t('personal.indexColumn')" width="80"></el-table-column>
 					<el-table-column prop="name" :label="$t('personal.platformColumn')"></el-table-column>
 					<el-table-column :label="$t('personal.statusColumn')">
@@ -171,26 +187,25 @@
 					</el-table-column>
 					<el-table-column prop="action" :label="$t('personal.actionColumn')">
 						<template #default="scope">
-							<el-button @click="unbinding(scope.row.type)" text type="primary" v-if="scope.row.openId">{{
-								$t('personal.unbindBtn') }}</el-button>
-							<el-button @click="handleClick(scope.row.type)" text type="primary" v-else>{{
-								$t('personal.bindBtn') }}</el-button>
+							<el-button @click="unbinding(scope.row.type)" text type="primary" v-if="scope.row.openId">{{ $t('personal.unbindBtn') }}</el-button>
+							<el-button @click="handleClick(scope.row.type)" text type="primary" v-else>{{ $t('personal.bindBtn') }}</el-button>
 						</template>
 					</el-table-column>
 				</el-table>
 			</el-tab-pane>
 			<el-tab-pane :label="$t('personal.apiKeyTab')">
 				<template #label>
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-						stroke="currentColor" class="size-4">
-						<path stroke-linecap="round" stroke-linejoin="round"
-							d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"
+						/>
 					</svg>
 					{{ $t('personal.apiKeyTab') }}
 				</template>
 				<div class="mt10 api-key-section">
-					<el-button type="primary" size="small" @click="handleCreateApiKey" class="mb10"
-						:disabled="apiKeyList.length >= 5">
+					<el-button type="primary" size="small" @click="handleCreateApiKey" class="mb10" :disabled="apiKeyList.length >= 5">
 						{{ $t('personal.createApiKey') }}
 					</el-button>
 					<el-table
@@ -246,32 +261,50 @@
 				<!-- 创建/编辑 API-KEY 弹窗 -->
 				<el-dialog v-model="apiKeyDialogVisible" :title="apiKeyDialogTitle" width="500px" draggable>
 					<el-form :model="apiKeyForm" label-width="100px" ref="apiKeyFormRef">
-						<el-form-item :label="$t('personal.apiKeyName')" prop="name"
-							:rules="[{ required: true, message: $t('personal.apiKeyNameRequired'), trigger: 'blur' }]">
+						<el-form-item
+							:label="$t('personal.apiKeyName')"
+							prop="name"
+							:rules="[{ required: true, message: $t('personal.apiKeyNameRequired'), trigger: 'blur' }]"
+						>
 							<el-input v-model="apiKeyForm.name" :placeholder="$t('personal.apiKeyNamePlaceholder')" clearable />
 						</el-form-item>
 						<el-form-item :label="$t('personal.allowedIps')" prop="allowedIps">
-							<el-input
-								v-model="apiKeyForm.allowedIps"
-								type="textarea"
-								:rows="3"
-								:placeholder="$t('personal.allowedIpsPlaceholder')"
-							/>
+							<el-input v-model="apiKeyForm.allowedIps" type="textarea" :rows="3" :placeholder="$t('personal.allowedIpsPlaceholder')" />
 							<div class="mt-1 text-xs leading-relaxed text-gray-400">
 								{{ $t('personal.allowedIpsHint') }}
 							</div>
 						</el-form-item>
 						<el-form-item :label="$t('personal.expiresAt')" prop="expiresAt">
-							<el-date-picker v-model="apiKeyForm.expiresAt" type="datetime" :value-format="dateTimeStr" :placeholder="$t('personal.expiresAtPlaceholder')" style="width: 100%" />
+							<el-date-picker
+								v-model="apiKeyForm.expiresAt"
+								type="datetime"
+								:value-format="dateTimeStr"
+								:placeholder="$t('personal.expiresAtPlaceholder')"
+								style="width: 100%"
+							/>
 						</el-form-item>
 						<el-form-item :label="$t('personal.statusColumn')" prop="status" v-if="apiKeyForm.id">
-							<el-switch v-model="apiKeyForm.status" active-value="0" inactive-value="1"
-								:active-text="$t('personal.enabled')" :inactive-text="$t('personal.disabled')" />
+							<el-switch
+								v-model="apiKeyForm.status"
+								active-value="0"
+								inactive-value="1"
+								:active-text="$t('personal.enabled')"
+								:inactive-text="$t('personal.disabled')"
+							/>
 						</el-form-item>
-						<el-form-item v-if="!apiKeyForm.id" :label="$t('personal.currentPassword')" prop="password"
-							:rules="[{ required: true, message: $t('personal.currentPasswordRequired'), trigger: 'blur' }]">
-							<el-input v-model="apiKeyForm.password" type="password" show-password
-								:placeholder="$t('personal.currentPasswordPlaceholder')" clearable />
+						<el-form-item
+							v-if="!apiKeyForm.id"
+							:label="$t('personal.currentPassword')"
+							prop="password"
+							:rules="[{ required: true, message: $t('personal.currentPasswordRequired'), trigger: 'blur' }]"
+						>
+							<el-input
+								v-model="apiKeyForm.password"
+								type="password"
+								show-password
+								:placeholder="$t('personal.currentPasswordPlaceholder')"
+								clearable
+							/>
 						</el-form-item>
 					</el-form>
 					<template #footer>
@@ -303,7 +336,7 @@ import { rule, validateNull, clearMaskedField } from '/@/utils/validate';
 import other from '/@/utils/other';
 import { Session } from '/@/utils/storage';
 import { useI18n } from 'vue-i18n';
-import { getLoginAppList } from "/@/api/admin/social";
+import { getLoginAppList } from '/@/api/admin/social';
 import { SocialLoginEnum } from '/@/api/login';
 import { useEventListener } from '@vueuse/core';
 import { fetchApiKeyList, createApiKey, updateApiKey, deleteApiKey } from '/@/api/admin/apikey';
@@ -410,9 +443,18 @@ const ruleForm = reactive({
 		},
 	],
 	code: [{ validator: validatorPhoneCode, trigger: 'blur' }],
-	nickname: [{ validator: rule.overLength, trigger: 'blur' }, { required: true, message: t('personal.nicknameRequired'), trigger: 'blur' }],
-	email: [{ validator: rule.overLength, trigger: 'blur' }, { required: true, message: t('personal.emailRequired'), trigger: 'blur' }],
-	name: [{ validator: rule.overLength, trigger: 'blur' }, { required: true, message: t('personal.nameRequired'), trigger: 'blur' }],
+	nickname: [
+		{ validator: rule.overLength, trigger: 'blur' },
+		{ required: true, message: t('personal.nicknameRequired'), trigger: 'blur' },
+	],
+	email: [
+		{ validator: rule.overLength, trigger: 'blur' },
+		{ required: true, message: t('personal.emailRequired'), trigger: 'blur' },
+	],
+	name: [
+		{ validator: rule.overLength, trigger: 'blur' },
+		{ required: true, message: t('personal.nameRequired'), trigger: 'blur' },
+	],
 });
 /**
  * 自定义验证器：验证两次输入的新密码是否一致

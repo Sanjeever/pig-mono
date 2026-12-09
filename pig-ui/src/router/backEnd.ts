@@ -152,7 +152,8 @@ export function backEndComponent(routes: any) {
 				item.component = () => import('/@/layout/routerView/link.vue');
 			}
 			item.path = '/iframes/' + window.btoa(item.path);
-		} else if (item.componentPath) { // 支持动态路径  /a/1 ==> /a  ; /b/1 ==> /b
+		} else if (item.componentPath) {
+			// 支持动态路径  /a/1 ==> /a  ; /b/1 ==> /b
 			item.component = dynamicImport(dynamicViewsModules, item.componentPath);
 		} else {
 			item.component = dynamicImport(dynamicViewsModules, item.path);

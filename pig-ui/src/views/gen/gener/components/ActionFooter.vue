@@ -1,12 +1,17 @@
 <template>
 	<div
-		class="sticky bottom-0 z-50 flex justify-center gap-4 px-6 py-3.5 mt-1
-		       bg-white dark:bg-gray-900
-		       border-t border-gray-200 dark:border-gray-700
-		       shadow-[0_-2px_8px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_8px_rgba(0,0,0,0.3)]"
+		class="sticky bottom-0 z-50 flex justify-center gap-4 px-6 py-3.5 mt-1 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 shadow-[0_-2px_8px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_8px_rgba(0,0,0,0.3)]"
 	>
 		<el-button class="action-footer__button action-footer__button--back" size="large" icon="ArrowLeft" plain @click="emit('back')">返回</el-button>
-		<el-button class="action-footer__button action-footer__button--preview" size="large" icon="View" type="info" plain :loading="loading" @click="emit('preview')">
+		<el-button
+			class="action-footer__button action-footer__button--preview"
+			size="large"
+			icon="View"
+			type="info"
+			plain
+			:loading="loading"
+			@click="emit('preview')"
+		>
 			保存并预览
 		</el-button>
 		<el-button class="action-footer__button" size="large" icon="Download" type="primary" :loading="loading" @click="emit('generate')">
@@ -16,12 +21,12 @@
 </template>
 
 <script lang="ts" setup>
-defineProps<{ loading?: boolean }>()
+defineProps<{ loading?: boolean }>();
 const emit = defineEmits<{
-	back: []
-	preview: []
-	generate: []
-}>()
+	back: [];
+	preview: [];
+	generate: [];
+}>();
 </script>
 
 <style>

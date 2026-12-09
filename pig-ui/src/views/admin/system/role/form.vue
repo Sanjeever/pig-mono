@@ -16,7 +16,7 @@
 					v-model="form.roleDesc"
 				></el-input>
 			</el-form-item>
-			</el-form>
+		</el-form>
 		<template #footer>
 			<span class="dialog-footer">
 				<el-button @click="visible = false">{{ $t('common.cancelButtonText') }}</el-button>
@@ -26,10 +26,10 @@
 	</el-dialog>
 </template>
 
-	<script lang="ts" name="systemRoleDialog" setup>
-	import { rule } from '/@/utils/validate';
-	import { useMessage } from '/@/hooks/message';
-	import { addObj, getObj, putObj, getObjDetails } from '/@/api/admin/role';
+<script lang="ts" name="systemRoleDialog" setup>
+import { rule } from '/@/utils/validate';
+import { useMessage } from '/@/hooks/message';
+import { addObj, getObj, putObj, getObjDetails } from '/@/api/admin/role';
 import { useI18n } from 'vue-i18n';
 
 // 定义子组件向父组件传值/事件
@@ -37,24 +37,24 @@ const emit = defineEmits(['refresh']);
 
 const { t } = useI18n();
 
-	// 定义变量内容
-	const dataFormRef = ref();
-	const visible = ref(false);
-	const loading = ref(false);
+// 定义变量内容
+const dataFormRef = ref();
+const visible = ref(false);
+const loading = ref(false);
 
 /**
  * 角色表单数据
  * @property {string} roleId - 角色ID（编辑时有值）
-	 * @property {string} roleName - 角色名称（3-20位）
-	 * @property {string} roleCode - 角色标识（3-20位大写字母，创建后不可修改）
-	 * @property {string} roleDesc - 角色描述
-	 */
-	const form = reactive({
-		roleId: '',
-		roleName: '',
-		roleCode: '',
-		roleDesc: '',
-	});
+ * @property {string} roleName - 角色名称（3-20位）
+ * @property {string} roleCode - 角色标识（3-20位大写字母，创建后不可修改）
+ * @property {string} roleDesc - 角色描述
+ */
+const form = reactive({
+	roleId: '',
+	roleName: '',
+	roleCode: '',
+	roleDesc: '',
+});
 
 /**
  * 创建唯一性验证器
@@ -88,9 +88,9 @@ const dataRules = computed(() => ({
 		{ min: 3, max: 20, message: t('sysrole.roleCodeLength'), trigger: 'blur' },
 		{ validator: rule.validatorCapital, trigger: 'blur' },
 		{ validator: createUniqueValidator('roleCode', 'sysrole.roleCodeExists'), trigger: 'blur' },
-		],
-		roleDesc: [{ validator: rule.overLength, trigger: 'blur' }],
-	}));
+	],
+	roleDesc: [{ validator: rule.overLength, trigger: 'blur' }],
+}));
 
 /**
  * 打开角色表单弹窗
@@ -104,11 +104,11 @@ const openDialog = async (id: string) => {
 	dataFormRef.value?.resetFields();
 
 	// 获取角色信息
-		if (id) {
-			form.roleId = id;
-			await getRoleData(id);
-		}
-	};
+	if (id) {
+		form.roleId = id;
+		await getRoleData(id);
+	}
+};
 
 /**
  * 提交角色表单
@@ -119,7 +119,7 @@ const onSubmit = async () => {
 	if (loading.value) return;
 	loading.value = true;
 
-		try {
+	try {
 		const valid = await dataFormRef.value.validate().catch(() => {});
 		if (!valid) {
 			loading.value = false;
@@ -143,12 +143,12 @@ const onSubmit = async () => {
  */
 const getRoleData = async (id: string) => {
 	try {
-			const { data } = await getObj(id);
-			Object.assign(form, data);
-		} catch (err: any) {
-			useMessage().error(err.msg || t('sysrole.fetchRoleDataError'));
-		}
-	};
+		const { data } = await getObj(id);
+		Object.assign(form, data);
+	} catch (err: any) {
+		useMessage().error(err.msg || t('sysrole.fetchRoleDataError'));
+	}
+};
 
 // 暴露变量
 defineExpose({

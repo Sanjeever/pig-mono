@@ -134,7 +134,9 @@ const iconMap: Record<RankingKind, Component> = {
 	color: var(--el-color-primary);
 	font-size: 12px;
 	font-weight: 500;
-	transition: background-color 0.2s ease, color 0.2s ease;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease;
 }
 
 .action-button:hover {

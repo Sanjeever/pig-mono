@@ -224,13 +224,13 @@ const getInputWidth = () => {
 // 页面加载时
 onMounted(() => {
 	initFontIconData(initFontIconName());
-  window.addEventListener('resize', getInputWidth);
+	window.addEventListener('resize', getInputWidth);
 	getInputWidth();
 });
 onUnmounted(() => {
-  // 移除监听
-  window.removeEventListener("resize", getInputWidth);
-})
+	// 移除监听
+	window.removeEventListener('resize', getInputWidth);
+});
 // 监听双向绑定 modelValue 的变化
 watch(
 	() => props.modelValue,

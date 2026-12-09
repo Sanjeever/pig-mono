@@ -61,41 +61,41 @@ const delClassicChildren = <T extends ChilType>(arr: T[]): T[] => {
 
 // 路由过滤递归函数
 const filterRoutesFun = <T extends RouteItem>(arr: T[]): T[] => {
-  return arr.reduce<T[]>((acc, item) => {
-    if (!item.meta?.isHide) {
-      const newItem = { ...item };
-      if (newItem.children) newItem.children = filterRoutesFun(newItem.children);
-      acc.push(newItem);
-    }
-    return acc;
-  }, []);
+	return arr.reduce<T[]>((acc, item) => {
+		if (!item.meta?.isHide) {
+			const newItem = { ...item };
+			if (newItem.children) newItem.children = filterRoutesFun(newItem.children);
+			acc.push(newItem);
+		}
+		return acc;
+	}, []);
 };
 
 // 传送当前子级数据到菜单中
 const setSendClassicChildren = (path: string) => {
-  const currentData: MittMenu = { children: [] };
-  const route = searchParent(routesList.value, path as string);
-  if (route) {
-    const filteredRoutes = filterRoutesFun(routesList.value);
-    const matchedRoute = filteredRoutes.find(v => v.path === route.path);
-    if (matchedRoute) {
-      currentData['item'] = { ...matchedRoute };
-      currentData['children'] = matchedRoute.children || [];
-    }
-  }
-  return currentData;
+	const currentData: MittMenu = { children: [] };
+	const route = searchParent(routesList.value, path as string);
+	if (route) {
+		const filteredRoutes = filterRoutesFun(routesList.value);
+		const matchedRoute = filteredRoutes.find((v) => v.path === route.path);
+		if (matchedRoute) {
+			currentData['item'] = { ...matchedRoute };
+			currentData['children'] = matchedRoute.children || [];
+		}
+	}
+	return currentData;
 };
 
 // 递归查询对应的父级路由
 const searchParent = (routesList: any, path: string) => {
-  for (const item of routesList) {
-    if (item.path === path) return item;
-    if (item.children) {
-      const parent = searchParent(item.children, path);
-      if (parent) return item;
-    }
-  }
-  return undefined;
+	for (const item of routesList) {
+		if (item.path === path) return item;
+		if (item.children) {
+			const parent = searchParent(item.children, path);
+			if (parent) return item;
+		}
+	}
+	return undefined;
 };
 
 onMounted(() => {

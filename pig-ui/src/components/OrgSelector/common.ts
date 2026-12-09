@@ -28,7 +28,9 @@ export const roles = ref({});
 
 /** 获取角色列表 */
 export const getRoleList = async () => {
-	const { data: { list } } = await deptRoleList();
+	const {
+		data: { list },
+	} = await deptRoleList();
 	roles.value = list;
 };
 

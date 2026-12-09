@@ -20,11 +20,12 @@ export function useDict(...args: string[]) {
 			res.value[dictType] = cached;
 		} else {
 			getDicts(dictType).then(({ data }) => {
-				res.value[dictType] = data.map(
-					({ label, value, listClass: elTagType, cssClass: elTagClass }: any) => ({
-						label, value, elTagType, elTagClass,
-					})
-				);
+				res.value[dictType] = data.map(({ label, value, listClass: elTagType, cssClass: elTagClass }: any) => ({
+					label,
+					value,
+					elTagType,
+					elTagClass,
+				}));
 				setDict(dictType, res.value[dictType]);
 			});
 		}

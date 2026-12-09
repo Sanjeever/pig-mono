@@ -427,7 +427,10 @@ onMounted(loadData);
 	color: var(--el-text-color-secondary);
 	font-size: 13px;
 	font-weight: 500;
-	transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		box-shadow 0.2s ease;
 }
 
 .day-button:hover {

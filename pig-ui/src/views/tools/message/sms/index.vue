@@ -15,23 +15,10 @@
 		</el-row>
 		<el-row>
 			<div class="mb8" style="width: 100%">
-				<el-button
-					icon="folder-add"
-					type="primary"
-					class="ml10"
-					@click="formDialogRef.openDialog()"
-					v-auth="'sys_message_add'"
-				>
+				<el-button icon="folder-add" type="primary" class="ml10" @click="formDialogRef.openDialog()" v-auth="'sys_message_add'">
 					{{ $t('common.addBtn') }}
 				</el-button>
-				<el-button
-					plain
-					:disabled="multiple"
-					icon="Delete"
-					type="primary"
-					v-auth="'sys_message_del'"
-					@click="handleDelete(selectObjs)"
-				>
+				<el-button plain :disabled="multiple" icon="Delete" type="primary" v-auth="'sys_message_del'" @click="handleDelete(selectObjs)">
 					{{ $t('common.delBtn') }}
 				</el-button>
 				<right-toolbar
@@ -78,9 +65,7 @@
 					<el-button icon="delete" text type="primary" v-auth="'sys_message_del'" @click="handleDelete([scope.row.id])"
 						>{{ $t('common.delBtn') }}
 					</el-button>
-					<el-button icon="Tickets" text type="primary" v-auth="'sys_message_del'" @click="handleLog"
-						>{{ t('sms.log') }}
-					</el-button>
+					<el-button icon="Tickets" text type="primary" v-auth="'sys_message_del'" @click="handleLog">{{ t('sms.log') }} </el-button>
 				</template>
 			</el-table-column>
 		</el-table>
@@ -121,8 +106,7 @@ const state: BasicTableProps = reactive<BasicTableProps>({
 	pageList: fetchList,
 });
 
-const { getDataList, currentChangeHandle, sizeChangeHandle, sortChangeHandle, downBlobFile, tableStyle } =
-	useTable(state);
+const { getDataList, currentChangeHandle, sizeChangeHandle, sortChangeHandle, downBlobFile, tableStyle } = useTable(state);
 
 const resetQuery = (): void => {
 	queryRef.value?.resetFields();
@@ -161,4 +145,3 @@ const handleLog = (): void => {
 	router.push({ path: '/admin/log/index', query: { serviceId: 'sms' } });
 };
 </script>
-

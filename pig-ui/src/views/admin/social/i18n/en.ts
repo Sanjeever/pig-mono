@@ -34,7 +34,8 @@ export default {
 		// Tabs
 		externalTab: 'External Keys',
 		internalTab: 'Internal Keys',
-		externalTip: 'External keys are used for third-party service integration (such as WeChat, Alipay social login). Configure AppId and AppSecret to enable third-party login.',
+		externalTip:
+			'External keys are used for third-party service integration (such as WeChat, Alipay social login). Configure AppId and AppSecret to enable third-party login.',
 		internalTip: 'Internal keys are API access credentials provided by the platform for third-party systems to call open interfaces.',
 	},
 	apikey: {
