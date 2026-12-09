@@ -1,6 +1,6 @@
 # 本地开发
 
-先按[快速开始](quick-start.md)准备 MySQL、Redis 和初始数据，再启动后端和管理端开发服务器。
+先按[快速开始](quick-start.md)准备 MySQL、Redis 和空数据库，再启动后端和管理端开发服务器。
 
 ## 项目结构
 
@@ -18,7 +18,7 @@
 
 ## 前后端联调
 
-在 IDE 中运行 `PigBootApplication`，或启动已经构建的 `pig-boot/target/pig-boot.jar`。默认地址为 `http://localhost:9999/admin/`。
+在 IDE 中运行 `PigBootApplication`，或启动已经构建的 `pig-boot/target/pig-boot.jar`。在程序参数中加入 `--spring.flyway.enabled=true`，启动时会验证已执行的迁移并应用新迁移。默认地址为 `http://localhost:9999/admin/`。
 
 在另一个终端中，从仓库根目录启动管理端。
 
@@ -29,6 +29,10 @@ pnpm dev
 ```
 
 打开 [http://localhost:8888](http://localhost:8888)。Vite 将 `/admin/**` 代理至后端。在 `pig-ui/.env.development.local` 中可用 `VITE_BACKEND_URL` 修改代理目标，用 `VITE_PORT` 修改开发服务器端口。
+
+## 数据库变更
+
+在 [db/migration](../pig-boot/src/main/resources/db/migration/) 中按全局版本号新增 `V<版本>__<变更名>.sql`。随功能提交表结构、基础数据和菜单权限变更。已发布脚本的校验和记录在 `flyway_schema_history`，后续修正使用新版本。
 
 ## 常用检查
 

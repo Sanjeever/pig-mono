@@ -4,7 +4,7 @@
 
 ## 生产配置
 
-准备 MySQL 8 和 Redis。全新实例使用 [db/pig_mono.sql](../db/pig_mono.sql) 初始化业务表和小写 `qrtz_*` 表，Quartz 通过 JDBC 保存调度数据。将 [application-prod.yml](../pig-boot/src/main/resources/application-prod.yml) 作为模板，在运行目录创建 `config/application-prod.yml`，填写实际配置。以下启动命令均在该运行目录执行，并假定 JAR 已复制为 `pig-boot.jar`。
+准备 MySQL 8 和 Redis。首次部署先创建一个空数据库。将 [application-prod.yml](../pig-boot/src/main/resources/application-prod.yml) 作为模板，在运行目录创建 `config/application-prod.yml`，填写实际配置。以下应用启动命令均在该运行目录执行，并假定 JAR 已复制为 `pig-boot.jar`。
 
 | 配置项 | 用途 |
 | --- | --- |
@@ -20,6 +20,16 @@
 | `jasypt.encryptor.password` | 解密 `ENC(...)` 配置项的密码。 |
 
 对外开放前，修改初始管理员密码，配置数据库和 Redis 凭据，并更新 OAuth 客户端密钥。调整管理端 OAuth 客户端时，在重新构建前同步更新相应的 `VITE_OAUTH2_*_CLIENT`，格式为 `客户端 ID:密钥`。
+
+## 数据库迁移
+
+每次发布先从同一版本取出 [迁移 SQL](../pig-boot/src/main/resources/db/migration/)。为 Flyway CLI 设置 `FLYWAY_URL`、`FLYWAY_USER` 和 `FLYWAY_PASSWORD`，指向主库并使用迁移账号。在该版本的仓库根目录执行：
+
+```sh
+flyway -locations=filesystem:pig-boot/src/main/resources/db/migration -placeholderReplacement=false -validateMigrationNaming=true migrate
+```
+
+迁移成功后启动应用。应用默认关闭启动迁移，运行账号按日常读写需求授权。
 
 ## 内嵌部署
 

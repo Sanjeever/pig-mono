@@ -6,7 +6,7 @@
 
 - `pig-auth` 负责 OAuth2、登录和令牌。 `pig-upms/pig-upms-api` 保存共享类型和进程内接口，`pig-upms/pig-upms-biz` 实现用户、权限及其他系统管理功能。
 - `pig-common` 保存公共代码。 `pig-visual/pig-codegen` 和 `pig-visual/pig-quartz` 分别负责代码生成和调度。
-- `pig-ui` 是 Vue 管理端，`pig-uniapp` 提供 H5 和微信小程序入口。`db/pig_mono.sql` 包含业务表、种子数据和 Quartz 表。MySQL 与 Redis 独立运行。
+- `pig-ui` 是 Vue 管理端，`pig-uniapp` 提供 H5 和微信小程序入口。`pig-boot/src/main/resources/db/migration/` 保存 Flyway 迁移。MySQL 与 Redis 独立运行。
 
 跨模块调用使用 Spring Bean 或已有应用事件。共享接口放在 API 模块，避免业务实现模块互相依赖。保持现有 REST 路径、OAuth2 协议、权限和存量数据格式。开源版范围沿用上游，包括用户权限、消息、文件、代码生成和定时任务。
 
@@ -27,6 +27,7 @@ Java 源码每级缩进使用四个空格。`mvn spring-javaformat:apply` 会格
 - 禁止使用 `var` 声明局部变量、资源或 Lambda 参数。需要声明类型时写出具体类型。普通 Lambda 参数可沿用类型推断。
 - Checkstyle 覆盖手写生产和测试 Java 源码。根目录运行 `mvn -B -ntp validate` 即可检查，CI 的 Maven 构建会自动执行。
 - MyBatis 自定义 SQL 写在同模块的 `src/main/resources/mapper/` 下，XML 文件与 Mapper 接口同名。XML 的 `namespace` 填接口全限定名，语句 `id` 与方法名一致。Java 接口保留方法签名及 `@Mapper`、`@Param` 等声明。禁止使用 `@Select`、`@Insert`、`@Update`、`@Delete` 及其 `Provider` 变体或 `@SelectKey` 承载 SQL。字段名和别名使用小写 `snake_case`。
+- 数据库变更在 `pig-boot/src/main/resources/db/migration/` 新增 `V<版本>__<变更名>.sql`，版本号在仓库内唯一。已发布脚本保持原样，修正通过新版本提交。
 
 ## 前端开发约定
 

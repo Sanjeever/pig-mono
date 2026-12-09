@@ -14,6 +14,11 @@ spring:
   datasource:
     dynamic:
       lazy: true
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: false
   # 上传文件大小限制
   servlet:
     multipart:
