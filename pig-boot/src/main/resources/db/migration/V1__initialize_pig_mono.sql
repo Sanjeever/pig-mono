@@ -79,15 +79,15 @@ CREATE TABLE `sys_api_key` (
 -- Table structure for sys_dept
 -- ----------------------------
 CREATE TABLE `sys_dept` (
-  `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
+  `dept_id` bigint NOT NULL COMMENT '部门ID',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '部门名称',
-  `sort_order` int(11) NOT NULL DEFAULT '0' COMMENT '排序',
+  `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ' ' COMMENT '创建人',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ' ' COMMENT '修改人',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime DEFAULT NULL COMMENT '修改时间',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '删除标志',
-  `parent_id` bigint(20) DEFAULT NULL COMMENT '父级部门ID',
+  `parent_id` bigint DEFAULT NULL COMMENT '父级部门ID',
   PRIMARY KEY (`dept_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='部门管理';
 
@@ -115,7 +115,7 @@ COMMIT;
 -- Table structure for sys_dict
 -- ----------------------------
 CREATE TABLE `sys_dict` (
-  `id` bigint(20) NOT NULL COMMENT '编号',
+  `id` bigint NOT NULL COMMENT '编号',
   `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '字典类型',
   `description` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '描述',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ' ' COMMENT '创建人',
@@ -161,14 +161,14 @@ COMMIT;
 -- Table structure for sys_dict_item
 -- ----------------------------
 CREATE TABLE `sys_dict_item` (
-  `id` bigint(20) NOT NULL COMMENT '编号',
-  `dict_id` bigint(20) NOT NULL COMMENT '字典ID',
+  `id` bigint NOT NULL COMMENT '编号',
+  `dict_id` bigint NOT NULL COMMENT '字典ID',
   `item_value` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '字典项值',
   `label` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '字典项名称',
   `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '字典类型',
   `description` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '字典项描述',
   `list_class` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '标签类型',
-  `sort_order` int(11) NOT NULL DEFAULT '0' COMMENT '排序（升序）',
+  `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序（升序）',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ' ' COMMENT '创建人',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ' ' COMMENT '修改人',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
@@ -259,7 +259,7 @@ COMMIT;
 -- Table structure for sys_file
 -- ----------------------------
 CREATE TABLE `sys_file` (
-  `id` bigint(20) NOT NULL COMMENT '编号',
+  `id` bigint NOT NULL COMMENT '编号',
   `group_id` bigint DEFAULT NULL COMMENT '文件组',
   `file_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '文件名',
   `bucket_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '文件存储桶名称',
@@ -267,7 +267,7 @@ CREATE TABLE `sys_file` (
   `original` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '原始文件名',
   `type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '文件类型',
   `hash` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '文件hash',
-  `file_size` bigint(20) DEFAULT NULL COMMENT '文件大小',
+  `file_size` bigint DEFAULT NULL COMMENT '文件大小',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ' ' COMMENT '创建人',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ' ' COMMENT '修改人',
   `create_time` datetime DEFAULT NULL COMMENT '上传时间',
@@ -306,7 +306,7 @@ CREATE TABLE `sys_sensitive_word` (
 -- Table structure for sys_i18n
 -- ----------------------------
 CREATE TABLE `sys_i18n` (
-  `id` bigint(20) NOT NULL COMMENT 'id',
+  `id` bigint NOT NULL COMMENT 'id',
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'name',
   `zh_cn` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '中文',
   `en` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '英文',
@@ -396,7 +396,7 @@ COMMIT;
 -- Table structure for sys_log
 -- ----------------------------
 CREATE TABLE `sys_log` (
-  `id` bigint(20) NOT NULL COMMENT '编号',
+  `id` bigint NOT NULL COMMENT '编号',
   `log_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '日志类型',
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '日志标题',
   `service_id` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '服务ID',
@@ -409,7 +409,7 @@ CREATE TABLE `sys_log` (
   `request_uri` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '请求URI',
   `method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '请求方法',
   `params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci COMMENT '请求参数',
-  `time` bigint(20) DEFAULT NULL COMMENT '执行时间',
+  `time` bigint DEFAULT NULL COMMENT '执行时间',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '删除标志',
   `exception` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci COMMENT '异常信息',
   PRIMARY KEY (`id`) USING BTREE,
@@ -422,15 +422,15 @@ CREATE TABLE `sys_log` (
 -- Table structure for sys_menu
 -- ----------------------------
 CREATE TABLE `sys_menu` (
-  `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
+  `menu_id` bigint NOT NULL COMMENT '菜单ID',
   `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '菜单名称',
   `permission` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '权限标识',
   `path` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '路由路径',
   `component` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '组件',
-  `parent_id` bigint(20) DEFAULT NULL COMMENT '父菜单ID',
+  `parent_id` bigint DEFAULT NULL COMMENT '父菜单ID',
   `icon` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '菜单图标',
   `visible` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '1' COMMENT '是否可见，0隐藏，1显示',
-  `sort_order` int(11) DEFAULT '1' COMMENT '排序值，越小越靠前',
+  `sort_order` int DEFAULT '1' COMMENT '排序值，越小越靠前',
   `keep_alive` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '是否缓存，0否，1是',
   `embedded` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '是否内嵌，0否，1是',
   `menu_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '菜单类型，0:菜单 1:按钮',
@@ -575,7 +575,7 @@ COMMIT;
 -- Table structure for sys_oauth_client_details
 -- ----------------------------
 CREATE TABLE `sys_oauth_client_details` (
-  `id` bigint(20) NOT NULL COMMENT 'ID',
+  `id` bigint NOT NULL COMMENT 'ID',
   `client_id` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '客户端ID',
   `resource_ids` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '资源ID集合',
   `client_secret` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '客户端秘钥',
@@ -583,8 +583,8 @@ CREATE TABLE `sys_oauth_client_details` (
   `authorized_grant_types` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '授权类型',
   `web_server_redirect_uri` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '回调地址',
   `authorities` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '权限集合',
-  `access_token_validity` int(11) DEFAULT NULL COMMENT '访问令牌有效期（秒）',
-  `refresh_token_validity` int(11) DEFAULT NULL COMMENT '刷新令牌有效期（秒）',
+  `access_token_validity` int DEFAULT NULL COMMENT '访问令牌有效期（秒）',
+  `refresh_token_validity` int DEFAULT NULL COMMENT '刷新令牌有效期（秒）',
   `additional_information` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '附加信息',
   `autoapprove` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '自动授权',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '删除标记，0未删除，1已删除',
@@ -609,10 +609,10 @@ COMMIT;
 -- Table structure for sys_post
 -- ----------------------------
 CREATE TABLE `sys_post` (
-  `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
+  `post_id` bigint NOT NULL COMMENT '岗位ID',
   `post_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位编码',
   `post_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位名称',
-  `post_sort` int(11) NOT NULL COMMENT '岗位排序',
+  `post_sort` int NOT NULL COMMENT '岗位排序',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '岗位描述',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '0' COMMENT '是否删除  -1：已删除  0：正常',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
@@ -633,7 +633,7 @@ COMMIT;
 -- Table structure for sys_public_param
 -- ----------------------------
 CREATE TABLE `sys_public_param` (
-  `public_id` bigint(20) NOT NULL COMMENT '编号',
+  `public_id` bigint NOT NULL COMMENT '编号',
   `public_name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '名称',
   `public_key` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '键',
   `public_value` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '值',
@@ -680,7 +680,7 @@ COMMIT;
 -- Table structure for sys_role
 -- ----------------------------
 CREATE TABLE `sys_role` (
-  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `role_id` bigint NOT NULL COMMENT '角色ID',
   `role_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '角色名称',
   `role_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '角色编码',
   `role_desc` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '角色描述',
@@ -705,8 +705,8 @@ COMMIT;
 -- Table structure for sys_role_menu
 -- ----------------------------
 CREATE TABLE `sys_role_menu` (
-  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
-  `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
+  `role_id` bigint NOT NULL COMMENT '角色ID',
+  `menu_id` bigint NOT NULL COMMENT '菜单ID',
   PRIMARY KEY (`role_id`,`menu_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='角色菜单表';
 
@@ -860,7 +860,7 @@ CREATE TABLE `sys_role_widget` (
 -- Table structure for sys_schedule
 -- ----------------------------
 CREATE TABLE `sys_schedule` (
-  `id` bigint(20) NOT NULL COMMENT 'id',
+  `id` bigint NOT NULL COMMENT 'id',
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '标题',
   `schedule_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '日程类型',
   `schedule_state` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '状态',
@@ -879,7 +879,7 @@ CREATE TABLE `sys_schedule` (
 -- Table structure for sys_social_details
 -- ----------------------------
 CREATE TABLE `sys_social_details` (
-  `id` bigint(20) NOT NULL COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `type` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '社交登录类型',
   `remark` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
   `app_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '应用ID',
@@ -898,17 +898,17 @@ CREATE TABLE `sys_social_details` (
 -- Table structure for sys_clarity_data
 -- ----------------------------
 CREATE TABLE `sys_clarity_data` (
-  `id`               bigint(20)     NOT NULL                        COMMENT '主键（ASSIGN_ID，应用层雪花算法生成）',
+  `id`               bigint         NOT NULL                        COMMENT '主键（ASSIGN_ID，应用层雪花算法生成）',
   `data_date`        date           NOT NULL                        COMMENT '数据日期',
-  `total_sessions`   int(11)        DEFAULT NULL                    COMMENT '总会话数（Traffic.totalSessionCount）',
-  `distinct_users`   int(11)        DEFAULT NULL                    COMMENT '独立访客数 UV（Traffic.distinctUserCount）',
+  `total_sessions`   int            DEFAULT NULL                    COMMENT '总会话数（Traffic.totalSessionCount）',
+  `distinct_users`   int            DEFAULT NULL                    COMMENT '独立访客数 UV（Traffic.distinctUserCount）',
   `pages_per_session` decimal(10,2) DEFAULT NULL                    COMMENT '每会话页面数（Traffic.pagesPerSessionPercentage）',
   `scroll_depth`     decimal(10,2)  DEFAULT NULL                    COMMENT '平均滚动深度 %（ScrollDepth.averageScrollDepth）',
   `dead_click_rate`  decimal(10,2)  DEFAULT NULL                    COMMENT '死点击率 %（DeadClickCount.sessionsWithMetricPercentage）',
   `rage_click_rate`  decimal(10,2)  DEFAULT NULL                    COMMENT '激怒点击率 %（RageClickCount.sessionsWithMetricPercentage）',
   `device_data`      text           DEFAULT NULL                    COMMENT '设备分布 JSON 文本：[{"name":"PC","value":569}]',
   `top_urls`         text           DEFAULT NULL                    COMMENT '热门页面 Top10 JSON 文本：[{"name":"https://...","value":297}]',
-  `num_of_days`      tinyint(4)     NOT NULL DEFAULT 1              COMMENT '数据天数',
+  `num_of_days`      tinyint        NOT NULL DEFAULT 1              COMMENT '数据天数',
   `fetch_status`     varchar(10)    NOT NULL DEFAULT 'pending'      COMMENT '拉取状态：pending=占位中, success=成功, failed=失败',
   `referrer_url_data` text          DEFAULT NULL                    COMMENT '来源页面 JSON 文本：[{"name":"https://...","value":69}]',
   `page_title_data`  text           DEFAULT NULL                    COMMENT '页面标题 JSON 文本：[{"name":"标题","value":24}]',
@@ -925,7 +925,7 @@ CREATE TABLE `sys_clarity_data` (
 -- Table structure for sys_user
 -- ----------------------------
 CREATE TABLE `sys_user` (
-  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `user_id` bigint NOT NULL COMMENT '用户ID',
   `username` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '用户名',
   `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '密码',
   `salt` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '盐值',
@@ -949,7 +949,7 @@ CREATE TABLE `sys_user` (
   `osc_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '开源中国标识',
   `wx_cp_userid` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '企业微信标识',
   `wx_ding_userid` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '钉钉标识',
-  `dept_id` bigint(20) DEFAULT NULL COMMENT '主部门ID',
+  `dept_id` bigint DEFAULT NULL COMMENT '主部门ID',
   PRIMARY KEY (`user_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户表';
 
@@ -964,8 +964,8 @@ COMMIT;
 -- Table structure for sys_user_post
 -- ----------------------------
 CREATE TABLE `sys_user_post` (
-  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
-  `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
+  `user_id` bigint NOT NULL COMMENT '用户ID',
+  `post_id` bigint NOT NULL COMMENT '岗位ID',
   PRIMARY KEY (`user_id`,`post_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC COMMENT='用户与岗位关联表';
 
@@ -980,8 +980,8 @@ COMMIT;
 -- Table structure for sys_user_role
 -- ----------------------------
 CREATE TABLE `sys_user_role` (
-  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
-  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `user_id` bigint NOT NULL COMMENT '用户ID',
+  `role_id` bigint NOT NULL COMMENT '角色ID',
   PRIMARY KEY (`user_id`,`role_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户角色表';
 
@@ -1258,22 +1258,22 @@ CREATE TABLE `sys_job` (
 CREATE TABLE `sys_job_log` (
                                `job_log_id` bigint NOT NULL COMMENT '任务日志ID',
                                `job_id` bigint NOT NULL COMMENT '任务id',
-                               `job_name` varchar(64) CHARACTER SET utf8  DEFAULT NULL COMMENT '任务名称',
-                               `job_group` varchar(64) CHARACTER SET utf8  DEFAULT NULL COMMENT '任务组名',
-                               `job_order` char(1) CHARACTER SET utf8  DEFAULT NULL COMMENT '组内执行顺利，值越大执行优先级越高，最大值9，最小值1',
-                               `job_type` char(1) CHARACTER SET utf8  NOT NULL DEFAULT '1' COMMENT '1、java类;2、spring bean名称;3、rest调用;4、jar调用;9其他',
-                               `execute_path` varchar(500) CHARACTER SET utf8  DEFAULT NULL COMMENT 'job_type=3时，rest调用地址，仅支持post协议;job_type=4时，jar路径;其它值为空',
-                               `class_name` varchar(500) CHARACTER SET utf8  DEFAULT NULL COMMENT 'job_type=1时，类完整路径;job_type=2时，spring bean名称;其它值为空',
-                               `method_name` varchar(500) CHARACTER SET utf8  DEFAULT NULL COMMENT '任务方法',
-                               `method_params_value` varchar(2000) CHARACTER SET utf8  DEFAULT NULL COMMENT '参数值',
-                               `cron_expression` varchar(255) CHARACTER SET utf8  DEFAULT NULL COMMENT 'cron执行表达式',
-                               `job_message` varchar(500) CHARACTER SET utf8  DEFAULT NULL COMMENT '日志信息',
-                               `job_log_status` char(1) CHARACTER SET utf8  DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
-                               `execute_time` varchar(30) CHARACTER SET utf8  DEFAULT NULL COMMENT '执行时间',
-                               `exception_info` varchar(2000) CHARACTER SET utf8  DEFAULT '' COMMENT '异常信息',
+                               `job_name` varchar(64) DEFAULT NULL COMMENT '任务名称',
+                               `job_group` varchar(64) DEFAULT NULL COMMENT '任务组名',
+                               `job_order` char(1) DEFAULT NULL COMMENT '组内执行顺利，值越大执行优先级越高，最大值9，最小值1',
+                               `job_type` char(1) NOT NULL DEFAULT '1' COMMENT '1、java类;2、spring bean名称;3、rest调用;4、jar调用;9其他',
+                               `execute_path` varchar(500) DEFAULT NULL COMMENT 'job_type=3时，rest调用地址，仅支持post协议;job_type=4时，jar路径;其它值为空',
+                               `class_name` varchar(500) DEFAULT NULL COMMENT 'job_type=1时，类完整路径;job_type=2时，spring bean名称;其它值为空',
+                               `method_name` varchar(500) DEFAULT NULL COMMENT '任务方法',
+                               `method_params_value` varchar(2000) DEFAULT NULL COMMENT '参数值',
+                               `cron_expression` varchar(255) DEFAULT NULL COMMENT 'cron执行表达式',
+                               `job_message` varchar(500) DEFAULT NULL COMMENT '日志信息',
+                               `job_log_status` char(1) DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
+                               `execute_time` varchar(30) DEFAULT NULL COMMENT '执行时间',
+                               `exception_info` varchar(2000) DEFAULT '' COMMENT '异常信息',
                                `scheduled_fire_time` datetime DEFAULT NULL COMMENT '计划触发时间',
-                               `fire_instance_id` varchar(128) CHARACTER SET utf8 DEFAULT NULL COMMENT 'Quartz触发实例ID',
-                               `dedup_status` char(1) CHARACTER SET utf8 DEFAULT '0' COMMENT '去重状态（0正常执行 1同一触发点重复 2任务运行中跳过）',
+                               `fire_instance_id` varchar(128) DEFAULT NULL COMMENT 'Quartz触发实例ID',
+                               `dedup_status` char(1) DEFAULT '0' COMMENT '去重状态（0正常执行 1同一触发点重复 2任务运行中跳过）',
                                `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
                                PRIMARY KEY (`job_log_id`) USING BTREE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='定时任务执行日志表';
 
