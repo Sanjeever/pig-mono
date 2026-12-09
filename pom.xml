@@ -151,11 +151,20 @@
             </plugins>
         </pluginManagement>
         <plugins>
-            <!--代码格式插件，默认使用spring 规则-->
+            <!-- Java 源码格式校验 -->
             <plugin>
                 <groupId>io.spring.javaformat</groupId>
                 <artifactId>spring-javaformat-maven-plugin</artifactId>
                 <version>${spring.checkstyle.version}</version>
+                <executions>
+                    <execution>
+                        <id>validate-java-format</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>validate</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <!--代码编译指定版本插件-->
             <plugin>
