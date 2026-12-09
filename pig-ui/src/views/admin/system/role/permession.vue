@@ -1,51 +1,51 @@
 <template>
-	<div class="system-role-dialog-container">
-		<el-dialog
-			v-model="state.dialog.isShowDialog"
-			:close-on-click-modal="false"
-			draggable
-			class="!w-[90vw] sm:!w-[480px] md:!w-[520px] !max-w-[600px]"
-		>
-			<template #header>
-				<div class="flex flex-col gap-3 pr-4 sm:flex-row sm:items-center">
-					<div class="text-base font-medium">{{ state.dialog.title }}</div>
-					<div class="flex flex-wrap items-center gap-2">
-						<el-checkbox :label="$t('common.expand')" @change="handleExpand" size="small" />
-						<el-checkbox :label="$t('common.selectAll')" @change="handleSelectAll" size="small" />
-						<el-button link v-auth="'sys_role_edit'" size="small" class="ml-3" :loading="cacheLoading" @click="handleClearCache">
-							{{ $t('sysrole.refreshCache') }}
-						</el-button>
-					</div>
-				</div>
-			</template>
+  <div class="system-role-dialog-container">
+    <el-dialog
+      v-model="state.dialog.isShowDialog"
+      :close-on-click-modal="false"
+      draggable
+      class="!w-[90vw] sm:!w-[480px] md:!w-[520px] !max-w-[600px]"
+    >
+      <template #header>
+        <div class="flex flex-col gap-3 pr-4 sm:flex-row sm:items-center">
+          <div class="text-base font-medium">{{ state.dialog.title }}</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <el-checkbox :label="$t('common.expand')" @change="handleExpand" size="small" />
+            <el-checkbox :label="$t('common.selectAll')" @change="handleSelectAll" size="small" />
+            <el-button link v-auth="'sys_role_edit'" size="small" class="ml-3" :loading="cacheLoading" @click="handleClearCache">
+              {{ $t('sysrole.refreshCache') }}
+            </el-button>
+          </div>
+        </div>
+      </template>
 
-			<div class="min-h-[300px] max-h-[60vh] overflow-y-auto px-1">
-				<el-tree
-					v-loading="loading"
-					ref="menuTree"
-					:data="state.treeData"
-					:default-checked-keys="state.checkedKeys"
-					:check-strictly="!checkStrictly"
-					:props="state.defaultProps"
-					class="filter-tree"
-					node-key="id"
-					highlight-current
-					show-checkbox
-				/>
-			</div>
+      <div class="min-h-[300px] max-h-[60vh] overflow-y-auto px-1">
+        <el-tree
+          v-loading="loading"
+          ref="menuTree"
+          :data="state.treeData"
+          :default-checked-keys="state.checkedKeys"
+          :check-strictly="!checkStrictly"
+          :props="state.defaultProps"
+          class="filter-tree"
+          node-key="id"
+          highlight-current
+          show-checkbox
+        />
+      </div>
 
-			<template #footer>
-				<div class="flex justify-end gap-3">
-					<el-button @click="state.dialog.isShowDialog = false">
-						{{ $t('common.cancelButtonText') }}
-					</el-button>
-					<el-button type="primary" @click="onSubmit">
-						{{ state.dialog.submitTxt }}
-					</el-button>
-				</div>
-			</template>
-		</el-dialog>
-	</div>
+      <template #footer>
+        <div class="flex justify-end gap-3">
+          <el-button @click="state.dialog.isShowDialog = false">
+            {{ $t('common.cancelButtonText') }}
+          </el-button>
+          <el-button type="primary" @click="onSubmit">
+            {{ state.dialog.submitTxt }}
+          </el-button>
+        </div>
+      </template>
+    </el-dialog>
+  </div>
 </template>
 
 <script setup lang="ts" name="role-permession">
@@ -80,18 +80,18 @@ const cacheLoading = ref(false);
  * @property {object} dialog - 弹窗配置
  */
 const state = reactive({
-	checkedKeys: [] as any[],
-	treeData: [] as any[],
-	defaultProps: {
-		label: 'name',
-		value: 'id',
-	},
-	roleId: '',
-	dialog: {
-		isShowDialog: false,
-		title: t('sysrole.assignPermission'),
-		submitTxt: t('common.editBtn'),
-	},
+  checkedKeys: [] as any[],
+  treeData: [] as any[],
+  defaultProps: {
+    label: 'name',
+    value: 'id',
+  },
+  roleId: '',
+  dialog: {
+    isShowDialog: false,
+    title: t('sysrole.assignPermission'),
+    submitTxt: t('common.editBtn'),
+  },
 });
 
 /** 临时存储角色原始选中的菜单ID(用于叶子节点解析) */
@@ -109,31 +109,31 @@ const checkedKeys: Ref<any[]> = ref([]);
  * 4. 过滤父节点,只保留叶子节点选中状态(避免父子节点关联导致的选中异常)
  */
 const openDialog = async (row: any) => {
-	// 重置状态
-	state.checkedKeys = [];
-	state.treeData = [];
-	checkedKeys.value = [];
-	state.roleId = row.roleId;
+  // 重置状态
+  state.checkedKeys = [];
+  state.treeData = [];
+  checkedKeys.value = [];
+  state.roleId = row.roleId;
 
-	loading.value = true;
-	state.dialog.isShowDialog = true;
+  loading.value = true;
+  state.dialog.isShowDialog = true;
 
-	try {
-		// 获取角色已授权的菜单树
-		const { data: roleTreeData } = await fetchRoleTree(row.roleId);
-		checkedKeys.value = roleTreeData;
+  try {
+    // 获取角色已授权的菜单树
+    const { data: roleTreeData } = await fetchRoleTree(row.roleId);
+    checkedKeys.value = roleTreeData;
 
-		// 获取所有菜单列表
-		const { data: menuList } = await pageList();
-		state.treeData = menuList;
+    // 获取所有菜单列表
+    const { data: menuList } = await pageList();
+    state.treeData = menuList;
 
-		// 解析并设置选中的节点(过滤掉父节点,只保留叶子节点)
-		state.checkedKeys = other.resolveAllEunuchNodeId(state.treeData, checkedKeys.value, []);
-	} catch (err: any) {
-		useMessage().error(err.msg || t('sysrole.fetchPermissionDataError'));
-	} finally {
-		loading.value = false;
-	}
+    // 解析并设置选中的节点(过滤掉父节点,只保留叶子节点)
+    state.checkedKeys = other.resolveAllEunuchNodeId(state.treeData, checkedKeys.value, []);
+  } catch (err: any) {
+    useMessage().error(err.msg || t('sysrole.fetchPermissionDataError'));
+  } finally {
+    loading.value = false;
+  }
 };
 
 /**
@@ -141,12 +141,12 @@ const openDialog = async (row: any) => {
  * @param {CheckboxValueType} check - 复选框状态(true=展开, false=折叠)
  */
 const handleExpand = (check: CheckboxValueType) => {
-	state.treeData.forEach((node) => {
-		const treeNode = menuTree.value?.store?.nodesMap?.[node.id];
-		if (treeNode) {
-			treeNode.expanded = check;
-		}
-	});
+  state.treeData.forEach((node) => {
+    const treeNode = menuTree.value?.store?.nodesMap?.[node.id];
+    if (treeNode) {
+      treeNode.expanded = check;
+    }
+  });
 };
 
 /**
@@ -154,8 +154,8 @@ const handleExpand = (check: CheckboxValueType) => {
  * @param {CheckboxValueType} check - 复选框状态(true=全选, false=取消全选)
  */
 const handleSelectAll = (check: CheckboxValueType) => {
-	const keys = check ? state.treeData.map((item) => item.id) : [];
-	menuTree.value?.setCheckedKeys(keys);
+  const keys = check ? state.treeData.map((item) => item.id) : [];
+  menuTree.value?.setCheckedKeys(keys);
 };
 
 /**
@@ -176,50 +176,50 @@ const SUPER_ADMIN_ROLE_ID = '1';
  * - getHalfCheckedKeys(): 获取半选中状态的父节点ID(子节点部分选中时,父节点为半选中)
  */
 const onSubmit = async () => {
-	// 超级管理员角色必须包含【分配权限】菜单
-	if (state.roleId === SUPER_ADMIN_ROLE_ID) {
-		const checkedMenuNames = menuTree.value.getCheckedNodes().map((item: { name: string }) => item.name);
+  // 超级管理员角色必须包含【分配权限】菜单
+  if (state.roleId === SUPER_ADMIN_ROLE_ID) {
+    const checkedMenuNames = menuTree.value.getCheckedNodes().map((item: { name: string }) => item.name);
 
-		if (!checkedMenuNames.includes(t('sysrole.assignPermissionMenu'))) {
-			useMessage().error(t('sysrole.mustCheckOneTip'));
-			return;
-		}
-	}
+    if (!checkedMenuNames.includes(t('sysrole.assignPermissionMenu'))) {
+      useMessage().error(t('sysrole.mustCheckOneTip'));
+      return;
+    }
+  }
 
-	// 获取选中的菜单ID(包含半选中的父节点)
-	const checkedKeys = menuTree.value.getCheckedKeys();
-	const halfCheckedKeys = menuTree.value.getHalfCheckedKeys();
-	const menuIds = [...checkedKeys, ...halfCheckedKeys].filter(Boolean).join(',');
+  // 获取选中的菜单ID(包含半选中的父节点)
+  const checkedKeys = menuTree.value.getCheckedKeys();
+  const halfCheckedKeys = menuTree.value.getHalfCheckedKeys();
+  const menuIds = [...checkedKeys, ...halfCheckedKeys].filter(Boolean).join(',');
 
-	loading.value = true;
-	try {
-		await permissionUpd(state.roleId, menuIds);
-		state.dialog.isShowDialog = false;
-		useMessage().success(t('common.editSuccessText'));
-	} catch (err: any) {
-		useMessage().error(err.msg || t('sysrole.permissionUpdateError'));
-	} finally {
-		loading.value = false;
-	}
+  loading.value = true;
+  try {
+    await permissionUpd(state.roleId, menuIds);
+    state.dialog.isShowDialog = false;
+    useMessage().success(t('common.editSuccessText'));
+  } catch (err: any) {
+    useMessage().error(err.msg || t('sysrole.permissionUpdateError'));
+  } finally {
+    loading.value = false;
+  }
 };
 
 /**
  * 刷新角色缓存
  */
 const handleClearCache = async () => {
-	cacheLoading.value = true;
-	try {
-		await clearMenuCache(state.roleId);
-		useMessage().success(t('sysrole.refreshCacheSuccess'));
-	} catch (err: any) {
-		useMessage().error(err.msg || t('sysrole.refreshCacheError'));
-	} finally {
-		cacheLoading.value = false;
-	}
+  cacheLoading.value = true;
+  try {
+    await clearMenuCache(state.roleId);
+    useMessage().success(t('sysrole.refreshCacheSuccess'));
+  } catch (err: any) {
+    useMessage().error(err.msg || t('sysrole.refreshCacheError'));
+  } finally {
+    cacheLoading.value = false;
+  }
 };
 
 // 暴露变量
 defineExpose({
-	openDialog,
+  openDialog,
 });
 </script>

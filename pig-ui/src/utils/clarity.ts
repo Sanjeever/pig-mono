@@ -7,8 +7,8 @@ let _initialized = false;
  * @param projectId 后端返回的项目 ID
  */
 export function initClarity(projectId: string): void {
-	if (!projectId || _initialized) return;
+  if (!projectId || _initialized) return;
 
-	Clarity.init(projectId);
-	_initialized = true;
+  Clarity.init(projectId);
+  _initialized = true;
 }

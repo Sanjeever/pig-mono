@@ -17,16 +17,16 @@ type TranslateFn = (key: string, values?: Record<string, string | number>) => st
 
 /** 规则下拉框展示文案的 i18n key */
 const PASSWORD_RULE_KEYS: Record<PasswordRule, string> = {
-	[PasswordRule.LetterNumber]: 'siteconfig.passwordRuleLetterNumber',
-	[PasswordRule.LetterNumberSymbol]: 'siteconfig.passwordRuleLetterNumberSymbol',
-	[PasswordRule.UpperLowerNumberSymbol]: 'siteconfig.passwordRuleUpperLowerNumberSymbol',
+  [PasswordRule.LetterNumber]: 'siteconfig.passwordRuleLetterNumber',
+  [PasswordRule.LetterNumberSymbol]: 'siteconfig.passwordRuleLetterNumberSymbol',
+  [PasswordRule.UpperLowerNumberSymbol]: 'siteconfig.passwordRuleUpperLowerNumberSymbol',
 };
 
 /** 规则校验失败时短描述的 i18n key（插入到 `passwordRuleValidateTip` 模板中） */
 const PASSWORD_RULE_ERROR_KEYS: Record<PasswordRule, string> = {
-	[PasswordRule.LetterNumber]: 'siteconfig.passwordRuleLetterNumberShort',
-	[PasswordRule.LetterNumberSymbol]: 'siteconfig.passwordRuleLetterNumberSymbolShort',
-	[PasswordRule.UpperLowerNumberSymbol]: 'siteconfig.passwordRuleUpperLowerNumberSymbolShort',
+  [PasswordRule.LetterNumber]: 'siteconfig.passwordRuleLetterNumberShort',
+  [PasswordRule.LetterNumberSymbol]: 'siteconfig.passwordRuleLetterNumberSymbolShort',
+  [PasswordRule.UpperLowerNumberSymbol]: 'siteconfig.passwordRuleUpperLowerNumberSymbolShort',
 };
 
 /**
@@ -35,13 +35,13 @@ const PASSWORD_RULE_ERROR_KEYS: Record<PasswordRule, string> = {
  * 由 PASSWORD_RULE_SYMBOLS 与长度常量动态拼装，避免符号集和长度散落在多处。
  */
 const PASSWORD_RULE_PATTERNS: Record<PasswordRule, RegExp> = {
-	[PasswordRule.LetterNumber]: new RegExp(`^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`),
-	[PasswordRule.LetterNumberSymbol]: new RegExp(
-		`^(?=.*[A-Za-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`
-	),
-	[PasswordRule.UpperLowerNumberSymbol]: new RegExp(
-		`^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`
-	),
+  [PasswordRule.LetterNumber]: new RegExp(`^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`),
+  [PasswordRule.LetterNumberSymbol]: new RegExp(
+    `^(?=.*[A-Za-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`
+  ),
+  [PasswordRule.UpperLowerNumberSymbol]: new RegExp(
+    `^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[${PASSWORD_RULE_SYMBOLS}])[A-Za-z\\d${PASSWORD_RULE_SYMBOLS}]{${PASSWORD_RULE_MIN_LENGTH},${PASSWORD_RULE_MAX_LENGTH}}$`
+  ),
 };
 
 /**
@@ -50,10 +50,10 @@ const PASSWORD_RULE_PATTERNS: Record<PasswordRule, RegExp> = {
  * 后端可能下发空值或未知值，统一回退到默认规则 LetterNumber，避免校验时抛错。
  */
 export const normalizePasswordRule = (rule?: string): PasswordRule => {
-	if (Object.values(PasswordRule).includes(rule as PasswordRule)) {
-		return rule as PasswordRule;
-	}
-	return PasswordRule.LetterNumber;
+  if (Object.values(PasswordRule).includes(rule as PasswordRule)) {
+    return rule as PasswordRule;
+  }
+  return PasswordRule.LetterNumber;
 };
 
 /**
@@ -63,7 +63,7 @@ export const normalizePasswordRule = (rule?: string): PasswordRule => {
  * @param t   vue-i18n 翻译函数
  */
 export const getPasswordRuleLabel = (rule: string | undefined, t: TranslateFn) => {
-	return t(PASSWORD_RULE_KEYS[normalizePasswordRule(rule)]);
+  return t(PASSWORD_RULE_KEYS[normalizePasswordRule(rule)]);
 };
 
 /**
@@ -72,21 +72,21 @@ export const getPasswordRuleLabel = (rule: string | undefined, t: TranslateFn) =
  * 长度从常量注入，避免文案与正则不一致。
  */
 export const getPasswordRuleMessage = (rule: string | undefined, t: TranslateFn) => {
-	return t('siteconfig.passwordRuleValidateTip', {
-		rule: t(PASSWORD_RULE_ERROR_KEYS[normalizePasswordRule(rule)]),
-		min: PASSWORD_RULE_MIN_LENGTH,
-		max: PASSWORD_RULE_MAX_LENGTH,
-	});
+  return t('siteconfig.passwordRuleValidateTip', {
+    rule: t(PASSWORD_RULE_ERROR_KEYS[normalizePasswordRule(rule)]),
+    min: PASSWORD_RULE_MIN_LENGTH,
+    max: PASSWORD_RULE_MAX_LENGTH,
+  });
 };
 
 /**
  * 生成 el-select 选项数组（value + 已翻译的 label）
  */
 export const getPasswordRuleOptions = (t: TranslateFn) => {
-	return Object.values(PasswordRule).map((value) => ({
-		value,
-		label: getPasswordRuleLabel(value, t),
-	}));
+  return Object.values(PasswordRule).map((value) => ({
+    value,
+    label: getPasswordRuleLabel(value, t),
+  }));
 };
 
 /**
@@ -95,7 +95,7 @@ export const getPasswordRuleOptions = (t: TranslateFn) => {
  * 不做空值校验，空值由调用方决定是否放行（通常通过 `required` 单独控制）。
  */
 export const validatePasswordByRule = (password: string, rule?: string) => {
-	return PASSWORD_RULE_PATTERNS[normalizePasswordRule(rule)].test(password);
+  return PASSWORD_RULE_PATTERNS[normalizePasswordRule(rule)].test(password);
 };
 
 /**
@@ -111,11 +111,11 @@ export const validatePasswordByRule = (password: string, rule?: string) => {
  * @param t       vue-i18n 翻译函数
  */
 export const createPasswordRuleValidator = (getRule: () => string | undefined, t: TranslateFn) => {
-	return (_rule: any, value: string, callback: (error?: Error) => void) => {
-		if (!value || validatePasswordByRule(value, getRule())) {
-			callback();
-			return;
-		}
-		callback(new Error(getPasswordRuleMessage(getRule(), t)));
-	};
+  return (_rule: any, value: string, callback: (error?: Error) => void) => {
+    if (!value || validatePasswordByRule(value, getRule())) {
+      callback();
+      return;
+    }
+    callback(new Error(getPasswordRuleMessage(getRule(), t)));
+  };
 };

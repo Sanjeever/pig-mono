@@ -1,8 +1,8 @@
 <template>
-	<div>
-		<widgets />
-		<notice v-model:show="showNotice" />
-	</div>
+  <div>
+    <widgets />
+    <notice v-model:show="showNotice" />
+  </div>
 </template>
 
 <script setup lang="ts" name="dashboard">

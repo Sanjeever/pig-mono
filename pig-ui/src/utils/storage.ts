@@ -5,9 +5,9 @@ declare const __VERSION__: string;
 
 // 存储键常量
 export const STORAGE_KEYS = {
-	TOKEN: 'token',
-	REFRESH_TOKEN: 'refresh_token',
-	DEPT_ID: 'deptId',
+  TOKEN: 'token',
+  REFRESH_TOKEN: 'refresh_token',
+  DEPT_ID: 'deptId',
 } as const;
 
 const LOCAL_STORAGE_KEY_PREFIX = `${__NEXT_NAME__}${__VERSION__}:`;
@@ -18,18 +18,18 @@ const LOCAL_STORAGE_KEY_PREFIX = `${__NEXT_NAME__}${__VERSION__}:`;
  * 便于后续统一调整 Cookie 属性（path、expires、secure 等）
  */
 export const Cookie = {
-	// 写入 Cookie，options 透传 js-cookie 的属性配置
-	set(key: string, val: string, options?: object) {
-		Cookies.set(key, val, options);
-	},
-	// 读取 Cookie，不存在时返回 undefined
-	get(key: string): string | undefined {
-		return Cookies.get(key);
-	},
-	// 移除 Cookie
-	remove(key: string) {
-		Cookies.remove(key);
-	},
+  // 写入 Cookie，options 透传 js-cookie 的属性配置
+  set(key: string, val: string, options?: object) {
+    Cookies.set(key, val, options);
+  },
+  // 读取 Cookie，不存在时返回 undefined
+  get(key: string): string | undefined {
+    return Cookies.get(key);
+  },
+  // 移除 Cookie
+  remove(key: string) {
+    Cookies.remove(key);
+  },
 };
 
 /**
@@ -39,7 +39,7 @@ export const Cookie = {
  * 普通 key 仅存 sessionStorage，不需要跨请求访问。
  */
 function isCookieBackedSessionKey(key: string) {
-	return key === STORAGE_KEYS.TOKEN || key === STORAGE_KEYS.REFRESH_TOKEN || key === STORAGE_KEYS.DEPT_ID;
+  return key === STORAGE_KEYS.TOKEN || key === STORAGE_KEYS.REFRESH_TOKEN || key === STORAGE_KEYS.DEPT_ID;
 }
 
 /**
@@ -47,10 +47,10 @@ function isCookieBackedSessionKey(key: string) {
  * @description 已带前缀的 key 原样返回，避免重复拼接
  */
 function setStorageKey(key: string) {
-	if (key.startsWith(LOCAL_STORAGE_KEY_PREFIX)) {
-		return key;
-	}
-	return `${LOCAL_STORAGE_KEY_PREFIX}${key}`;
+  if (key.startsWith(LOCAL_STORAGE_KEY_PREFIX)) {
+    return key;
+  }
+  return `${LOCAL_STORAGE_KEY_PREFIX}${key}`;
 }
 
 /**
@@ -61,13 +61,13 @@ function setStorageKey(key: string) {
  * @returns 解析后的值；键不存在或解析失败时返回 null
  */
 function getSessionStorageValue(key: string) {
-	let json = <string>window.sessionStorage.getItem(key);
-	if (!json || json === 'undefined' || json === 'null') return null;
-	try {
-		return JSON.parse(json);
-	} catch {
-		return null;
-	}
+  let json = <string>window.sessionStorage.getItem(key);
+  if (!json || json === 'undefined' || json === 'null') return null;
+  try {
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -78,35 +78,35 @@ function getSessionStorageValue(key: string) {
  * @method clear 移除全部永久缓存
  */
 export const Local = {
-	// 查看 v2.4.3版本更新日志
-	setKey(key: string) {
-		return setStorageKey(key);
-	},
-	// 设置永久缓存
-	set<T>(key: string, val: T) {
-		if (val === undefined || val === null) {
-			return;
-		}
-		window.localStorage.setItem(Local.setKey(key), JSON.stringify(val));
-	},
-	// 获取永久缓存
-	get(key: string) {
-		let json = <string>window.localStorage.getItem(Local.setKey(key));
-		if (!json || json === 'undefined' || json === 'null') return null;
-		try {
-			return JSON.parse(json);
-		} catch {
-			return null;
-		}
-	},
-	// 移除永久缓存
-	remove(key: string) {
-		window.localStorage.removeItem(Local.setKey(key));
-	},
-	// 移除全部永久缓存
-	clear() {
-		window.localStorage.clear();
-	},
+  // 查看 v2.4.3版本更新日志
+  setKey(key: string) {
+    return setStorageKey(key);
+  },
+  // 设置永久缓存
+  set<T>(key: string, val: T) {
+    if (val === undefined || val === null) {
+      return;
+    }
+    window.localStorage.setItem(Local.setKey(key), JSON.stringify(val));
+  },
+  // 获取永久缓存
+  get(key: string) {
+    let json = <string>window.localStorage.getItem(Local.setKey(key));
+    if (!json || json === 'undefined' || json === 'null') return null;
+    try {
+      return JSON.parse(json);
+    } catch {
+      return null;
+    }
+  },
+  // 移除永久缓存
+  remove(key: string) {
+    window.localStorage.removeItem(Local.setKey(key));
+  },
+  // 移除全部永久缓存
+  clear() {
+    window.localStorage.clear();
+  },
 };
 
 /**
@@ -117,43 +117,43 @@ export const Local = {
  * @method clear 移除全部临时缓存
  */
 export const Session = {
-	// 与 Local 保持一致的键名前缀规则；Cookie 键保持原名，供网关和请求拦截器按原名读取
-	setKey(key: string) {
-		return setStorageKey(key);
-	},
-	// 设置临时缓存
-	set(key: string, val: any) {
-		if (val === undefined || val === null) {
-			return;
-		}
-		if (isCookieBackedSessionKey(key)) {
-			Cookie.set(key, val);
-		}
-		window.sessionStorage.setItem(Session.setKey(key), JSON.stringify(val));
-	},
-	// 获取临时缓存
-	get(key: string) {
-		if (isCookieBackedSessionKey(key)) return Cookie.get(key) || getSessionStorageValue(Session.setKey(key));
-		return getSessionStorageValue(Session.setKey(key));
-	},
-	// 移除临时缓存
-	remove(key: string) {
-		if (isCookieBackedSessionKey(key)) Cookie.remove(key);
-		window.sessionStorage.removeItem(Session.setKey(key));
-	},
-	// 移除全部临时缓存
-	clear() {
-		Cookie.remove(STORAGE_KEYS.TOKEN);
-		Cookie.remove(STORAGE_KEYS.REFRESH_TOKEN);
-		Cookie.remove(STORAGE_KEYS.DEPT_ID);
-		window.sessionStorage.clear();
-	},
-	// 获取当前存储的 token
-	getToken() {
-		return this.get(STORAGE_KEYS.TOKEN);
-	},
-	// 获取当前的部门
-	getDeptId() {
-		return Local.get(STORAGE_KEYS.DEPT_ID) ? Local.get(STORAGE_KEYS.DEPT_ID) : '';
-	},
+  // 与 Local 保持一致的键名前缀规则；Cookie 键保持原名，供网关和请求拦截器按原名读取
+  setKey(key: string) {
+    return setStorageKey(key);
+  },
+  // 设置临时缓存
+  set(key: string, val: any) {
+    if (val === undefined || val === null) {
+      return;
+    }
+    if (isCookieBackedSessionKey(key)) {
+      Cookie.set(key, val);
+    }
+    window.sessionStorage.setItem(Session.setKey(key), JSON.stringify(val));
+  },
+  // 获取临时缓存
+  get(key: string) {
+    if (isCookieBackedSessionKey(key)) return Cookie.get(key) || getSessionStorageValue(Session.setKey(key));
+    return getSessionStorageValue(Session.setKey(key));
+  },
+  // 移除临时缓存
+  remove(key: string) {
+    if (isCookieBackedSessionKey(key)) Cookie.remove(key);
+    window.sessionStorage.removeItem(Session.setKey(key));
+  },
+  // 移除全部临时缓存
+  clear() {
+    Cookie.remove(STORAGE_KEYS.TOKEN);
+    Cookie.remove(STORAGE_KEYS.REFRESH_TOKEN);
+    Cookie.remove(STORAGE_KEYS.DEPT_ID);
+    window.sessionStorage.clear();
+  },
+  // 获取当前存储的 token
+  getToken() {
+    return this.get(STORAGE_KEYS.TOKEN);
+  },
+  // 获取当前的部门
+  getDeptId() {
+    return Local.get(STORAGE_KEYS.DEPT_ID) ? Local.get(STORAGE_KEYS.DEPT_ID) : '';
+  },
 };

@@ -1,5 +1,5 @@
 export default {
-	richTextEditor: {
-		placeholder: '请输入内容',
-	},
+  richTextEditor: {
+    placeholder: '请输入内容',
+  },
 };

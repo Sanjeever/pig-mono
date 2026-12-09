@@ -25,14 +25,14 @@ import { initBackEndControlRoutes } from '/@/router/backEnd';
  * @link 参考：https://next.router.vuejs.org/zh/api/#createrouter
  */
 export const router = createRouter({
-	history: createWebHashHistory(),
-	/**
-	 * 说明：
-	 * 1、notFoundAndNoPower 默认添加 404、401 界面，防止一直提示 No match found for location with path 'xxx'
-	 * 2、backEnd.ts(后端控制路由)、frontEnd.ts(前端控制路由) 中也需要加 notFoundAndNoPower 404、401 界面。
-	 *    防止 404、401 不在 layout 布局中，不设置的话，404、401 界面将全屏显示
-	 */
-	routes: [...notFoundAndNoPower, ...staticRoutes],
+  history: createWebHashHistory(),
+  /**
+   * 说明：
+   * 1、notFoundAndNoPower 默认添加 404、401 界面，防止一直提示 No match found for location with path 'xxx'
+   * 2、backEnd.ts(后端控制路由)、frontEnd.ts(前端控制路由) 中也需要加 notFoundAndNoPower 404、401 界面。
+   *    防止 404、401 不在 layout 布局中，不设置的话，404、401 界面将全屏显示
+   */
+  routes: [...notFoundAndNoPower, ...staticRoutes],
 });
 
 /**
@@ -41,13 +41,13 @@ export const router = createRouter({
  * @returns 返回处理后的一维路由菜单数组
  */
 export function formatFlatteningRoutes(arr: any) {
-	if (arr.length <= 0) return false;
-	for (let i = 0; i < arr.length; i++) {
-		if (arr[i].children) {
-			arr = arr.slice(0, i + 1).concat(arr[i].children, arr.slice(i + 1));
-		}
-	}
-	return arr;
+  if (arr.length <= 0) return false;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i].children) {
+      arr = arr.slice(0, i + 1).concat(arr[i].children, arr.slice(i + 1));
+    }
+  }
+  return arr;
 }
 
 /**
@@ -58,66 +58,66 @@ export function formatFlatteningRoutes(arr: any) {
  * @returns 返回将一维数组重新处理成 `定义动态路由（baseRoutes）` 的格式
  */
 export function formatTwoStageRoutes(arr: any) {
-	if (arr.length <= 0) return false;
-	const newArr: any = [];
-	const cacheList: Array<string> = [];
-	arr.forEach((v: any) => {
-		if (v.path === '/') {
-			newArr.push({ component: v.component, name: v.name, path: v.path, redirect: v.redirect, meta: v.meta, children: [] });
-		} else {
-			// 判断是否是动态路由（xx/:id/:name），用于 tagsView 等中使用
-			if (v.path.indexOf('/:') > -1) {
-				v.meta['isDynamic'] = true;
-				v.meta['isDynamicPath'] = v.path;
-			}
-			newArr[0].children.push({ ...v });
-			// 存 name 值，keep-alive 中 include 使用，实现路由的缓存
-			// 路径：/@/layout/routerView/parent.vue
-			if (newArr[0].meta.isKeepAlive && v.meta.isKeepAlive) {
-				cacheList.push(v.name);
-				const stores = useKeepALiveNames(pinia);
-				stores.setCacheKeepAlive(cacheList);
-			}
-		}
-	});
-	return newArr;
+  if (arr.length <= 0) return false;
+  const newArr: any = [];
+  const cacheList: Array<string> = [];
+  arr.forEach((v: any) => {
+    if (v.path === '/') {
+      newArr.push({ component: v.component, name: v.name, path: v.path, redirect: v.redirect, meta: v.meta, children: [] });
+    } else {
+      // 判断是否是动态路由（xx/:id/:name），用于 tagsView 等中使用
+      if (v.path.indexOf('/:') > -1) {
+        v.meta['isDynamic'] = true;
+        v.meta['isDynamicPath'] = v.path;
+      }
+      newArr[0].children.push({ ...v });
+      // 存 name 值，keep-alive 中 include 使用，实现路由的缓存
+      // 路径：/@/layout/routerView/parent.vue
+      if (newArr[0].meta.isKeepAlive && v.meta.isKeepAlive) {
+        cacheList.push(v.name);
+        const stores = useKeepALiveNames(pinia);
+        stores.setCacheKeepAlive(cacheList);
+      }
+    }
+  });
+  return newArr;
 }
 
 // 路由加载前
 router.beforeEach(async (to, _from, next) => {
-	// 检测并处理 URL 中的 access_token（支持任意页面携带 token 访问）
-	const accessTokenRedirect = handleAccessTokenFromUrl(to);
-	if (accessTokenRedirect) {
-		next(accessTokenRedirect);
-		return;
-	}
+  // 检测并处理 URL 中的 access_token（支持任意页面携带 token 访问）
+  const accessTokenRedirect = handleAccessTokenFromUrl(to);
+  if (accessTokenRedirect) {
+    next(accessTokenRedirect);
+    return;
+  }
 
-	NProgress.configure({ showSpinner: false });
-	if (to.name) NProgress.start();
-	const token = Session.getToken();
-	if (to.meta.isAuth !== undefined && !to.meta.isAuth) {
-		next();
-		NProgress.done();
-	} else {
-		if (!token) {
-			next(`/login?redirect=${to.path}&params=${JSON.stringify(to.query ? to.query : to.params)}`);
-			Session.clear();
-			NProgress.done();
-		} else if (token && to.path === '/login') {
-			next('/home');
-			NProgress.done();
-		} else {
-			const storesRoutesList = useRoutesList(pinia);
-			const { routesList } = storeToRefs(storesRoutesList);
-			if (routesList.value.length === 0) {
-				// 后端控制路由：路由数据初始化，防止刷新时丢失
-				await initBackEndControlRoutes();
-				next({ path: to.path, query: to.query });
-			} else {
-				next();
-			}
-		}
-	}
+  NProgress.configure({ showSpinner: false });
+  if (to.name) NProgress.start();
+  const token = Session.getToken();
+  if (to.meta.isAuth !== undefined && !to.meta.isAuth) {
+    next();
+    NProgress.done();
+  } else {
+    if (!token) {
+      next(`/login?redirect=${to.path}&params=${JSON.stringify(to.query ? to.query : to.params)}`);
+      Session.clear();
+      NProgress.done();
+    } else if (token && to.path === '/login') {
+      next('/home');
+      NProgress.done();
+    } else {
+      const storesRoutesList = useRoutesList(pinia);
+      const { routesList } = storeToRefs(storesRoutesList);
+      if (routesList.value.length === 0) {
+        // 后端控制路由：路由数据初始化，防止刷新时丢失
+        await initBackEndControlRoutes();
+        next({ path: to.path, query: to.query });
+      } else {
+        next();
+      }
+    }
+  }
 });
 
 /**
@@ -127,31 +127,31 @@ router.beforeEach(async (to, _from, next) => {
  * @returns 如果检测到 token 返回清理令牌后的重定向目标，否则返回 undefined
  */
 function handleAccessTokenFromUrl(to: RouteLocationNormalized): RouteLocationRaw | undefined {
-	const accessToken = getFirstQueryValue(to.query.access_token);
-	if (!accessToken) return undefined;
+  const accessToken = getFirstQueryValue(to.query.access_token);
+  if (!accessToken) return undefined;
 
-	// 清除旧会话
-	Session.clear();
+  // 清除旧会话
+  Session.clear();
 
-	// 保存新的 token 到 Session
-	Session.set('token', accessToken);
+  // 保存新的 token 到 Session
+  Session.set('token', accessToken);
 
-	// 如果 URL 中还有 refresh_token，也一并保存
-	const refreshToken = getFirstQueryValue(to.query.refresh_token);
-	if (refreshToken) {
-		Session.set('refresh_token', refreshToken);
-	}
+  // 如果 URL 中还有 refresh_token，也一并保存
+  const refreshToken = getFirstQueryValue(to.query.refresh_token);
+  if (refreshToken) {
+    Session.set('refresh_token', refreshToken);
+  }
 
-	// 移除 URL 中的令牌参数后回到原页面，支持移动端 webview 一次直达。
-	const nextQuery = { ...to.query };
-	delete nextQuery.access_token;
-	delete nextQuery.refresh_token;
+  // 移除 URL 中的令牌参数后回到原页面，支持移动端 webview 一次直达。
+  const nextQuery = { ...to.query };
+  delete nextQuery.access_token;
+  delete nextQuery.refresh_token;
 
-	return {
-		path: to.path,
-		query: nextQuery,
-		replace: true,
-	};
+  return {
+    path: to.path,
+    query: nextQuery,
+    replace: true,
+  };
 }
 
 /**
@@ -163,16 +163,16 @@ function handleAccessTokenFromUrl(to: RouteLocationNormalized): RouteLocationRaw
  * @returns 首个字符串值；不存在或非字符串时返回空字符串
  */
 function getFirstQueryValue(value: unknown): string {
-	if (Array.isArray(value)) {
-		const firstValue = value[0];
-		return typeof firstValue === 'string' ? firstValue : '';
-	}
-	return typeof value === 'string' ? value : '';
+  if (Array.isArray(value)) {
+    const firstValue = value[0];
+    return typeof firstValue === 'string' ? firstValue : '';
+  }
+  return typeof value === 'string' ? value : '';
 }
 
 // 路由加载后
 router.afterEach(() => {
-	NProgress.done();
+  NProgress.done();
 });
 
 // 导出路由

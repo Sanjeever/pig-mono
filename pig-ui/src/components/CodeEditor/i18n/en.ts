@@ -1,6 +1,6 @@
 export default {
-	codeEditor: {
-		copy: 'Copy',
-		copied: 'Copied',
-	},
+  codeEditor: {
+    copy: 'Copy',
+    copied: 'Copied',
+  },
 };

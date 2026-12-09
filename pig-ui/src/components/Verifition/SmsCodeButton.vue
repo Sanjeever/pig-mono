@@ -1,15 +1,15 @@
 <template>
-	<el-button v-waves v-bind="attrs" :loading="counting" :disabled="counting" @click="handleClick">
-		<span class="font-semibold">{{ buttonText }}</span>
-	</el-button>
+  <el-button v-waves v-bind="attrs" :loading="counting" :disabled="counting" @click="handleClick">
+    <span class="font-semibold">{{ buttonText }}</span>
+  </el-button>
 
-	<MathCaptcha
-		ref="mathRef"
-		:placeholder="t('mobile.placeholder2')"
-		:emptyMessage="codeRequiredText"
-		:loading="sending"
-		@success="handleMathSuccess"
-	/>
+  <MathCaptcha
+    ref="mathRef"
+    :placeholder="t('mobile.placeholder2')"
+    :emptyMessage="codeRequiredText"
+    :loading="sending"
+    @success="handleMathSuccess"
+  />
 </template>
 
 <script setup lang="ts" name="SmsCodeButton">
@@ -21,20 +21,20 @@ import { useIntervalFn } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 
 defineOptions({
-	inheritAttrs: false,
+  inheritAttrs: false,
 });
 
 const props = withDefaults(
-	defineProps<{
-		mobile?: string;
-		registered?: boolean;
-		textKey?: string;
-		validate: () => Promise<unknown> | unknown;
-	}>(),
-	{
-		registered: true,
-		textKey: 'mobile',
-	}
+  defineProps<{
+    mobile?: string;
+    registered?: boolean;
+    textKey?: string;
+    validate: () => Promise<unknown> | unknown;
+  }>(),
+  {
+    registered: true,
+    textKey: 'mobile',
+  }
 );
 
 const { t } = useI18n();
@@ -52,68 +52,68 @@ const codeRequiredText = computed(() => t(`${props.textKey}.codeRequired`));
 const buttonText = computed(() => (counting.value ? `${countSeconds.value}${secondsText.value}` : codeText.value));
 
 const { pause, resume } = useIntervalFn(
-	() => {
-		countSeconds.value--;
-		if (countSeconds.value === 0) {
-			resetCountdown();
-		}
-	},
-	1000,
-	{ immediate: false }
+  () => {
+    countSeconds.value--;
+    if (countSeconds.value === 0) {
+      resetCountdown();
+    }
+  },
+  1000,
+  { immediate: false }
 );
 
 const resetCountdown = () => {
-	pause();
-	countSeconds.value = 60;
-	counting.value = false;
+  pause();
+  countSeconds.value = 60;
+  counting.value = false;
 };
 
 const startCountdown = () => {
-	countSeconds.value = 60;
-	counting.value = true;
-	resume();
+  countSeconds.value = 60;
+  counting.value = true;
+  resume();
 };
 
 const sendCode = async (captchaVerification: string) => {
-	if (!props.mobile) return;
+  if (!props.mobile) return;
 
-	try {
-		sending.value = true;
-		const { msg, ok } = await sendMobileCode({
-			mobile: props.mobile,
-			registered: props.registered,
-			captchaType: CaptchaType.Math,
-			captchaVerification,
-		});
-		if (ok) {
-			useMessage().success(sendSuccessText.value);
-			mathRef.value?.close();
-			startCountdown();
-		} else {
-			useMessage().error(msg || sendFailedText.value);
-			mathRef.value?.refresh();
-		}
-	} catch (error: any) {
-		const errorMsg = error?.msg || error?.message || sendFailedText.value;
-		useMessage().error(errorMsg);
-		mathRef.value?.refresh();
-	} finally {
-		sending.value = false;
-	}
+  try {
+    sending.value = true;
+    const { msg, ok } = await sendMobileCode({
+      mobile: props.mobile,
+      registered: props.registered,
+      captchaType: CaptchaType.Math,
+      captchaVerification,
+    });
+    if (ok) {
+      useMessage().success(sendSuccessText.value);
+      mathRef.value?.close();
+      startCountdown();
+    } else {
+      useMessage().error(msg || sendFailedText.value);
+      mathRef.value?.refresh();
+    }
+  } catch (error: any) {
+    const errorMsg = error?.msg || error?.message || sendFailedText.value;
+    useMessage().error(errorMsg);
+    mathRef.value?.refresh();
+  } finally {
+    sending.value = false;
+  }
 };
 
 const handleMathSuccess = async (params: { captchaVerification: string }) => {
-	await sendCode(params.captchaVerification);
+  await sendCode(params.captchaVerification);
 };
 
 const handleClick = async () => {
-	if (counting.value || sending.value) return;
+  if (counting.value || sending.value) return;
 
-	try {
-		await props.validate();
-		mathRef.value?.show();
-	} catch (error) {
-		// 表单项会展示自身校验错误。
-	}
+  try {
+    await props.validate();
+    mathRef.value?.show();
+  } catch (error) {
+    // 表单项会展示自身校验错误。
+  }
 };
 </script>

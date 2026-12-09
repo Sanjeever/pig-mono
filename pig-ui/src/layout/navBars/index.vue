@@ -1,8 +1,8 @@
 <template>
-	<div class="layout-navbars-container">
-		<BreadcrumbIndex />
-		<TagsView v-if="setShowTagsView" />
-	</div>
+  <div class="layout-navbars-container">
+    <BreadcrumbIndex />
+    <TagsView v-if="setShowTagsView" />
+  </div>
 </template>
 
 <script setup lang="ts" name="layoutNavBars">
@@ -14,16 +14,16 @@ const TagsView = defineAsyncComponent(() => import('/@/layout/navBars/tagsView/t
 const { themeConfig } = storeToRefs(useThemeConfig());
 
 const setShowTagsView = computed(() => {
-	const { layout, isTagsview } = themeConfig.value;
-	return layout !== 'classic' && isTagsview;
+  const { layout, isTagsview } = themeConfig.value;
+  return layout !== 'classic' && isTagsview;
 });
 </script>
 
 <style scoped lang="scss">
 .layout-navbars-container {
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-	height: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
 }
 </style>

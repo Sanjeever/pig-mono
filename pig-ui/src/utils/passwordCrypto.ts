@@ -23,19 +23,19 @@ const getPasswordEncryptKey = () => import.meta.env.VITE_PWD_ENC_KEY;
  * @throws Error 当 SM4 密钥格式非法或加密类型不支持时抛出
  */
 export function encryptPassword(password: string): string {
-	const encryptType = getPasswordEncryptType();
-	const encryptKey = getPasswordEncryptKey();
+  const encryptType = getPasswordEncryptType();
+  const encryptKey = getPasswordEncryptKey();
 
-	if (encryptType === AES) {
-		return other.encryption(password, encryptKey);
-	}
+  if (encryptType === AES) {
+    return other.encryption(password, encryptKey);
+  }
 
-	if (encryptType === SM4) {
-		if (!SM4_HEX_KEY_PATTERN.test(encryptKey)) {
-			throw new Error('SM4 password encryption key must be 32 hex characters');
-		}
-		return sm4.encrypt(password, encryptKey);
-	}
+  if (encryptType === SM4) {
+    if (!SM4_HEX_KEY_PATTERN.test(encryptKey)) {
+      throw new Error('SM4 password encryption key must be 32 hex characters');
+    }
+    return sm4.encrypt(password, encryptKey);
+  }
 
-	throw new Error(`Unsupported password encryption type: ${encryptType}`);
+  throw new Error(`Unsupported password encryption type: ${encryptType}`);
 }

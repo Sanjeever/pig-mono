@@ -1,14 +1,14 @@
 <template>
-	<el-container class="layout-container flex-center">
-		<LayoutHeader />
-		<el-container class="layout-mian-height-50">
-			<LayoutAside />
-			<div class="flex-center layout-backtop">
-				<LayoutTagsView v-if="isTagsview" />
-				<LayoutMain ref="layoutMainRef" />
-			</div>
-		</el-container>
-	</el-container>
+  <el-container class="layout-container flex-center">
+    <LayoutHeader />
+    <el-container class="layout-mian-height-50">
+      <LayoutAside />
+      <div class="flex-center layout-backtop">
+        <LayoutTagsView v-if="isTagsview" />
+        <LayoutMain ref="layoutMainRef" />
+      </div>
+    </el-container>
+  </el-container>
 </template>
 
 <script setup lang="ts" name="layoutClassic">
@@ -25,39 +25,39 @@ const route = useRoute();
 const { themeConfig } = storeToRefs(useThemeConfig());
 
 const isTagsview = computed(() => {
-	const { layout } = themeConfig.value;
-	if (layout === 'classic' && route.path === '/home') return false;
-	return themeConfig.value.isTagsview;
+  const { layout } = themeConfig.value;
+  if (layout === 'classic' && route.path === '/home') return false;
+  return themeConfig.value.isTagsview;
 });
 
 const updateScrollbar = () => {
-	layoutMainRef.value?.layoutMainScrollbarRef?.update();
+  layoutMainRef.value?.layoutMainScrollbarRef?.update();
 };
 
 const initScrollBarHeight = async () => {
-	await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch((v) => !!v, { timeout: 3000 });
-	await nextTick();
-	updateScrollbar();
-	if (layoutMainRef.value?.layoutMainScrollbarRef?.wrapRef) {
-		layoutMainRef.value.layoutMainScrollbarRef.wrapRef.scrollTop = 0;
-	}
+  await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch((v) => !!v, { timeout: 3000 });
+  await nextTick();
+  updateScrollbar();
+  if (layoutMainRef.value?.layoutMainScrollbarRef?.wrapRef) {
+    layoutMainRef.value.layoutMainScrollbarRef.wrapRef.scrollTop = 0;
+  }
 };
 
 onMounted(() => {
-	initScrollBarHeight();
+  initScrollBarHeight();
 });
 
 watch(
-	() => route.path,
-	() => {
-		initScrollBarHeight();
-	}
+  () => route.path,
+  () => {
+    initScrollBarHeight();
+  }
 );
 
 watch(
-	[() => themeConfig.value.isCollapse, () => themeConfig.value.isShowLogo, () => themeConfig.value.isTagsview, () => themeConfig.value.layout],
-	() => {
-		updateScrollbar();
-	}
+  [() => themeConfig.value.isCollapse, () => themeConfig.value.isShowLogo, () => themeConfig.value.isTagsview, () => themeConfig.value.layout],
+  () => {
+    updateScrollbar();
+  }
 );
 </script>

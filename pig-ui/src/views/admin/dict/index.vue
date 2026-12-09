@@ -1,60 +1,60 @@
 <template>
-	<div class="layout-padding">
-		<splitpanes>
-			<pane>
-				<splitpanes>
-					<pane size="30">
-						<div class="layout-padding-auto layout-padding-view">
-							<el-row>
-								<div class="mb8" style="width: 100%">
-									<el-button @click="dicDialogRef.openDialog()" class="ml10" icon="folder-add" type="primary">
-										{{ $t('common.addBtn') }}
-									</el-button>
-									<el-button plain @click="handleRefreshCache()" class="ml10" icon="refresh-left" type="primary">
-										{{ $t('common.refreshCacheBtn') }}
-									</el-button>
-								</div>
-							</el-row>
-							<el-scrollbar>
-								<query-tree ref="dictTreeRef" :query="state.queryList" @node-click="handleNodeClick" :placeholder="t('sysdict.searchPlaceholder')">
-									<template #default="{ data }">
-										<span class="custom-tree-node">
-											<span class="label">{{ data.description }}</span>
-											<span class="code">{{ data.dictType }}</span>
-											<span class="do">
-												<el-button-group>
-													<el-button icon="edit" size="small" @click.stop="dicDialogRef.openDialog(data.id)"></el-button>
-													<el-tooltip :content="t('sysdict.deleteDisabledTip')" :disabled="data.systemFlag === '0'" placement="top">
-														<span style="margin-left: 12px">
-															<el-button
-																:disabled="data.systemFlag !== '0'"
-																icon="delete"
-																size="small"
-																@click.stop="handleDelete([data.id])"
-															></el-button>
-														</span>
-													</el-tooltip>
-												</el-button-group>
-											</span>
-										</span>
-									</template>
-								</query-tree>
-							</el-scrollbar>
-							<el-footer style="height: 40px; line-height: 40px">
-								<el-button type="primary" size="small" icon="Download" style="width: 100%" @click="exportExcel">{{
-									$t('common.exportBtn')
-								}}</el-button>
-							</el-footer>
-						</div>
-					</pane>
-					<pane>
-						<DicDialog @refresh="handleRefreshTree" ref="dicDialogRef" />
-						<dict-item-dialog ref="dictItemDialogRef"></dict-item-dialog>
-					</pane>
-				</splitpanes>
-			</pane>
-		</splitpanes>
-	</div>
+  <div class="layout-padding">
+    <splitpanes>
+      <pane>
+        <splitpanes>
+          <pane size="30">
+            <div class="layout-padding-auto layout-padding-view">
+              <el-row>
+                <div class="mb8" style="width: 100%">
+                  <el-button @click="dicDialogRef.openDialog()" class="ml10" icon="folder-add" type="primary">
+                    {{ $t('common.addBtn') }}
+                  </el-button>
+                  <el-button plain @click="handleRefreshCache()" class="ml10" icon="refresh-left" type="primary">
+                    {{ $t('common.refreshCacheBtn') }}
+                  </el-button>
+                </div>
+              </el-row>
+              <el-scrollbar>
+                <query-tree ref="dictTreeRef" :query="state.queryList" @node-click="handleNodeClick" :placeholder="t('sysdict.searchPlaceholder')">
+                  <template #default="{ data }">
+                    <span class="custom-tree-node">
+                      <span class="label">{{ data.description }}</span>
+                      <span class="code">{{ data.dictType }}</span>
+                      <span class="do">
+                        <el-button-group>
+                          <el-button icon="edit" size="small" @click.stop="dicDialogRef.openDialog(data.id)"></el-button>
+                          <el-tooltip :content="t('sysdict.deleteDisabledTip')" :disabled="data.systemFlag === '0'" placement="top">
+                            <span style="margin-left: 12px">
+                              <el-button
+                                :disabled="data.systemFlag !== '0'"
+                                icon="delete"
+                                size="small"
+                                @click.stop="handleDelete([data.id])"
+                              ></el-button>
+                            </span>
+                          </el-tooltip>
+                        </el-button-group>
+                      </span>
+                    </span>
+                  </template>
+                </query-tree>
+              </el-scrollbar>
+              <el-footer style="height: 40px; line-height: 40px">
+                <el-button type="primary" size="small" icon="Download" style="width: 100%" @click="exportExcel">{{
+                  $t('common.exportBtn')
+                }}</el-button>
+              </el-footer>
+            </div>
+          </pane>
+          <pane>
+            <DicDialog @refresh="handleRefreshTree" ref="dicDialogRef" />
+            <dict-item-dialog ref="dictItemDialogRef"></dict-item-dialog>
+          </pane>
+        </splitpanes>
+      </pane>
+    </splitpanes>
+  </div>
 </template>
 
 <script lang="ts" name="systemDic" setup>
@@ -94,37 +94,37 @@ const dictItemDialogRef = ref();
  * 组件状态
  */
 const state = reactive({
-	/**
-	 * 查询表单参数
-	 */
-	queryForm: {},
-	/**
-	 * 查询列表方法
-	 * @param name - 搜索关键词（字典项或名称）
-	 * @returns 字典列表数据
-	 */
-	queryList: (name?: string) => {
-		return fetchList({ name });
-	},
+  /**
+   * 查询表单参数
+   */
+  queryForm: {},
+  /**
+   * 查询列表方法
+   * @param name - 搜索关键词（字典项或名称）
+   * @returns 字典列表数据
+   */
+  queryList: (name?: string) => {
+    return fetchList({ name });
+  },
 });
 
 /**
  * 导出Excel文件
  */
 const exportExcel = (): void => {
-	downBlobFile('/admin/dict/export', state.queryForm, 'dict.xlsx');
+  downBlobFile('/admin/dict/export', state.queryForm, 'dict.xlsx');
 };
 
 /**
  * 刷新字典缓存
  */
 const handleRefreshCache = async (): Promise<void> => {
-	try {
-		await refreshCache();
-		useMessage().success(t('sysdict.refreshCacheSuccess'));
-	} catch (err: any) {
-		useMessage().error(err.msg);
-	}
+  try {
+    await refreshCache();
+    useMessage().success(t('sysdict.refreshCacheSuccess'));
+  } catch (err: any) {
+    useMessage().error(err.msg);
+  }
 };
 
 /**
@@ -132,7 +132,7 @@ const handleRefreshCache = async (): Promise<void> => {
  * @param data - 树节点数据
  */
 const handleNodeClick = (data: any): void => {
-	dictItemDialogRef.value.open(data);
+  dictItemDialogRef.value.open(data);
 };
 
 /**
@@ -140,9 +140,9 @@ const handleNodeClick = (data: any): void => {
  * @param data - 需要选中的节点数据
  */
 const handleRefreshTree = async (data: any): Promise<void> => {
-	await dictTreeRef.value.getdeptTree();
-	// 选择当前编辑、新增的节点
-	handleNodeClick(data);
+  await dictTreeRef.value.getdeptTree();
+  // 选择当前编辑、新增的节点
+  handleNodeClick(data);
 };
 
 /**
@@ -150,48 +150,48 @@ const handleRefreshTree = async (data: any): Promise<void> => {
  * @param ids - 字典ID数组
  */
 const handleDelete = async (ids: string[]): Promise<void> => {
-	try {
-		await useMessageBox().confirm(t('common.delConfirmText'));
-	} catch {
-		return;
-	}
+  try {
+    await useMessageBox().confirm(t('common.delConfirmText'));
+  } catch {
+    return;
+  }
 
-	try {
-		await delObj(ids);
-		useMessage().success(t('common.delSuccessText'));
-		await dictTreeRef.value.getdeptTree();
-	} catch (err: any) {
-		useMessage().error(err.msg);
-	}
+  try {
+    await delObj(ids);
+    useMessage().success(t('common.delSuccessText'));
+    await dictTreeRef.value.getdeptTree();
+  } catch (err: any) {
+    useMessage().error(err.msg);
+  }
 };
 </script>
 
 <style scoped>
 .menu:deep(.el-tree-node__label) {
-	display: flex;
-	flex: 1;
-	height: 100%;
+  display: flex;
+  flex: 1;
+  height: 100%;
 }
 .custom-tree-node {
-	display: flex;
-	flex: 1;
-	align-items: center;
-	justify-content: space-between;
-	font-size: 14px;
-	padding-right: 24px;
-	height: 100%;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  padding-right: 24px;
+  height: 100%;
 }
 .custom-tree-node .code {
-	font-size: 12px;
-	color: #999;
+  font-size: 12px;
+  color: #999;
 }
 .custom-tree-node .do {
-	display: none;
+  display: none;
 }
 .custom-tree-node:hover .code {
-	display: none;
+  display: none;
 }
 .custom-tree-node:hover .do {
-	display: inline-block;
+  display: inline-block;
 }
 </style>

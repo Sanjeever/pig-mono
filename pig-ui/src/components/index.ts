@@ -31,34 +31,34 @@ import 'vue3-tree-org/lib/vue3-tree-org.css';
 import { App } from 'vue';
 
 export default {
-	install(app: App) {
-		app.component('DictTag', DictTag);
-		app.component('DictSelect', DictSelect);
-		app.component('Pagination', Pagination);
-		app.component('RightToolbar', RightToolbar);
-		app.component('uploadExcel', UploadExcel);
-		app.component('UploadFile', UploadFile);
-		app.component('UploadImg', UploadImg);
-		app.component('UploadImgPaste', UploadImgPaste);
-		app.component('Editor', Editor);
-		app.component('Tip', Tip);
-		app.component('DelWrap', DelWrap);
-		app.component('TagList', TagList);
-		app.component('SvgIcon', SvgIcon);
-		app.component('ChinaArea', ChinaArea);
-		app.component('OrgSelector', OrgSelector);
+  install(app: App) {
+    app.component('DictTag', DictTag);
+    app.component('DictSelect', DictSelect);
+    app.component('Pagination', Pagination);
+    app.component('RightToolbar', RightToolbar);
+    app.component('uploadExcel', UploadExcel);
+    app.component('UploadFile', UploadFile);
+    app.component('UploadImg', UploadImg);
+    app.component('UploadImgPaste', UploadImgPaste);
+    app.component('Editor', Editor);
+    app.component('Tip', Tip);
+    app.component('DelWrap', DelWrap);
+    app.component('TagList', TagList);
+    app.component('SvgIcon', SvgIcon);
+    app.component('ChinaArea', ChinaArea);
+    app.component('OrgSelector', OrgSelector);
 
-		// 导入全部的elmenet-plus的图标
-		for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
-			app.component(key, component);
-			// 兼容性
-			app.component(`ele-${key}`, component);
-		}
-		// 导入布局插件
-		app.component('Splitpanes', Splitpanes);
-		app.component('Pane', Pane);
-		app.use(ElementPlus); // ELEMENT 组件
-		app.use(setupCalendar, {}); // 日历组件
-		app.use(vue3TreeOrg); // 组织架构组件
-	},
+    // 导入全部的elmenet-plus的图标
+    for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+      app.component(key, component);
+      // 兼容性
+      app.component(`ele-${key}`, component);
+    }
+    // 导入布局插件
+    app.component('Splitpanes', Splitpanes);
+    app.component('Pane', Pane);
+    app.use(ElementPlus); // ELEMENT 组件
+    app.use(setupCalendar, {}); // 日历组件
+    app.use(vue3TreeOrg); // 组织架构组件
+  },
 };

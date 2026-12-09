@@ -1,25 +1,25 @@
 <template>
-	<div style="height: 100%">
-		<vue3-tree-org
-			ref="treeOrgRef"
-			:props="props"
-			:data="data"
-			:label-style="style"
-			:define-menus="defineMenus"
-			:default-expand-level="expandLevel"
-			center
-			:horizontal="horizontal"
-			:collapsable="collapsable"
-			:only-one-node="onlyOneNode"
-			:filter-node-method="filterNodeMethod"
-			:clone-node-drag="cloneNodeDrag"
-			:node-add="addNode"
-			:node-delete="delNode"
-			:node-edit="editNode"
-			@on-node-click="onNodeClick"
-		/>
-	</div>
-	<dept-form ref="deptDialogRef" @refresh="getOrgData()" />
+  <div style="height: 100%">
+    <vue3-tree-org
+      ref="treeOrgRef"
+      :props="props"
+      :data="data"
+      :label-style="style"
+      :define-menus="defineMenus"
+      :default-expand-level="expandLevel"
+      center
+      :horizontal="horizontal"
+      :collapsable="collapsable"
+      :only-one-node="onlyOneNode"
+      :filter-node-method="filterNodeMethod"
+      :clone-node-drag="cloneNodeDrag"
+      :node-add="addNode"
+      :node-delete="delNode"
+      :node-edit="editNode"
+      @on-node-click="onNodeClick"
+    />
+  </div>
+  <dept-form ref="deptDialogRef" @refresh="getOrgData()" />
 </template>
 
 <script lang="ts" name="treeView" setup>
@@ -42,9 +42,9 @@ const data = reactive<Record<string, any>>({});
 
 /** 右键菜单定义 */
 const defineMenus = reactive([
-	{ name: t('sysdept.addNodeText'), command: 'add' },
-	{ name: t('sysdept.editNodeText'), command: 'edit' },
-	{ name: t('sysdept.delNodeText'), command: 'delete' },
+  { name: t('sysdept.addNodeText'), command: 'add' },
+  { name: t('sysdept.editNodeText'), command: 'edit' },
+  { name: t('sysdept.delNodeText'), command: 'delete' },
 ]);
 
 /** 是否允许克隆节点拖拽 */
@@ -74,8 +74,8 @@ const { themeConfig: theme } = storeToRefs(themeConfig);
 
 /** 节点标签样式（支持暗黑模式） */
 const style = computed(() => ({
-	background: theme.value.isDark ? 'var(--el-bg-color-overlay)' : 'var(--el-bg-color-page)',
-	color: theme.value.isDark ? 'var(--el-text-color-primary)' : '#5e6d82',
+  background: theme.value.isDark ? 'var(--el-bg-color-overlay)' : 'var(--el-bg-color-page)',
+  color: theme.value.isDark ? 'var(--el-text-color-primary)' : '#5e6d82',
 }));
 
 /**
@@ -83,7 +83,7 @@ const style = computed(() => ({
  * @param {string} deptName - 部门名称
  */
 const filter = (deptName: string) => {
-	treeOrgRef.value.filter(deptName);
+  treeOrgRef.value.filter(deptName);
 };
 
 /**
@@ -93,15 +93,15 @@ const filter = (deptName: string) => {
  * @returns {boolean} 是否匹配过滤条件
  */
 const filterNodeMethod = (value: string, data: any): boolean => {
-	if (!value) return true;
-	return data.label.includes(value);
+  if (!value) return true;
+  return data.label.includes(value);
 };
 
 /**
  * 切换展开/折叠状态
  */
 const handleExpand = async () => {
-	collapsable.value = !collapsable.value;
+  collapsable.value = !collapsable.value;
 };
 
 /**
@@ -110,11 +110,11 @@ const handleExpand = async () => {
  * @returns {boolean} 系统根节点（id='0'）不可编辑删除
  */
 const checkNode = (node: any): boolean => {
-	if (node?.id === '0') {
-		useMessage().error(t('sysdept.tenantNodeErrorText'));
-		return false;
-	}
-	return true;
+  if (node?.id === '0') {
+    useMessage().error(t('sysdept.tenantNodeErrorText'));
+    return false;
+  }
+  return true;
 };
 
 /**
@@ -123,17 +123,17 @@ const checkNode = (node: any): boolean => {
  * @description 左键点击时模拟右键菜单事件
  */
 const onNodeClick = (e: any) => {
-	const { clientX, clientY } = e;
-	const rightFun = new MouseEvent('contextmenu', {
-		bubbles: true,
-		cancelable: false,
-		view: window,
-		button: 2,
-		buttons: 0,
-		clientX,
-		clientY,
-	});
-	e.target.dispatchEvent(rightFun);
+  const { clientX, clientY } = e;
+  const rightFun = new MouseEvent('contextmenu', {
+    bubbles: true,
+    cancelable: false,
+    view: window,
+    button: 2,
+    buttons: 0,
+    clientX,
+    clientY,
+  });
+  e.target.dispatchEvent(rightFun);
 };
 
 /**
@@ -141,7 +141,7 @@ const onNodeClick = (e: any) => {
  * @param {Object} node - 节点对象
  */
 const addNode = (node: any) => {
-	deptDialogRef.value.openDialog('add', node?.id);
+  deptDialogRef.value.openDialog('add', node?.id);
 };
 
 /**
@@ -149,10 +149,10 @@ const addNode = (node: any) => {
  * @param {Object} node - 节点对象
  */
 const editNode = (node: any) => {
-	if (!checkNode(node)) {
-		return;
-	}
-	deptDialogRef.value.openDialog('edit', node?.id);
+  if (!checkNode(node)) {
+    return;
+  }
+  deptDialogRef.value.openDialog('edit', node?.id);
 };
 
 /**
@@ -160,23 +160,23 @@ const editNode = (node: any) => {
  * @param {Object} node - 节点对象
  */
 const delNode = async (node: any) => {
-	if (!checkNode(node)) {
-		return;
-	}
+  if (!checkNode(node)) {
+    return;
+  }
 
-	try {
-		await useMessageBox().confirm(t('common.delConfirmText'));
-	} catch {
-		return;
-	}
+  try {
+    await useMessageBox().confirm(t('common.delConfirmText'));
+  } catch {
+    return;
+  }
 
-	try {
-		await delObj(node.id);
-		await getOrgData();
-		useMessage().success(t('common.delSuccessText'));
-	} catch (err: any) {
-		useMessage().error(err.msg);
-	}
+  try {
+    await delObj(node.id);
+    await getOrgData();
+    useMessage().success(t('common.delSuccessText'));
+  } catch (err: any) {
+    useMessage().error(err.msg);
+  }
 };
 
 /**
@@ -184,34 +184,34 @@ const delNode = async (node: any) => {
  * @description 使用系统名称作为根节点，加载部门树作为子节点
  */
 const getOrgData = async () => {
-	try {
-		const siteConfig = useSiteConfig();
-		const { data: deptData } = await deptTree();
-		Object.assign(data, { id: '0', name: siteConfig.siteConfig.title });
-		data.children = deptData;
-	} catch (err: any) {
-		useMessage().error(err.msg || t('common.getDataFailed'));
-	}
+  try {
+    const siteConfig = useSiteConfig();
+    const { data: deptData } = await deptTree();
+    Object.assign(data, { id: '0', name: siteConfig.siteConfig.title });
+    data.children = deptData;
+  } catch (err: any) {
+    useMessage().error(err.msg || t('common.getDataFailed'));
+  }
 };
 
 onMounted(() => {
-	getOrgData();
+  getOrgData();
 });
 
 // 暴露变量
 defineExpose({
-	getOrgData,
-	handleExpand,
-	filter,
+  getOrgData,
+  handleExpand,
+  filter,
 });
 </script>
 
 <style lang="scss" scoped>
 :deep(.zm-tree-org) {
-	height: 100%;
-	padding: 15px;
-	position: relative;
-	background: var(--el-bg-color);
-	box-sizing: border-box;
+  height: 100%;
+  padding: 15px;
+  position: relative;
+  background: var(--el-bg-color);
+  box-sizing: border-box;
 }
 </style>

@@ -1,5 +1,5 @@
 export default {
-	richTextEditor: {
-		placeholder: 'Enter content',
-	},
+  richTextEditor: {
+    placeholder: 'Enter content',
+  },
 };

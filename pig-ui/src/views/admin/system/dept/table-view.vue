@@ -1,34 +1,34 @@
 <template>
-	<el-table
-		ref="tableRef"
-		:data="state.dataList"
-		v-loading="state.loading"
-		style="width: 100%"
-		row-key="id"
-		default-expand-all
-		:tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-		border
-		:cell-style="tableStyle.cellStyle"
-		:header-cell-style="tableStyle?.headerCellStyle"
-	>
-		<el-table-column :label="$t('sysdept.name')" prop="name" width="400" show-overflow-tooltip></el-table-column>
-		<el-table-column :label="$t('sysdept.weight')" prop="weight" show-overflow-tooltip width="80"></el-table-column>
-		<el-table-column prop="createTime" :label="$t('sysdept.createTime')" show-overflow-tooltip></el-table-column>
-		<el-table-column :label="$t('common.action')" show-overflow-tooltip width="250">
-			<template #default="scope">
-				<el-button text type="primary" icon="folder-add" @click="deptDialogRef.openDialog('add', scope.row?.id)" v-auth="'sys_dept_add'">
-					{{ $t('common.addBtn') }}
-				</el-button>
-				<el-button text type="primary" icon="edit-pen" @click="deptDialogRef.openDialog('edit', scope.row?.id)" v-auth="'sys_dept_edit'"
-					>{{ $t('common.editBtn') }}
-				</el-button>
-				<el-button text type="primary" icon="delete" @click="handleDelete(scope.row)" v-auth="'sys_dept_del'">
-					{{ $t('common.delBtn') }}
-				</el-button>
-			</template>
-		</el-table-column>
-	</el-table>
-	<dept-form ref="deptDialogRef" @refresh="getDataList()" />
+  <el-table
+    ref="tableRef"
+    :data="state.dataList"
+    v-loading="state.loading"
+    style="width: 100%"
+    row-key="id"
+    default-expand-all
+    :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+    border
+    :cell-style="tableStyle.cellStyle"
+    :header-cell-style="tableStyle?.headerCellStyle"
+  >
+    <el-table-column :label="$t('sysdept.name')" prop="name" width="400" show-overflow-tooltip></el-table-column>
+    <el-table-column :label="$t('sysdept.weight')" prop="weight" show-overflow-tooltip width="80"></el-table-column>
+    <el-table-column prop="createTime" :label="$t('sysdept.createTime')" show-overflow-tooltip></el-table-column>
+    <el-table-column :label="$t('common.action')" show-overflow-tooltip width="250">
+      <template #default="scope">
+        <el-button text type="primary" icon="folder-add" @click="deptDialogRef.openDialog('add', scope.row?.id)" v-auth="'sys_dept_add'">
+          {{ $t('common.addBtn') }}
+        </el-button>
+        <el-button text type="primary" icon="edit-pen" @click="deptDialogRef.openDialog('edit', scope.row?.id)" v-auth="'sys_dept_edit'"
+          >{{ $t('common.editBtn') }}
+        </el-button>
+        <el-button text type="primary" icon="delete" @click="handleDelete(scope.row)" v-auth="'sys_dept_del'">
+          {{ $t('common.delBtn') }}
+        </el-button>
+      </template>
+    </el-table-column>
+  </el-table>
+  <dept-form ref="deptDialogRef" @refresh="getDataList()" />
 </template>
 
 <script setup lang="ts" name="systemDept">
@@ -59,12 +59,12 @@ const isExpand = ref(false);
  * @property {string[]} descs - 降序排序字段
  */
 const state: BasicTableProps = reactive<BasicTableProps>({
-	pageList: deptTree,
-	queryForm: {
-		deptName: '',
-	},
-	isPage: false,
-	descs: ['create_time'],
+  pageList: deptTree,
+  queryForm: {
+    deptName: '',
+  },
+  isPage: false,
+  descs: ['create_time'],
 });
 
 /** 表格相关操作 */
@@ -75,9 +75,9 @@ const { getDataList, tableStyle } = useTable(state);
  * @description 切换所有节点的展开/折叠状态
  */
 const handleExpand = async () => {
-	isExpand.value = !isExpand.value;
-	const { data } = await deptTree();
-	toggleExpand(data, isExpand.value);
+  isExpand.value = !isExpand.value;
+  const { data } = await deptTree();
+  toggleExpand(data, isExpand.value);
 };
 
 /**
@@ -86,12 +86,12 @@ const handleExpand = async () => {
  * @param {boolean} unfold - 是否展开（true=展开，false=折叠）
  */
 const toggleExpand = (children: any[], unfold = true) => {
-	for (const child of children) {
-		tableRef.value?.toggleRowExpansion(child, unfold);
-		if (child.children) {
-			toggleExpand(child.children, unfold);
-		}
-	}
+  for (const child of children) {
+    tableRef.value?.toggleRowExpansion(child, unfold);
+    if (child.children) {
+      toggleExpand(child.children, unfold);
+    }
+  }
 };
 
 /**
@@ -99,19 +99,19 @@ const toggleExpand = (children: any[], unfold = true) => {
  * @param {Object} row - 当前行数据
  */
 const handleDelete = async (row: any) => {
-	try {
-		await useMessageBox().confirm(t('common.delConfirmText'));
-	} catch {
-		return;
-	}
+  try {
+    await useMessageBox().confirm(t('common.delConfirmText'));
+  } catch {
+    return;
+  }
 
-	try {
-		await delObj(row.id);
-		getDataList();
-		useMessage().success(t('common.delSuccessText'));
-	} catch (err: any) {
-		useMessage().error(err.msg);
-	}
+  try {
+    await delObj(row.id);
+    getDataList();
+    useMessage().success(t('common.delSuccessText'));
+  } catch (err: any) {
+    useMessage().error(err.msg);
+  }
 };
 
 /**
@@ -119,14 +119,14 @@ const handleDelete = async (row: any) => {
  * @description 打开新增部门弹窗
  */
 const handleAdd = () => {
-	deptDialogRef.value.openDialog('add');
+  deptDialogRef.value.openDialog('add');
 };
 
 // 暴露变量
 defineExpose({
-	handleAdd,
-	state,
-	getDataList,
-	handleExpand,
+  handleAdd,
+  state,
+  getDataList,
+  handleExpand,
 });
 </script>

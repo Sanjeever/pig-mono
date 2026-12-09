@@ -1,8 +1,8 @@
 <template>
-	<el-container class="layout-container flex-center layout-backtop">
-		<LayoutHeader />
-		<LayoutMain ref="layoutMainRef" />
-	</el-container>
+  <el-container class="layout-container flex-center layout-backtop">
+    <LayoutHeader />
+    <LayoutMain ref="layoutMainRef" />
+  </el-container>
 </template>
 
 <script setup lang="ts" name="layoutTransverse">
@@ -17,33 +17,33 @@ const { themeConfig } = storeToRefs(useThemeConfig());
 const route = useRoute();
 
 const updateScrollbar = () => {
-	layoutMainRef.value?.layoutMainScrollbarRef?.update();
+  layoutMainRef.value?.layoutMainScrollbarRef?.update();
 };
 
 const initScrollBarHeight = async () => {
-	await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch((v) => !!v, { timeout: 3000 });
-	await nextTick();
-	updateScrollbar();
-	if (layoutMainRef.value?.layoutMainScrollbarRef?.wrapRef) {
-		layoutMainRef.value.layoutMainScrollbarRef.wrapRef.scrollTop = 0;
-	}
+  await until(() => layoutMainRef.value?.layoutMainScrollbarRef).toMatch((v) => !!v, { timeout: 3000 });
+  await nextTick();
+  updateScrollbar();
+  if (layoutMainRef.value?.layoutMainScrollbarRef?.wrapRef) {
+    layoutMainRef.value.layoutMainScrollbarRef.wrapRef.scrollTop = 0;
+  }
 };
 
 onMounted(() => {
-	initScrollBarHeight();
+  initScrollBarHeight();
 });
 
 watch(
-	() => route.path,
-	() => {
-		initScrollBarHeight();
-	}
+  () => route.path,
+  () => {
+    initScrollBarHeight();
+  }
 );
 
 watch(
-	[() => themeConfig.value.isCollapse, () => themeConfig.value.isShowLogo, () => themeConfig.value.isTagsview, () => themeConfig.value.layout],
-	() => {
-		updateScrollbar();
-	}
+  [() => themeConfig.value.isCollapse, () => themeConfig.value.isShowLogo, () => themeConfig.value.isTagsview, () => themeConfig.value.layout],
+  () => {
+    updateScrollbar();
+  }
 );
 </script>

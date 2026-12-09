@@ -1,5 +1,5 @@
 <template>
-	<slot v-if="getUserAuthBtnList" />
+  <slot v-if="getUserAuthBtnList" />
 </template>
 
 <script setup lang="ts" name="authAll">
@@ -10,10 +10,10 @@ import { judementSameArr } from '/@/utils/arrayOperation';
 
 // 定义父组件传过来的值
 const props = defineProps({
-	value: {
-		type: Array,
-		default: () => [],
-	},
+  value: {
+    type: Array,
+    default: () => [],
+  },
 });
 
 // 定义变量内容
@@ -22,6 +22,6 @@ const { userInfos } = storeToRefs(stores);
 
 // 获取 pinia 中的用户权限
 const getUserAuthBtnList = computed(() => {
-	return judementSameArr(props.value, userInfos.value.authBtnList);
+  return judementSameArr(props.value, userInfos.value.authBtnList);
 });
 </script>

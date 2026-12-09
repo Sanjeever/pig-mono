@@ -47,7 +47,7 @@
 
 ```ts
 {
-	captchaVerification: string;
+  captchaVerification: string;
 }
 ```
 
@@ -96,15 +96,15 @@ ${randomStr}---${code}
 
 ```vue
 <template>
-	<el-button @click="onSubmit">发送</el-button>
+  <el-button @click="onSubmit">发送</el-button>
 
-	<MathCaptcha
-		ref="mathRef"
-		:placeholder="t('sms.inputCaptchaTip')"
-		:emptyMessage="t('sms.captchaRequired')"
-		:loading="loading"
-		@success="handleCaptchaSuccess"
-	/>
+  <MathCaptcha
+    ref="mathRef"
+    :placeholder="t('sms.inputCaptchaTip')"
+    :emptyMessage="t('sms.captchaRequired')"
+    :loading="loading"
+    @success="handleCaptchaSuccess"
+  />
 </template>
 
 <script setup lang="ts">
@@ -121,31 +121,31 @@ const mathRef = ref();
 const loading = ref(false);
 
 const onSubmit = () => {
-	mathRef.value?.show();
+  mathRef.value?.show();
 };
 
 const handleCaptchaSuccess = async (params: { captchaVerification: string }) => {
-	try {
-		loading.value = true;
-		const { ok, msg } = await sendSms({
-			captchaType: CaptchaType.Math,
-			captchaVerification: params.captchaVerification,
-		});
+  try {
+    loading.value = true;
+    const { ok, msg } = await sendSms({
+      captchaType: CaptchaType.Math,
+      captchaVerification: params.captchaVerification,
+    });
 
-		if (ok) {
-			useMessage().success('发送成功');
-			mathRef.value?.close();
-			return;
-		}
+    if (ok) {
+      useMessage().success('发送成功');
+      mathRef.value?.close();
+      return;
+    }
 
-		useMessage().error(msg);
-		mathRef.value?.refresh();
-	} catch (error: any) {
-		useMessage().error(error?.msg || error?.message);
-		mathRef.value?.refresh();
-	} finally {
-		loading.value = false;
-	}
+    useMessage().error(msg);
+    mathRef.value?.refresh();
+  } catch (error: any) {
+    useMessage().error(error?.msg || error?.message);
+    mathRef.value?.refresh();
+  } finally {
+    loading.value = false;
+  }
 };
 </script>
 ```
@@ -185,12 +185,12 @@ const handleCaptchaSuccess = async (params: { captchaVerification: string }) => 
 
 ```vue
 <template>
-	<el-form-item prop="code">
-		<div class="flex gap-3">
-			<el-input v-model="loginForm.code" placeholder="请输入验证码" />
-			<SmsCodeButton :mobile="loginForm.mobile" :validate="() => loginFormRef?.validateField('mobile')" class="w-[120px] h-11" />
-		</div>
-	</el-form-item>
+  <el-form-item prop="code">
+    <div class="flex gap-3">
+      <el-input v-model="loginForm.code" placeholder="请输入验证码" />
+      <SmsCodeButton :mobile="loginForm.mobile" :validate="() => loginFormRef?.validateField('mobile')" class="w-[120px] h-11" />
+    </div>
+  </el-form-item>
 </template>
 
 <script setup lang="ts">
@@ -206,11 +206,11 @@ const loginForm = reactive({ mobile: '', code: '' });
 
 ```vue
 <SmsCodeButton
-	:mobile="state.ruleForm.phone"
-	:registered="false"
-	:validate="() => dataFormRef?.validateField('phone')"
-	text-key="register"
-	class="w-[120px] h-11"
+  :mobile="state.ruleForm.phone"
+  :registered="false"
+  :validate="() => dataFormRef?.validateField('phone')"
+  text-key="register"
+  class="w-[120px] h-11"
 />
 ```
 

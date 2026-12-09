@@ -1,7 +1,7 @@
 <template>
-	<el-header class="layout-header" v-show="!isTagsViewCurrenFull">
-		<NavBarsIndex />
-	</el-header>
+  <el-header class="layout-header" v-show="!isTagsViewCurrenFull">
+    <NavBarsIndex />
+  </el-header>
 </template>
 
 <script setup lang="ts" name="layoutHeader">

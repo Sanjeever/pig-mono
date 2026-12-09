@@ -1,14 +1,14 @@
 <template>
-	<i v-if="isShowIconSvg" class="el-icon" :style="setIconSvgStyle">
-		<component :is="getIconName" />
-	</i>
-	<div v-else-if="isShowIconImg" :style="setIconImgOutStyle">
-		<img :src="getIconName" :style="setIconSvgInsStyle" />
-	</div>
-	<svg v-else-if="isShowLocalSvg" :class="svgClass" :style="setIconImgOutStyle">
-		<use :href="`#${getIconName}`" :fill="color" />
-	</svg>
-	<i v-else :class="getIconName" :style="setIconSvgStyle" />
+  <i v-if="isShowIconSvg" class="el-icon" :style="setIconSvgStyle">
+    <component :is="getIconName" />
+  </i>
+  <div v-else-if="isShowIconImg" :style="setIconImgOutStyle">
+    <img :src="getIconName" :style="setIconSvgInsStyle" />
+  </div>
+  <svg v-else-if="isShowLocalSvg" :class="svgClass" :style="setIconImgOutStyle">
+    <use :href="`#${getIconName}`" :fill="color" />
+  </svg>
+  <i v-else :class="getIconName" :style="setIconSvgStyle" />
 </template>
 
 <script setup lang="ts" name="svgIcon">
@@ -16,24 +16,24 @@ import { computed } from 'vue';
 
 // 定义父组件传过来的值
 const props = defineProps({
-	// svg 图标组件名字
-	name: {
-		type: String,
-	},
-	// svg 大小
-	size: {
-		type: Number,
-		default: () => 14,
-	},
-	// svg 颜色
-	color: {
-		type: String,
-	},
-	// svg 自定义类名
-	className: {
-		type: String,
-		default: '',
-	},
+  // svg 图标组件名字
+  name: {
+    type: String,
+  },
+  // svg 大小
+  size: {
+    type: Number,
+    default: () => 14,
+  },
+  // svg 颜色
+  color: {
+    type: String,
+  },
+  // svg 自定义类名
+  className: {
+    type: String,
+    default: '',
+  },
 });
 
 // 在线链接、本地引入地址前缀
@@ -49,29 +49,29 @@ const isShowIconImg = computed(() => linesString.find((str) => props.name?.start
 const isShowLocalSvg = computed(() => props.name?.startsWith('local-'));
 // 设置图标样式
 const setIconSvgStyle = computed(() => {
-	return `font-size: ${props.size}px;color: ${props.color};`;
+  return `font-size: ${props.size}px;color: ${props.color};`;
 });
 // 设置图片样式
 const setIconImgOutStyle = computed(() => {
-	return `width: ${props.size}px;height: ${props.size}px;display: inline-block;overflow: hidden;`;
+  return `width: ${props.size}px;height: ${props.size}px;display: inline-block;overflow: hidden;`;
 });
 // 设置图片样式
 const setIconSvgInsStyle = computed(() => {
-	const filterStyle: string[] = [];
-	const compatibles: string[] = ['-webkit', '-ms', '-o', '-moz'];
-	compatibles.forEach((j) => filterStyle.push(`${j}-filter: drop-shadow(${props.color} 30px 0);`));
-	return `width: ${props.size}px;height: ${props.size}px;position: relative;left: -${props.size}px;${filterStyle.join('')}`;
+  const filterStyle: string[] = [];
+  const compatibles: string[] = ['-webkit', '-ms', '-o', '-moz'];
+  compatibles.forEach((j) => filterStyle.push(`${j}-filter: drop-shadow(${props.color} 30px 0);`));
+  return `width: ${props.size}px;height: ${props.size}px;position: relative;left: -${props.size}px;${filterStyle.join('')}`;
 });
 // 设置 svg 的 class
 const svgClass = computed(() => {
-	return props.className ? `svg-icon icon ${props.className}` : 'svg-icon icon';
+  return props.className ? `svg-icon icon ${props.className}` : 'svg-icon icon';
 });
 </script>
 
 <style scoped>
 .svg-icon {
-	fill: currentColor;
-	overflow: hidden;
-	vertical-align: middle;
+  fill: currentColor;
+  overflow: hidden;
+  vertical-align: middle;
 }
 </style>

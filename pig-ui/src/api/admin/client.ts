@@ -6,11 +6,11 @@ import request from '/@/utils/request';
  * @returns Promise with paginated client list
  */
 export function fetchList(query?: Object) {
-	return request({
-		url: '/admin/client/page',
-		method: 'get',
-		params: query,
-	});
+  return request({
+    url: '/admin/client/page',
+    method: 'get',
+    params: query,
+  });
 }
 
 /**
@@ -19,11 +19,11 @@ export function fetchList(query?: Object) {
  * @returns Promise with created client data
  */
 export function addObj(obj?: Object) {
-	return request({
-		url: '/admin/client',
-		method: 'post',
-		data: obj,
-	});
+  return request({
+    url: '/admin/client',
+    method: 'post',
+    data: obj,
+  });
 }
 
 /**
@@ -32,10 +32,10 @@ export function addObj(obj?: Object) {
  * @returns Promise with client details
  */
 export function getObj(id?: string) {
-	return request({
-		url: '/admin/client/' + id,
-		method: 'get',
-	});
+  return request({
+    url: '/admin/client/' + id,
+    method: 'get',
+  });
 }
 
 /**
@@ -44,11 +44,11 @@ export function getObj(id?: string) {
  * @returns Promise with deletion result
  */
 export function delObj(ids?: object) {
-	return request({
-		url: '/admin/client',
-		method: 'delete',
-		data: ids,
-	});
+  return request({
+    url: '/admin/client',
+    method: 'delete',
+    data: ids,
+  });
 }
 
 /**
@@ -57,11 +57,11 @@ export function delObj(ids?: object) {
  * @returns Promise with updated client data
  */
 export function putObj(obj?: Object) {
-	return request({
-		url: '/admin/client',
-		method: 'put',
-		data: obj,
-	});
+  return request({
+    url: '/admin/client',
+    method: 'put',
+    data: obj,
+  });
 }
 
 /**
@@ -69,10 +69,10 @@ export function putObj(obj?: Object) {
  * @returns Promise with cache sync result
  */
 export function refreshCache() {
-	return request({
-		url: '/admin/client/sync',
-		method: 'put',
-	});
+  return request({
+    url: '/admin/client/sync',
+    method: 'put',
+  });
 }
 
 /**
@@ -81,11 +81,11 @@ export function refreshCache() {
  * @returns Promise with client details
  */
 export function getDetails(clientId: string) {
-	return request({
-		url: '/admin/client/details',
-		method: 'get',
-		params: { clientId },
-	});
+  return request({
+    url: '/admin/client/details',
+    method: 'get',
+    params: { clientId },
+  });
 }
 
 /**
@@ -98,20 +98,20 @@ export function getDetails(clientId: string) {
  * @returns Promise that resolves when validation completes
  */
 export async function validateclientId(rule: any, value: any, callback: any, isEdit: boolean, t?: any) {
-	if (isEdit) {
-		return callback();
-	}
+  if (isEdit) {
+    return callback();
+  }
 
-	try {
-		const { data } = await getDetails(value);
-		if (data !== null) {
-			const message = t ? t('client.clientIdExists') : 'Client ID already exists';
-			callback(new Error(message));
-		} else {
-			callback();
-		}
-	} catch (error) {
-		// Network error or API failure - allow validation to pass
-		callback();
-	}
+  try {
+    const { data } = await getDetails(value);
+    if (data !== null) {
+      const message = t ? t('client.clientIdExists') : 'Client ID already exists';
+      callback(new Error(message));
+    } else {
+      callback();
+    }
+  } catch (error) {
+    // Network error or API failure - allow validation to pass
+    callback();
+  }
 }

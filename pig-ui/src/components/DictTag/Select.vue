@@ -20,17 +20,17 @@
   - change            - 值变化回调
 -->
 <template>
-	<el-select
-		:model-value="modelValue"
-		:placeholder="placeholder"
-		:multiple="multiple"
-		:disabled="disabled"
-		:clearable="clearable"
-		class="w-full"
-		@update:model-value="handleChange"
-	>
-		<el-option v-for="{ label, value } in dictData" :key="value" :label="label" :value="value" />
-	</el-select>
+  <el-select
+    :model-value="modelValue"
+    :placeholder="placeholder"
+    :multiple="multiple"
+    :disabled="disabled"
+    :clearable="clearable"
+    class="w-full"
+    @update:model-value="handleChange"
+  >
+    <el-option v-for="{ label, value } in dictData" :key="value" :label="label" :value="value" />
+  </el-select>
 </template>
 
 <script setup lang="ts">
@@ -38,37 +38,37 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { getDicts } from '/@/api/admin/dict';
 
 interface DictOption {
-	label: string;
-	value: string | number;
-	elTagType?: string;
-	elTagClass?: string;
+  label: string;
+  value: string | number;
+  elTagType?: string;
+  elTagClass?: string;
 }
 
 const props = withDefaults(
-	defineProps<{
-		modelValue?: string | number | (string | number)[];
-		options?: DictOption[] | string[];
-		placeholder?: string;
-		multiple?: boolean;
-		disabled?: boolean;
-		clearable?: boolean;
-		/** 字典类型编码，指定后自动从 API 加载选项 */
-		dictType?: string;
-	}>(),
-	{
-		modelValue: undefined,
-		options: () => [],
-		placeholder: '',
-		multiple: false,
-		disabled: false,
-		clearable: true,
-		dictType: '',
-	}
+  defineProps<{
+    modelValue?: string | number | (string | number)[];
+    options?: DictOption[] | string[];
+    placeholder?: string;
+    multiple?: boolean;
+    disabled?: boolean;
+    clearable?: boolean;
+    /** 字典类型编码，指定后自动从 API 加载选项 */
+    dictType?: string;
+  }>(),
+  {
+    modelValue: undefined,
+    options: () => [],
+    placeholder: '',
+    multiple: false,
+    disabled: false,
+    clearable: true,
+    dictType: '',
+  }
 );
 
 const emit = defineEmits<{
-	(e: 'update:modelValue', value: string | number | (string | number)[]): void;
-	(e: 'change', value: string | number | (string | number)[]): void;
+  (e: 'update:modelValue', value: string | number | (string | number)[]): void;
+  (e: 'change', value: string | number | (string | number)[]): void;
 }>();
 
 /** 通过 API 加载的字典数据 */
@@ -76,9 +76,9 @@ const dictList = ref<DictOption[]>([]);
 
 /** 从后端加载字典数据 */
 const loadDictData = async () => {
-	if (!props.dictType) return;
-	const { data } = await getDicts(props.dictType);
-	dictList.value = data.map(({ label, value }: any) => ({ label, value }));
+  if (!props.dictType) return;
+  const { data } = await getDicts(props.dictType);
+  dictList.value = data.map(({ label, value }: any) => ({ label, value }));
 };
 
 onMounted(loadDictData);
@@ -92,18 +92,18 @@ watch(() => props.dictType, loadDictData);
  * - 否则使用 props.options（兼容纯字符串数组）
  */
 const dictData = computed<DictOption[]>(() => {
-	if (props.dictType) return dictList.value;
+  if (props.dictType) return dictList.value;
 
-	return props.options.map((item) => {
-		if (typeof item === 'string') {
-			return { label: item, value: item };
-		}
-		return item as DictOption;
-	});
+  return props.options.map((item) => {
+    if (typeof item === 'string') {
+      return { label: item, value: item };
+    }
+    return item as DictOption;
+  });
 });
 
 const handleChange = (value: string | number | (string | number)[]) => {
-	emit('update:modelValue', value);
-	emit('change', value);
+  emit('update:modelValue', value);
+  emit('change', value);
 };
 </script>

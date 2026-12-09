@@ -1,7 +1,7 @@
 export default {
-	formTable: {
-		index: 'Index',
-		dragSort: 'Drag to sort',
-		noData: 'No data',
-	},
+  formTable: {
+    index: 'Index',
+    dragSort: 'Drag to sort',
+    noData: 'No data',
+  },
 };

@@ -16,11 +16,11 @@ export const searchVal = ref('');
 
 /** 组织树数据：包含部门、用户、角色、岗位列表 */
 export const departments = ref({
-	titleDepartments: [],
-	childDepartments: [],
-	roleList: [],
-	employees: [],
-	postList: [],
+  titleDepartments: [],
+  childDepartments: [],
+  roleList: [],
+  employees: [],
+  postList: [],
 });
 
 /** 角色列表数据 */
@@ -28,10 +28,10 @@ export const roles = ref({});
 
 /** 获取角色列表 */
 export const getRoleList = async () => {
-	const {
-		data: { list },
-	} = await deptRoleList();
-	roles.value = list;
+  const {
+    data: { list },
+  } = await deptRoleList();
+  roles.value = list;
 };
 
 /**
@@ -40,8 +40,8 @@ export const getRoleList = async () => {
  * @param type - 选择类型，决定后端返回哪些数据
  */
 export const getDepartmentList = async (parentId = 0, type = 'org') => {
-	const { data } = await orgTree(type, parentId);
-	departments.value = data;
+  const { data } = await orgTree(type, parentId);
+  departments.value = data;
 };
 
 /**
@@ -50,15 +50,15 @@ export const getDepartmentList = async (parentId = 0, type = 'org') => {
  * @param type - 1=搜索用户列表，2=搜索角色列表
  */
 const searchHandler = async (keyword: string, type = 1) => {
-	if (keyword) {
-		if (type === 1) {
-			departments.value.childDepartments = [];
-			const { data } = await orgTreeSearcheUser({ username: keyword, pageNum: 1, pageSize: 30 });
-			departments.value.employees = data;
-		}
-	} else {
-		type === 1 ? await getDepartmentList() : await getRoleList();
-	}
+  if (keyword) {
+    if (type === 1) {
+      departments.value.childDepartments = [];
+      const { data } = await orgTreeSearcheUser({ username: keyword, pageNum: 1, pageSize: 30 });
+      departments.value.employees = data;
+    }
+  } else {
+    type === 1 ? await getDepartmentList() : await getRoleList();
+  }
 };
 
 /** 防抖搜索（300ms），避免输入时频繁请求 */

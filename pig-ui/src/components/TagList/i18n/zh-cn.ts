@@ -1,5 +1,5 @@
 export default {
-	tagList: {
-		add: '添加标签',
-	},
+  tagList: {
+    add: '添加标签',
+  },
 };

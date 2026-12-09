@@ -16,22 +16,22 @@
   - selectSelf: boolean - 是否允许选择当前登录用户（默认 true）
 -->
 <template>
-	<div>
-		<div>
-			<employees-dialog
-				v-model:visible="selectUserDialogVisible"
-				:data="modelData"
-				:type="type"
-				:multiple="multiple"
-				:selectSelf="selectSelf"
-				@change="afterSelectUser"
-			/>
-		</div>
-		<el-button :disabled="disabled" icon="Plus" circle size="large" @click="selectUserDialogVisible = true"> </el-button>
-		<div style="width: 100%; margin-top: 10px; text-align: left">
-			<org-item v-model:data="modelData" :disabled="disabled" />
-		</div>
-	</div>
+  <div>
+    <div>
+      <employees-dialog
+        v-model:visible="selectUserDialogVisible"
+        :data="modelData"
+        :type="type"
+        :multiple="multiple"
+        :selectSelf="selectSelf"
+        @change="afterSelectUser"
+      />
+    </div>
+    <el-button :disabled="disabled" icon="Plus" circle size="large" @click="selectUserDialogVisible = true"> </el-button>
+    <div style="width: 100%; margin-top: 10px; text-align: left">
+      <org-item v-model:data="modelData" :disabled="disabled" />
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -45,35 +45,35 @@ const selectUserDialogVisible = ref(false);
 const emit = defineEmits(['update:orgList', 'update:modelValue']);
 
 const props = defineProps({
-	/** 已选中项（v-model 绑定） */
-	modelValue: {
-		type: Array as PropType<OrgItem[]>,
-		default: () => [],
-	},
-	/** 已选中项（v-model:orgList 绑定，兼容旧写法） */
-	orgList: {
-		type: Array as PropType<OrgItem[]>,
-		default: () => [],
-	},
-	/** 选择类型：user / dept / role / post / org */
-	type: {
-		type: String,
-	},
-	/** 是否多选 */
-	multiple: {
-		type: Boolean,
-		default: true,
-	},
-	/** 是否禁用 */
-	disabled: {
-		type: Boolean,
-		default: false,
-	},
-	/** 是否允许选择当前登录用户 */
-	selectSelf: {
-		type: Boolean,
-		default: true,
-	},
+  /** 已选中项（v-model 绑定） */
+  modelValue: {
+    type: Array as PropType<OrgItem[]>,
+    default: () => [],
+  },
+  /** 已选中项（v-model:orgList 绑定，兼容旧写法） */
+  orgList: {
+    type: Array as PropType<OrgItem[]>,
+    default: () => [],
+  },
+  /** 选择类型：user / dept / role / post / org */
+  type: {
+    type: String,
+  },
+  /** 是否多选 */
+  multiple: {
+    type: Boolean,
+    default: true,
+  },
+  /** 是否禁用 */
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  /** 是否允许选择当前登录用户 */
+  selectSelf: {
+    type: Boolean,
+    default: true,
+  },
 });
 
 const { modelValue, orgList } = toRefs(props);
@@ -83,17 +83,17 @@ const { modelValue, orgList } = toRefs(props);
  * 优先使用 modelValue，回退到 orgList（兼容两种 v-model 写法）
  */
 const modelData = computed({
-	get: () => (modelValue.value?.length ? modelValue.value : orgList.value || []),
-	set: (value: OrgItem[]) => {
-		emit('update:modelValue', value);
-		emit('update:orgList', value);
-	},
+  get: () => (modelValue.value?.length ? modelValue.value : orgList.value || []),
+  set: (value: OrgItem[]) => {
+    emit('update:modelValue', value);
+    emit('update:orgList', value);
+  },
 });
 
 /** 弹窗确认后更新选中数据 */
 const afterSelectUser = (data: OrgItem[]) => {
-	selectUserDialogVisible.value = false;
-	emit('update:modelValue', data);
-	emit('update:orgList', data);
+  selectUserDialogVisible.value = false;
+  emit('update:modelValue', data);
+  emit('update:orgList', data);
 };
 </script>
