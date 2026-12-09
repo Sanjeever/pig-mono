@@ -99,7 +99,7 @@ const getLocalIconfontNames = () => {
 
 			const svgEl = document.getElementById('local-icon');
 			if (svgEl?.dataset.iconName) {
-				iconfonts = (svgEl?.dataset.iconName as string).split(',');
+				iconfonts = svgEl.dataset.iconName.split(',');
 			}
 
 			if (iconfonts.length > 0) {

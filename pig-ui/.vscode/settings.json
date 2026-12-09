@@ -23,11 +23,7 @@
 	"[css]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
-	"eslint.options": {
-		"extensions": [".js", ".vue", ".ts", ".tsx"]
-	},
-	"eslint.validate": ["vue", "html", "javascript", "graphql", "javascriptreact", "json", "typescript", "typescriptreact", "vue-html"],
-	"eslint.format.enable": true,
+	"eslint.validate": ["vue"],
 	"editor.codeActionsOnSave": {
 		"source.fixAll.eslint": "explicit"
 	},

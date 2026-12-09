@@ -8,7 +8,9 @@
 	"scripts": {
 		"dev": "vite --force",
 		"build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vite build",
-		"lint:eslint": "eslint --fix --ext .js,.ts,.vue ./src",
+		"lint": "oxlint src",
+		"lint:fix": "oxlint --fix src",
+		"lint:vue": "eslint --ext .vue src",
 		"prettier": "prettier --write ."
 	},
 	"dependencies": {
@@ -58,6 +60,7 @@
 		"daisyui": "3.9.4",
 		"eslint": "8.34.0",
 		"eslint-plugin-vue": "9.9.0",
+		"oxlint": "1.97.0",
 		"pin-devtools": "0.1.1",
 		"pinia-plugin-persist": "1.0.0",
 		"esbuild": "0.28.2",
