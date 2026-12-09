@@ -47,6 +47,26 @@ jobs:
   build:
     name: 构建前端并验证单体应用
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: smoke-root
+          MYSQL_DATABASE: pig_mono
+          MYSQL_USER: pig
+          MYSQL_PASSWORD: smoke-pig
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping --host=127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=3s --health-retries=20
+      redis:
+        image: redis:7.4
+        ports:
+          - 6379/tcp
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s --health-timeout=3s --health-retries=10
     steps:
       - uses: actions/checkout@v5
 
@@ -82,3 +102,63 @@ jobs:
 
       - name: 测试并打包
         run: mvn -B -ntp -DskipTests=false clean verify
+
+      - name: 验证空库迁移与应用重启
+        timeout-minutes: 4
+        env:
+          MYSQL_CONTAINER_ID: ${{ job.services.mysql.id }}
+          SPRING_DATASOURCE_URL: jdbc:mysql://127.0.0.1:${{ job.services.mysql.ports['3306'] }}/pig_mono
+          SPRING_DATASOURCE_USERNAME: pig
+          SPRING_DATASOURCE_PASSWORD: smoke-pig
+          SPRING_DATA_REDIS_HOST: 127.0.0.1
+          SPRING_DATA_REDIS_PORT: ${{ job.services.redis.ports['6379'] }}
+          SPRING_DATA_REDIS_PASSWORD: ''
+          SPRING_FLYWAY_ENABLED: 'true'
+        run: |
+          start_application() {
+            java -jar pig-boot/target/pig-boot.jar --server.address=127.0.0.1 >"$RUNNER_TEMP/pig-boot.log" 2>&1 &
+            app_pid=$!
+            for attempt in {1..60}; do
+              if curl --fail --silent --max-time 1 http://127.0.0.1:9999/admin/ >/dev/null; then
+                return
+              fi
+              if ! kill -0 "$app_pid" 2>/dev/null; then
+                break
+              fi
+              sleep 1
+            done
+            cat "$RUNNER_TEMP/pig-boot.log"
+            return 1
+          }
+
+          stop_application() {
+            if [[ -n ${app_pid:-} ]]; then
+              kill "$app_pid" 2>/dev/null || true
+              wait "$app_pid" || true
+              app_pid=
+            fi
+          }
+
+          verify_migration() {
+            local result
+            result=$(docker exec -i --env "MYSQL_PWD=$SPRING_DATASOURCE_PASSWORD" "$MYSQL_CONTAINER_ID" \
+              mysql --user="$SPRING_DATASOURCE_USERNAME" --batch --skip-column-names pig_mono <<'SQL'
+          SELECT (SELECT COUNT(*) FROM flyway_schema_history WHERE version = '1' AND success = 1) = 1
+             AND EXISTS (SELECT 1 FROM sys_user WHERE username = 'admin')
+             AND EXISTS (SELECT 1 FROM sys_role_menu)
+             AND EXISTS (SELECT 1 FROM gen_template WHERE LOCATE('${moduleName}', template_code) > 0)
+             AND (SELECT COUNT(*) FROM qrtz_triggers) = 0;
+          SQL
+            )
+            if [[ "$result" != 1 ]]; then
+              echo '::error::V1 迁移记录或初始数据校验失败'
+              return 1
+            fi
+          }
+
+          trap stop_application EXIT
+          start_application
+          verify_migration
+          stop_application
+          start_application
+          verify_migration
