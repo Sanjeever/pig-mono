@@ -1,5 +1,6 @@
 package com.pig4cloud.pig.auth.mobile;
 
+import lombok.Getter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.Assert;
 
@@ -8,7 +9,8 @@ import java.time.Duration;
 import java.util.Set;
 
 @ConfigurationProperties("pig.mobile-auth")
-record MobileAuthProperties(URI h5Origin, String h5ClientSecret, String weixinClientSecret) {
+@Getter
+final class MobileAuthProperties {
 
     static final Duration ACCESS_LIFETIME = Duration.ofMinutes(30);
 
@@ -16,7 +18,13 @@ record MobileAuthProperties(URI h5Origin, String h5ClientSecret, String weixinCl
 
     static final String H5_CALLBACK = "/mobile-auth/h5/callback";
 
-    MobileAuthProperties {
+    private final URI h5Origin;
+
+    private final String h5ClientSecret;
+
+    private final String weixinClientSecret;
+
+    MobileAuthProperties(URI h5Origin, String h5ClientSecret, String weixinClientSecret) {
         Assert.notNull(h5Origin, "pig.mobile-auth.h5-origin is required");
         Assert.hasText(h5Origin.getHost(), "pig.mobile-auth.h5-origin must include a host");
         Assert.isTrue(
@@ -33,6 +41,9 @@ record MobileAuthProperties(URI h5Origin, String h5ClientSecret, String weixinCl
                 weixinClientSecret != null && weixinClientSecret.matches("[A-Za-z0-9_-]{32,}")
                         && !weixinClientSecret.equals(h5ClientSecret),
                 "pig.mobile-auth.weixin-client-secret must be a distinct secret of at least 32 base64url characters");
+        this.h5Origin = h5Origin;
+        this.h5ClientSecret = h5ClientSecret;
+        this.weixinClientSecret = weixinClientSecret;
     }
 
     String callback(String contextPath) {

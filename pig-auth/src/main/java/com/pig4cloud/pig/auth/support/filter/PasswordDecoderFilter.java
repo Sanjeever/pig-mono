@@ -119,9 +119,9 @@ public class PasswordDecoderFilter extends OncePerRequestFilter {
      * @throws IllegalArgumentException 当配置的密钥长度不符合所选算法要求
      */
     String decryptPassword(String password) {
-        AuthSecurityConfigProperties.EncodeType encodeType = authSecurityConfigProperties.getEncodeType();
+        EncodeType encodeType = authSecurityConfigProperties.getEncodeType();
         if (encodeType == null) {
-            encodeType = AuthSecurityConfigProperties.EncodeType.AES;
+            encodeType = EncodeType.AES;
         }
         return switch (encodeType) {
             case AES -> decryptByAes(password);

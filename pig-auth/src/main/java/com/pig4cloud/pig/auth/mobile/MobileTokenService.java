@@ -29,7 +29,6 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.context.AuthorizationServerContext;
 import org.springframework.security.oauth2.server.authorization.context.AuthorizationServerContextHolder;
-import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
 import org.springframework.stereotype.Service;
@@ -55,21 +54,7 @@ class MobileTokenService {
 
     private final OAuth2ResourceOwnerSmsAuthenticationProvider weixin;
 
-    private final AuthorizationServerContext authorizationContext = new AuthorizationServerContext() {
-        private final AuthorizationServerSettings settings = AuthorizationServerSettings.builder()
-            .issuer(SecurityConstants.PIG_LICENSE)
-            .build();
-
-        @Override
-        public String getIssuer() {
-            return settings.getIssuer();
-        }
-
-        @Override
-        public AuthorizationServerSettings getAuthorizationServerSettings() {
-            return settings;
-        }
-    };
+    private final AuthorizationServerContext authorizationContext = new MobileAuthorizationServerContext();
 
     MobileTokenService(MobileAuthProperties properties, RegisteredClientRepository registeredClients,
             OAuth2AuthorizationService authorizations, OAuth2TokenGenerator<? extends OAuth2Token> generator,
@@ -128,7 +113,7 @@ class MobileTokenService {
 
     private OAuth2ClientAuthenticationToken authenticateClient(boolean miniProgram, Map<String, Object> parameters) {
         String id = miniProgram ? SecurityConstants.MOBILE_WEIXIN_CLIENT : SecurityConstants.MOBILE_H5_CLIENT;
-        String secret = miniProgram ? properties.weixinClientSecret() : properties.h5ClientSecret();
+        String secret = miniProgram ? properties.getWeixinClientSecret() : properties.getH5ClientSecret();
         return (OAuth2ClientAuthenticationToken) clients.authenticate(new OAuth2ClientAuthenticationToken(id,
                 ClientAuthenticationMethod.CLIENT_SECRET_BASIC, secret, parameters));
     }

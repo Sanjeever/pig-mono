@@ -26,7 +26,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import java.io.Serializable;
 import java.net.URI;
 import java.time.Duration;
 import java.time.Instant;
@@ -56,19 +55,19 @@ class MobileAuthController {
 
     @GetMapping("/h5/login")
     ResponseEntity<Void> loginH5(HttpServletRequest request) {
-        LoginAttempt attempt = new LoginAttempt(MobileSessions.randomValue(), MobileSessions.randomValue(),
+        MobileLoginAttempt attempt = new MobileLoginAttempt(MobileSessions.randomValue(), MobileSessions.randomValue(),
                 Instant.now().plusSeconds(300));
         request.getSession().setAttribute(LOGIN, attempt);
         String challenge = Base64.getUrlEncoder()
             .withoutPadding()
-            .encodeToString(DigestUtil.sha256(attempt.verifier()));
-        URI authorize = UriComponentsBuilder.fromUri(properties.h5Origin())
+            .encodeToString(DigestUtil.sha256(attempt.getVerifier()));
+        URI authorize = UriComponentsBuilder.fromUri(properties.getH5Origin())
             .path(request.getContextPath() + "/oauth2/authorize")
             .queryParam(OAuth2ParameterNames.RESPONSE_TYPE, "code")
             .queryParam(OAuth2ParameterNames.CLIENT_ID, SecurityConstants.MOBILE_H5_CLIENT)
             .queryParam(OAuth2ParameterNames.SCOPE, "server")
             .queryParam(OAuth2ParameterNames.REDIRECT_URI, properties.callback(request.getContextPath()))
-            .queryParam(OAuth2ParameterNames.STATE, attempt.state())
+            .queryParam(OAuth2ParameterNames.STATE, attempt.getState())
             .queryParam(PkceParameterNames.CODE_CHALLENGE, challenge)
             .queryParam(PkceParameterNames.CODE_CHALLENGE_METHOD, "S256")
             .build()
@@ -80,13 +79,13 @@ class MobileAuthController {
     @GetMapping("/h5/callback")
     ResponseEntity<Void> callback(@RequestParam(required = false) String code,
             @RequestParam(required = false) String state, HttpServletRequest request) {
-        LoginAttempt attempt = consumeAttempt(request.getSession(false), state);
+        MobileLoginAttempt attempt = consumeAttempt(request.getSession(false), state);
         if (attempt == null || !validCredential(code)) {
             return redirect(URI.create(H5_HOME + "?login=failed")).build();
         }
         String id;
         try {
-            id = sessions.startH5(code, attempt.verifier(), properties.callback(request.getContextPath()));
+            id = sessions.startH5(code, attempt.getVerifier(), properties.callback(request.getContextPath()));
         }
         catch (OAuth2AuthenticationException exception) {
             return redirect(URI.create(H5_HOME + "?login=failed")).build();
@@ -112,12 +111,12 @@ class MobileAuthController {
     }
 
     @PostMapping("/weixin/login")
-    ResponseEntity<R<MobileSessions.MiniTokens>> loginWeixin(@RequestBody WeixinLogin body) {
-        if (!validCredential(body.code())) {
+    ResponseEntity<R<MiniTokens>> loginWeixin(@RequestBody WeixinLogin body) {
+        if (!validCredential(body.getCode())) {
             return failure(HttpStatus.BAD_REQUEST, "微信手机号凭证无效，请重新授权");
         }
         try {
-            return success(sessions.startMini(body.code()));
+            return success(sessions.startMini(body.getCode()));
         }
         catch (OAuth2AuthenticationException exception) {
             return switch (exception.getError().getErrorCode()) {
@@ -131,27 +130,28 @@ class MobileAuthController {
     }
 
     @PostMapping("/weixin/refresh")
-    ResponseEntity<R<MobileSessions.MiniTokens>> refreshWeixin(@RequestBody WeixinSession body) {
-        MobileSessions.MiniTokens tokens = sessions.refreshMini(body.refreshToken());
+    ResponseEntity<R<MiniTokens>> refreshWeixin(@RequestBody WeixinSession body) {
+        MiniTokens tokens = sessions.refreshMini(body.getRefreshToken());
         return tokens == null ? failure(HttpStatus.UNAUTHORIZED, "登录已过期，请重新登录") : success(tokens);
     }
 
     @PostMapping("/weixin/logout")
     ResponseEntity<R<Boolean>> logoutWeixin(@RequestBody WeixinSession body) {
-        sessions.endMini(body.refreshToken());
+        sessions.endMini(body.getRefreshToken());
         return success(true);
     }
 
-    private static LoginAttempt consumeAttempt(HttpSession session, String state) {
+    private static MobileLoginAttempt consumeAttempt(HttpSession session, String state) {
         if (session == null || !StringUtils.hasText(state)) {
             return null;
         }
         synchronized (session) {
-            if (!(session.getAttribute(LOGIN) instanceof LoginAttempt attempt) || !attempt.state().equals(state)) {
+            if (!(session.getAttribute(LOGIN) instanceof MobileLoginAttempt attempt)
+                    || !attempt.getState().equals(state)) {
                 return null;
             }
             session.removeAttribute(LOGIN);
-            return attempt.expiresAt().isAfter(Instant.now()) ? attempt : null;
+            return attempt.getExpiresAt().isAfter(Instant.now()) ? attempt : null;
         }
     }
 
@@ -190,15 +190,6 @@ class MobileAuthController {
 
     private static <T> ResponseEntity<R<T>> failure(HttpStatus status, String message) {
         return ResponseEntity.status(status).cacheControl(CacheControl.noStore()).body(R.failed(message));
-    }
-
-    record WeixinLogin(String code) {
-    }
-
-    record WeixinSession(String refreshToken) {
-    }
-
-    private record LoginAttempt(String state, String verifier, Instant expiresAt) implements Serializable {
     }
 
 }

@@ -40,7 +40,7 @@ class MobileH5SessionTokenResolver implements BearerTokenResolver {
         }
         boolean read = "GET".equals(request.getMethod()) || "HEAD".equals(request.getMethod());
         String origin = request.getHeader(HttpHeaders.ORIGIN);
-        return (read && origin == null) || properties.h5Origin().toString().equals(origin);
+        return (read && origin == null) || properties.getH5Origin().toString().equals(origin);
     }
 
     static String sessionId(HttpServletRequest request) {

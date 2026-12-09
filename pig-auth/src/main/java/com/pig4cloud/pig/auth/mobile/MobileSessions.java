@@ -48,7 +48,7 @@ class MobileSessions {
     }
 
     String startH5(String code, String verifier, String redirectUri) {
-        return create(false, tokens.exchangeH5(code, verifier, redirectUri)).id();
+        return create(false, tokens.exchangeH5(code, verifier, redirectUri)).getId();
     }
 
     MiniTokens startMini(String code) {
@@ -56,26 +56,26 @@ class MobileSessions {
     }
 
     String resolveH5(String id) {
-        Session session = read(id, false);
+        MobileSession session = read(id, false);
         if (session == null) {
             return null;
         }
-        if (session.accessExpiresAt() > Instant.now().getEpochSecond()) {
-            return session.accessToken();
+        if (session.getAccessExpiresAt() > Instant.now().getEpochSecond()) {
+            return session.getAccessToken();
         }
-        Session updated = rotate(session);
+        MobileSession updated = rotate(session);
         if (updated == null) {
             updated = read(id, false);
         }
-        return updated == null ? null : updated.accessToken();
+        return updated == null ? null : updated.getAccessToken();
     }
 
     MiniTokens refreshMini(String credential) {
-        Session session = read(miniSessionId(credential), true);
+        MobileSession session = read(miniSessionId(credential), true);
         if (session == null || !session.miniCredential().equals(credential)) {
             return null;
         }
-        Session updated = rotate(session);
+        MobileSession updated = rotate(session);
         return updated == null ? null : updated.miniTokens();
     }
 
@@ -94,27 +94,27 @@ class MobileSessions {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
-    private Session create(boolean miniProgram, OAuth2AccessTokenAuthenticationToken token) {
-        Session session = sessionFrom(randomValue(), miniProgram,
+    private MobileSession create(boolean miniProgram, OAuth2AccessTokenAuthenticationToken token) {
+        MobileSession session = sessionFrom(randomValue(), miniProgram,
                 Instant.now().plus(MobileAuthProperties.SESSION_LIFETIME).getEpochSecond(), token);
         try {
-            redis.opsForValue().set(key(session.id()), encode(session), MobileAuthProperties.SESSION_LIFETIME);
+            redis.opsForValue().set(key(session.getId()), encode(session), MobileAuthProperties.SESSION_LIFETIME);
         }
         catch (RuntimeException exception) {
-            tokens.revoke(session.refreshToken());
+            tokens.revoke(session.getRefreshToken());
             throw exception;
         }
         return session;
     }
 
-    private Session rotate(Session previous) {
-        long remaining = previous.expiresAt() - Instant.now().getEpochSecond();
+    private MobileSession rotate(MobileSession previous) {
+        long remaining = previous.getExpiresAt() - Instant.now().getEpochSecond();
         if (remaining <= 0) {
             return null;
         }
         OAuth2AccessTokenAuthenticationToken token;
         try {
-            token = tokens.refresh(previous.miniProgram(), previous.refreshToken(), Duration.ofSeconds(remaining));
+            token = tokens.refresh(previous.isMiniProgram(), previous.getRefreshToken(), Duration.ofSeconds(remaining));
         }
         catch (OAuth2AuthenticationException exception) {
             if (OAuth2ErrorCodes.INVALID_GRANT.equals(exception.getError().getErrorCode())) {
@@ -123,27 +123,27 @@ class MobileSessions {
             }
             throw exception;
         }
-        Session next = sessionFrom(previous.id(), previous.miniProgram(), previous.expiresAt(), token);
+        MobileSession next = sessionFrom(previous.getId(), previous.isMiniProgram(), previous.getExpiresAt(), token);
         if (!replace(previous, next)) {
-            tokens.revoke(next.refreshToken());
+            tokens.revoke(next.getRefreshToken());
             return null;
         }
-        tokens.revoke(previous.refreshToken());
+        tokens.revoke(previous.getRefreshToken());
         return next;
     }
 
     private void end(String id, boolean miniProgram) {
-        Session session = read(id, miniProgram);
+        MobileSession session = read(id, miniProgram);
         while (session != null) {
             if (replace(session, null)) {
-                tokens.revoke(session.refreshToken());
+                tokens.revoke(session.getRefreshToken());
                 return;
             }
             session = read(id, miniProgram);
         }
     }
 
-    private Session read(String id, boolean miniProgram) {
+    private MobileSession read(String id, boolean miniProgram) {
         if (id == null || !SESSION_ID.matcher(id).matches()) {
             return null;
         }
@@ -152,8 +152,8 @@ class MobileSessions {
             return null;
         }
         try {
-            Session session = json.readValue(value, Session.class);
-            return session.miniProgram() == miniProgram && session.expiresAt() > Instant.now().getEpochSecond()
+            MobileSession session = json.readValue(value, MobileSession.class);
+            return session.isMiniProgram() == miniProgram && session.getExpiresAt() > Instant.now().getEpochSecond()
                     ? session : null;
         }
         catch (JsonProcessingException exception) {
@@ -161,13 +161,13 @@ class MobileSessions {
         }
     }
 
-    private boolean replace(Session previous, Session next) {
+    private boolean replace(MobileSession previous, MobileSession next) {
         return Long.valueOf(1)
-            .equals(redis.execute(REPLACE, List.of(key(previous.id())), previous.refreshToken(),
+            .equals(redis.execute(REPLACE, List.of(key(previous.getId())), previous.getRefreshToken(),
                     next == null ? "" : encode(next)));
     }
 
-    private String encode(Session session) {
+    private String encode(MobileSession session) {
         try {
             return json.writeValueAsString(session);
         }
@@ -176,9 +176,9 @@ class MobileSessions {
         }
     }
 
-    private static Session sessionFrom(String id, boolean miniProgram, long expiresAt,
+    private static MobileSession sessionFrom(String id, boolean miniProgram, long expiresAt,
             OAuth2AccessTokenAuthenticationToken token) {
-        return new Session(id, miniProgram, token.getAccessToken().getTokenValue(),
+        return new MobileSession(id, miniProgram, token.getAccessToken().getTokenValue(),
                 token.getRefreshToken().getTokenValue(), token.getAccessToken().getExpiresAt().getEpochSecond(),
                 expiresAt);
     }
@@ -190,22 +190,6 @@ class MobileSessions {
     private static String miniSessionId(String credential) {
         return credential != null && credential.length() > 44 && credential.charAt(43) == '.'
                 ? credential.substring(0, 43) : null;
-    }
-
-    private record Session(String id, boolean miniProgram, String accessToken, String refreshToken,
-            long accessExpiresAt, long expiresAt) {
-
-        String miniCredential() {
-            return id + "." + refreshToken;
-        }
-
-        MiniTokens miniTokens() {
-            return new MiniTokens(accessToken, miniCredential());
-        }
-
-    }
-
-    record MiniTokens(String accessToken, String refreshToken) {
     }
 
 }

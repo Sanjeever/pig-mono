@@ -9,6 +9,7 @@ import com.pig4cloud.pig.common.security.service.PigDefaultUserDetailsServiceImp
 import com.pig4cloud.pig.common.security.service.PigMobileUserDetailServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 import org.springframework.context.support.StaticMessageSource;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.User;
@@ -20,7 +21,9 @@ import org.springframework.security.oauth2.server.authorization.InMemoryOAuth2Au
 import org.springframework.security.oauth2.server.authorization.OAuth2Authorization;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationCode;
 import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
+import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AccessTokenAuthenticationToken;
 import org.springframework.security.oauth2.server.authorization.client.InMemoryRegisteredClientRepository;
+import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
 import org.springframework.security.oauth2.server.authorization.token.DelegatingOAuth2TokenGenerator;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2RefreshTokenGenerator;
 
@@ -54,7 +57,7 @@ class MobileTokenServiceTests {
 
     @BeforeEach
     void createTokenService() {
-        try (var spring = mockStatic(SpringUtil.class)) {
+        try (MockedStatic<SpringUtil> spring = mockStatic(SpringUtil.class)) {
             spring.when(() -> SpringUtil.getBean("securityMessageSource")).thenReturn(new StaticMessageSource());
             tokens = new MobileTokenService(properties,
                     new InMemoryRegisteredClientRepository(configuration.mobileH5Client(properties, "/admin"),
@@ -67,11 +70,11 @@ class MobileTokenServiceTests {
 
     @Test
     void h5CodeRequiresItsOwnPkceVerifier() {
-        var client = configuration.mobileH5Client(properties, "/admin");
+        RegisteredClient client = configuration.mobileH5Client(properties, "/admin");
         String verifier = MobileSessions.randomValue();
         String challenge = Base64.getUrlEncoder().withoutPadding().encodeToString(DigestUtil.sha256(verifier));
         String redirect = properties.callback("/admin");
-        var request = OAuth2AuthorizationRequest.authorizationCode()
+        OAuth2AuthorizationRequest request = OAuth2AuthorizationRequest.authorizationCode()
             .authorizationUri("https://mobile.example.test/authorize")
             .clientId(client.getClientId())
             .scopes(Set.of("server"))
@@ -79,8 +82,10 @@ class MobileTokenServiceTests {
             .additionalParameters(Map.of(PkceParameterNames.CODE_CHALLENGE, challenge,
                     PkceParameterNames.CODE_CHALLENGE_METHOD, "S256"))
             .build();
-        var user = UsernamePasswordAuthenticationToken.authenticated("alice", null, Set.of());
-        var code = new OAuth2AuthorizationCode("authorization-code", Instant.now(), Instant.now().plusSeconds(300));
+        UsernamePasswordAuthenticationToken user = UsernamePasswordAuthenticationToken.authenticated("alice", null,
+                Set.of());
+        OAuth2AuthorizationCode code = new OAuth2AuthorizationCode("authorization-code", Instant.now(),
+                Instant.now().plusSeconds(300));
         authorizations.save(OAuth2Authorization.withRegisteredClient(client)
             .principalName(user.getName())
             .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
@@ -92,7 +97,7 @@ class MobileTokenServiceTests {
 
         assertThatThrownBy(() -> tokens.exchangeH5(code.getTokenValue(), MobileSessions.randomValue(), redirect))
             .isInstanceOf(OAuth2AuthenticationException.class);
-        var result = tokens.exchangeH5(code.getTokenValue(), verifier, redirect);
+        OAuth2AccessTokenAuthenticationToken result = tokens.exchangeH5(code.getTokenValue(), verifier, redirect);
         assertThat(result.getRefreshToken()).isNotNull();
         assertThat(authorizations.findByToken(result.getAccessToken().getTokenValue(), OAuth2TokenType.ACCESS_TOKEN)
             .getPrincipalName()).isEqualTo("alice");
@@ -102,8 +107,9 @@ class MobileTokenServiceTests {
     void weixinRefreshRotatesTheCredentialAndHonorsTheRemainingSessionTime() {
         when(weixinUsers.loadUserByUsername("MINI@phone-code"))
             .thenReturn(User.withUsername("alice").password("unused").roles("USER").build());
-        var initial = tokens.loginWeixin("phone-code");
-        var renewed = tokens.refresh(true, initial.getRefreshToken().getTokenValue(), Duration.ofMinutes(10));
+        OAuth2AccessTokenAuthenticationToken initial = tokens.loginWeixin("phone-code");
+        OAuth2AccessTokenAuthenticationToken renewed = tokens.refresh(true, initial.getRefreshToken().getTokenValue(),
+                Duration.ofMinutes(10));
 
         assertThat(renewed.getRefreshToken()).isNotEqualTo(initial.getRefreshToken());
         assertThat(Duration.between(renewed.getAccessToken().getIssuedAt(), renewed.getAccessToken().getExpiresAt()))
@@ -118,7 +124,8 @@ class MobileTokenServiceTests {
     void weixinClientLooksUpExistingUsersThroughPhoneAuthorization() {
         SocialUserLookup lookup = mock(SocialUserLookup.class);
         when(lookup.getExistingMiniAppUser("phone-code")).thenThrow(new IllegalStateException("lookup reached"));
-        var users = configuration.mobileWeixinUsers(mock(PigDefaultUserDetailsServiceImpl.class), lookup);
+        PigMobileUserDetailServiceImpl users = configuration
+            .mobileWeixinUsers(mock(PigDefaultUserDetailsServiceImpl.class), lookup);
 
         assertThat(users.support(SecurityConstants.MOBILE_WEIXIN_CLIENT, SecurityConstants.GRANT_MOBILE)).isTrue();
         assertThatThrownBy(() -> users.loadUserByUsername("MINI@phone-code")).hasMessage("lookup reached");
