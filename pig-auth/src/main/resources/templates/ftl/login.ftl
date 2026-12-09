@@ -18,18 +18,22 @@
         <div class="space-y-6">
 
             <div class="">
+                <label class="sr-only" for="login-username">账号</label>
                 <input class="w-full text-sm px-4 py-3 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:border-purple-400 dark:focus:border-purple-500 dark:text-gray-300 transition-colors"
-                       type="text" placeholder="账号" name="username" required>
+                       id="login-username" type="text" placeholder="账号" name="username" autocomplete="username"
+                       autocapitalize="none" autocorrect="off" spellcheck="false" required>
             </div>
 
             <div class="relative">
-                <input placeholder="密码" type="password" name="password" required
+                <label class="sr-only" for="login-password">密码</label>
+                <input id="login-password" placeholder="密码" type="password" name="password" autocomplete="current-password" required
                        class="w-full text-sm px-4 py-3 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:border-purple-400 dark:focus:border-purple-500 dark:text-gray-300 transition-colors">
             </div>
 
             <div id="captcha-container" class="space-y-3 <#if !(showCaptcha?? && showCaptcha)>hidden</#if>">
                 <input id="random-str" type="hidden" name="randomStr">
                 <div class="flex items-start gap-3">
+                    <label class="sr-only" for="captcha-code">图形验证码</label>
                     <input id="captcha-code" type="text" name="code" maxlength="6" inputmode="numeric" pattern="[0-9]{1,6}" autocomplete="off" placeholder="图形验证码"
                            class="flex-1 h-[50px] text-sm px-4 py-3 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:border-purple-400 dark:focus:border-purple-500 dark:text-gray-300 transition-colors"
                            <#if showCaptcha?? && showCaptcha>required</#if>>
