@@ -11,6 +11,39 @@ permissions:
   contents: read
 
 jobs:
+  mobile:
+    name: 检查并构建移动端
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pig-uniapp
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: pig-uniapp/package.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: pig-uniapp/pnpm-lock.yaml
+
+      - name: 安装移动端依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 检查移动端代码、格式与类型
+        run: |
+          pnpm lint
+          pnpm fmt:check
+          pnpm type-check
+
+      - name: 构建 H5 和微信小程序
+        run: |
+          pnpm build:h5
+          pnpm build:mp
+
   build:
     name: 构建前端并验证单体应用
     runs-on: ubuntu-latest
