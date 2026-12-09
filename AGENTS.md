@@ -26,6 +26,7 @@ Java 源码每级缩进使用四个空格。`mvn spring-javaformat:apply` 会格
 - 禁止声明嵌套类型，包括静态成员类、内部类、局部类、匿名类、嵌套接口、枚举和注解。将类型定义移到同包独立文件，优先使用包级可见性。可引用第三方库的嵌套类型。
 - 禁止使用 `var` 声明局部变量、资源或 Lambda 参数。需要声明类型时写出具体类型。普通 Lambda 参数可沿用类型推断。
 - Checkstyle 覆盖手写生产和测试 Java 源码。根目录运行 `mvn -B -ntp validate` 即可检查，CI 的 Maven 构建会自动执行。
+- MyBatis 自定义 SQL 写在同模块的 `src/main/resources/mapper/` 下，XML 文件与 Mapper 接口同名。XML 的 `namespace` 填接口全限定名，语句 `id` 与方法名一致。Java 接口保留方法签名及 `@Mapper`、`@Param` 等声明。禁止使用 `@Select`、`@Insert`、`@Update`、`@Delete` 及其 `Provider` 变体或 `@SelectKey` 承载 SQL。字段名和别名使用小写 `snake_case`。
 
 ## 前端开发约定
 

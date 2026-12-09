@@ -203,6 +203,21 @@
                                     <property name="query" value="//TYPE/IDENT[@text='var']"/>
                                     <message key="matchxpath.match" value="禁止使用 var，请显式声明变量类型。"/>
                                 </module>
+                                <module name="MatchXpath">
+                                    <property name="id" value="mybatisSqlInXml"/>
+                                    <property name="query"
+                                              value="let $names := //IDENT[@text='Select' or @text='Insert' or @text='Update' or @text='Delete'
+                                                         or @text='SelectProvider' or @text='InsertProvider' or @text='UpdateProvider'
+                                                         or @text='DeleteProvider' or @text='SelectKey'],
+                                                     $package := //DOT[IDENT[@text='annotations']]
+                                                         [DOT[IDENT[@text='ibatis']][DOT[IDENT[1][@text='org']][IDENT[2][@text='apache']]]],
+                                                     $qualified := $package/parent::DOT intersect $names/parent::DOT,
+                                                     $simple := $names[//IMPORT/DOT[STAR][DOT intersect $package]]
+                                                     return ($qualified | $qualified/parent::DOT[IDENT[@text='List'] or STAR])
+                                                         /parent::*[self::IMPORT or self::STATIC_IMPORT or self::ANNOTATION]
+                                                         | ($simple | $simple/parent::DOT[IDENT[2][@text='List']])/parent::ANNOTATION"/>
+                                    <message key="matchxpath.match" value="MyBatis 自定义 SQL 必须写在对应的 Mapper XML 中。"/>
+                                </module>
                             </module>
                         </module>
                     </checkstyleRules>
