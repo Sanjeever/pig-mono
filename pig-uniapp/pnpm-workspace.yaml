@@ -1,6 +1,7 @@
 overrides:
   unconfig: 7.3.2
 allowBuilds:
+  '@parcel/watcher': false
   '@uni-helper/unocss-preset-uni': false
   core-js: false
   core-js-pure: false
