@@ -33,7 +33,7 @@ public class SiteConfigDTO {
 	@Schema(description = "Clarity 统计ID")
 	private String clarityId;
 
-	@Schema(description = "验证码类型：clickWord=点按，blockPuzzle=滑动，math=图形，none=关闭")
+	@Schema(description = "验证码类型：math=数学验证码，none=关闭")
 	private String captchaType;
 
 	@Schema(description = "保存验证码配置时指定网站密码登录客户端 ID，不持久化为站点参数")

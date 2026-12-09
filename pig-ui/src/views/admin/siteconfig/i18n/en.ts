@@ -50,10 +50,7 @@ export default {
 		accountPasswordDesc: 'Always enabled as the fallback login method',
 		captchaMode: 'Captcha Mode',
 		captchaModeDesc: 'Verify human identity during login and registration',
-		captchaModeTip:
-			'Controls whether the captcha component is shown on the frontend. Switching will automatically sync the captcha config (captchaFlag) for the password login client',
-		clickWord: 'Click Word',
-		blockPuzzle: 'Slider Puzzle',
+		captchaModeTip: 'Saving also updates the CAPTCHA setting for the password login client.',
 		math: 'Math',
 		captchaOff: 'Off',
 		forceResetPwd: 'Force Periodic Reset',
@@ -127,10 +124,7 @@ export default {
 		save: 'Save Config',
 
 		// Messages
-		clientNotFound: 'Client data not found, please refresh and try again',
-		captchaSynced: 'Client captcha config synced',
 		syncFailedPermission: 'Sync failed: client edit permission required',
-		syncFailed: 'Sync failed',
 		saveSuccess: 'Saved successfully',
 		saveFailed: 'Save failed',
 	},

@@ -1,8 +1,19 @@
 <template>
 	<el-dialog v-model="visible" width="360px" :title="t('verify.complete')" append-to-body destroy-on-close>
 		<div class="flex gap-3">
-			<el-input v-model="code" maxlength="4" :placeholder="placeholder" clearable autocomplete="off" @keyup.enter="handleConfirm" />
-			<img :src="imgSrc" class="w-[120px] h-11 rounded-md cursor-pointer object-cover" alt="验证码" @click="refresh" />
+			<el-input
+				v-model="code"
+				maxlength="4"
+				inputmode="numeric"
+				:aria-label="t('verify.answer')"
+				:placeholder="placeholder"
+				clearable
+				autocomplete="off"
+				@keyup.enter="handleConfirm"
+			/>
+			<button type="button" class="shrink-0" :aria-label="t('verify.refresh')" @click="refresh">
+				<img :src="imgSrc" class="w-[120px] h-11 rounded-md object-cover" :alt="t('verify.challenge')" />
+			</button>
 		</div>
 		<template #footer>
 			<el-button native-type="button" @click="close">{{ t('common.cancelButtonText') }}</el-button>

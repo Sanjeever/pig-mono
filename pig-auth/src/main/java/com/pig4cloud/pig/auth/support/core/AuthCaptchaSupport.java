@@ -9,7 +9,6 @@ import com.pig4cloud.pig.common.core.constant.enums.CaptchaFlagTypeEnum;
 import com.pig4cloud.pig.common.core.constant.enums.LoginTypeEnum;
 import com.pig4cloud.pig.common.core.exception.ValidateCodeException;
 import com.pig4cloud.pig.common.core.util.MsgUtils;
-import com.pig4cloud.pig.common.security.captcha.CaptchaResult;
 import com.pig4cloud.pig.common.security.captcha.CaptchaValidator;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -87,16 +86,8 @@ public class AuthCaptchaSupport {
 
 		String randomStr = request.getParameter("randomStr");
 
-		boolean isBehavior = StrUtil.equalsAnyIgnoreCase(randomStr, CommonConstants.IMAGE_CODE_BLOCK_PUZZLE,
-				CommonConstants.IMAGE_CODE_CLICK_WORD);
-		String captchaType = isBehavior ? randomStr : CommonConstants.IMAGE_CODE_MATH;
-		String captchaVerification = isBehavior ? code
-				: randomStr + CommonConstants.CAPTCHA_VERIFICATION_SEPARATOR + code;
-
-		CaptchaResult result = captchaValidator.validate(captchaType, captchaVerification);
-		if (!result.isOk()) {
-			String errorCode = isBehavior ? AuthErrorCodes.AUTH_CAPTCHA_EMPTY : AuthErrorCodes.AUTH_CAPTCHA_INVALID;
-			throw new ValidateCodeException(MsgUtils.getMessage(errorCode));
+		if (!captchaValidator.validateMath(randomStr, code).isOk()) {
+			throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_INVALID));
 		}
 	}
 

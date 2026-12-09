@@ -71,7 +71,7 @@ class SysUserSmsCodeTests {
 		SysUserServiceImpl service = org.mockito.Mockito.mock(SysUserServiceImpl.class,
 				org.mockito.Mockito.withSettings().defaultAnswer(org.mockito.Mockito.CALLS_REAL_METHODS));
 		org.springframework.test.util.ReflectionTestUtils.setField(service, "captchaValidator",
-				new CaptchaValidator(null, redis));
+				new CaptchaValidator(redis));
 		return service;
 	}
 

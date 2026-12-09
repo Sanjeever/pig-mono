@@ -60,12 +60,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-jackson2</artifactId>
         </dependency>
-        <!-- 滑块验证码依赖 -->
-        <dependency>
-            <groupId>com.anji-plus</groupId>
-            <artifactId>captcha</artifactId>
-            <optional>true</optional>
-        </dependency>
         <!--aop-->
         <dependency>
             <groupId>org.aspectj</groupId>

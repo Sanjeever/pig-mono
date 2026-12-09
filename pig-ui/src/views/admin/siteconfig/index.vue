@@ -1,10 +1,8 @@
 <script setup lang="ts" name="siteconfig">
-import { watchIgnorable } from '@vueuse/core';
 import type { ComponentPublicInstance } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { getSiteConfig, refreshSiteConfig, updateSiteConfig } from '/@/api/admin/system';
 import type { SectionId, SectionMeta, SettingRowMeta, SiteConfigForm, Snapshot } from '/@/api/admin/system';
-import { getObj, putObj as putClientObj } from '/@/api/admin/client';
 import { getObjDetails, getValue, putObj } from '/@/api/admin/param';
 import { useMessage, useMessageBox } from '/@/hooks/message';
 import { CaptchaType, PasswordRule } from '/@/stores/siteConfig';
@@ -29,7 +27,7 @@ const passwordRuleOptions = computed(() => getPasswordRuleOptions(t));
 
 const form = reactive<SiteConfigForm>({
 	clarityId: '',
-	captchaType: CaptchaType.ClickWord,
+	captchaType: CaptchaType.Math,
 	passwordRule: PasswordRule.LetterNumber,
 	forceResetPwd: false,
 	passwordExpireDays: 90,
@@ -50,8 +48,6 @@ const form = reactive<SiteConfigForm>({
 });
 
 const captchaOptions = computed(() => [
-	{ label: t('siteconfig.clickWord'), value: CaptchaType.ClickWord },
-	{ label: t('siteconfig.blockPuzzle'), value: CaptchaType.BlockPuzzle },
 	{ label: t('siteconfig.math'), value: CaptchaType.Math },
 	{ label: t('siteconfig.captchaOff'), value: CaptchaType.None },
 ]);
@@ -305,30 +301,6 @@ const scrollToSection = async (id: SectionId) => {
 	el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-// ignoreUpdates 包裹的赋值不会触发对应的 watcher，用于回滚和初始加载时抑制同步副作用
-const { ignoreUpdates: ignoreCaptchaType } = watchIgnorable(
-	() => form.captchaType,
-	async (nv, ov) => {
-		try {
-			const { data } = await getObj(defaultClientId);
-			if (!data) {
-				ignoreCaptchaType(() => {
-					form.captchaType = ov;
-				});
-				message.error(t('siteconfig.clientNotFound'));
-				return;
-			}
-			await putClientObj({ ...data, captchaFlag: nv === CaptchaType.None ? '0' : '1' });
-			message.success(t('siteconfig.captchaSynced'));
-		} catch (err: any) {
-			ignoreCaptchaType(() => {
-				form.captchaType = ov;
-			});
-			message.error(err?.msg || t('siteconfig.syncFailed'));
-		}
-	}
-);
-
 const loadConfig = async () => {
 	loading.value = true;
 	try {
@@ -337,8 +309,7 @@ const loadConfig = async () => {
 			getValue('PASSWORD_EXPIRE_DAYS'),
 			getValue('LOGIN_ERROR_TIMES'),
 		]);
-		// 初始加载时抑制 captchaType watcher，避免触发客户端同步副作用
-		ignoreCaptchaType(() => Object.assign(form, siteData));
+		Object.assign(form, siteData);
 		form.passwordExpireDays = parseInt(expireDays) || 90;
 		const parsedLoginErrorTimes = parseInt(loginErrorTimes);
 		form.loginFailureLock = parsedLoginErrorTimes > 0;
@@ -382,7 +353,7 @@ const handleSave = async () => {
 		await updateSiteConfig({
 			...siteConfig,
 			forceResetPwd,
-			captchaClientId: (import.meta.env.VITE_OAUTH2_PASSWORD_CLIENT as string)?.split(':')[0],
+			captchaClientId: defaultClientId,
 		});
 		if (forceResetPwd) await putObj({ ...passwordParam, publicValue: String(passwordExpireDays) });
 		await putObj({ ...loginErrorTimesParam, publicValue: loginFailureLock ? String(loginErrorTimes) : '0' });

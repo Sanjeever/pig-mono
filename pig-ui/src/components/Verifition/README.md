@@ -14,11 +14,10 @@
 
 | 组件 | 角色 | 适用场景 |
 | --- | --- | --- |
-| `Verify.vue` | 行为验证码弹窗 | 站点配置为 `blockPuzzle` 或 `clickWord` 时使用 |
 | `MathCaptcha.vue` | 数学图形验证码弹窗 | 站点配置为 `math` 时使用，或在短信、邮件发送前做二次校验 |
 | `SmsCodeButton.vue` | 短信验证码按钮 | 登录、注册、找回密码、修改手机号等发送短信验证码场景 |
 
-三类组件职责保持拆分：`Verify.vue` 与 `MathCaptcha.vue` 只负责展示和返回验证码结果，不直接调用业务接口；`SmsCodeButton.vue` 负责读取站点配置、选择验证码类型、调用短信发送接口并管理 60 秒倒计时。
+`MathCaptcha.vue` 负责显示验证码题目并返回答案凭据。`SmsCodeButton.vue` 负责调用短信发送接口和管理 60 秒倒计时。
 
 ## 核心依赖
 
@@ -29,7 +28,6 @@
 | Element Plus | 2.13.7 | 弹窗、按钮、输入框等基础组件 |
 | Vite | 5.4.21 | 本地开发与构建 |
 | TypeScript | 4.9.5 | 类型约束 |
-| Pinia | 2.0.36 | 读取站点验证码配置 |
 | VueUse | 10.11.1 | `SmsCodeButton` 倒计时管理 |
 
 ## 验证码类型
@@ -38,18 +36,14 @@
 
 | 值 | 说明 | 使用组件 |
 | --- | --- | --- |
-| `clickWord` | 点选文字验证码 | `Verify.vue` |
-| `blockPuzzle` | 滑块拼图验证码 | `Verify.vue` |
-| `math` | 数学图形验证码 | `MathCaptcha.vue` |
-| `none` | 关闭登录验证码 | 登录页按业务逻辑处理；短信按钮会兜底为 `clickWord` |
-
-`SmsCodeButton.vue` 会读取 `useSiteConfig().siteConfig.captchaType`。当配置值不是 `clickWord`、`blockPuzzle` 或 `math` 时，组件会兜底使用 `clickWord`。
+| `math` | 数学图形验证码 | 密码登录页、`MathCaptcha.vue` |
+| `none` | 关闭登录验证码 | 密码登录页隐藏验证码；短信发送仍要求数学验证码 |
 
 ## 后端接口约定
 
 `MathCaptcha.vue` 从 `/admin/code/image` 加载数学验证码图片。
 
-`MathCaptcha.vue` 和 `Verify.vue` 成功后统一返回：
+`MathCaptcha.vue` 提交时返回：
 
 ```ts
 {
@@ -69,8 +63,8 @@ ${randomStr}---${code}
 | --- | --- |
 | `mobile` | 目标手机号 |
 | `registered` | 是否要求手机号已注册，注册场景传 `false` |
-| `captchaType` | 当前验证码类型 |
-| `captchaVerification` | 行为验证码或数学验证码返回的校验串 |
+| `captchaType` | 固定为 `math` |
+| `captchaVerification` | 数学验证码凭据 |
 
 ## MathCaptcha
 
@@ -158,7 +152,7 @@ const handleCaptchaSuccess = async (params: { captchaVerification: string }) => 
 
 ## SmsCodeButton
 
-`SmsCodeButton.vue` 是短信验证码发送按钮，内部完成前置表单校验、验证码弹窗选择、短信发送和倒计时。
+`SmsCodeButton.vue` 是短信验证码发送按钮，内部完成前置表单校验、数学验证码校验、短信发送和倒计时。
 
 ### Props
 
@@ -229,49 +223,14 @@ const loginForm = reactive({ mobile: '', code: '' });
 | 步骤 | 组件行为 |
 | --- | --- |
 | 点击按钮 | 调用 `validate()`；校验失败时退出 |
-| 站点配置为 `clickWord` 或 `blockPuzzle` | 打开 `Verify.vue` 行为验证码 |
-| 站点配置为 `math` | 打开 `MathCaptcha.vue` 数学验证码 |
+| 表单校验通过 | 打开 `MathCaptcha.vue` 数学验证码 |
 | 验证完成 | 调用 `sendMobileCode` 发送短信 |
 | 发送成功 | 关闭数学验证码弹窗并开始 60 秒倒计时 |
 | 发送失败 | 数学验证码场景自动刷新图片，等待用户重试 |
 
-## Verify.vue
-
-`Verify.vue` 是行为验证码入口组件，按 `captchaType` 分发到滑块拼图或点选文字组件。
-
-| `captchaType` | 内部组件 | 说明 |
-| --- | --- | --- |
-| `blockPuzzle` | `VerifySlide` | 滑块拼图验证码 |
-| `clickWord` | `VerifyPoints` | 点选文字验证码 |
-
-纯前置校验场景可以直接使用 `Verify.vue`，例如登录密码模式下的反爬虫校验：
-
-```vue
-<template>
-	<Verify ref="verifyRef" mode="pop" :captchaType="captchaType" @success="handleVerifySuccess" />
-</template>
-
-<script setup lang="ts">
-import { computed, defineAsyncComponent, ref } from 'vue';
-import { storeToRefs } from 'pinia';
-import { CaptchaType, useSiteConfig } from '/@/stores/siteConfig';
-
-const Verify = defineAsyncComponent(() => import('/@/components/Verifition/Verify.vue'));
-const { siteConfig } = storeToRefs(useSiteConfig());
-
-const verifyRef = ref();
-const captchaType = computed(() => siteConfig.value.captchaType || CaptchaType.ClickWord);
-
-const handleVerifySuccess = (params: { captchaVerification: string }) => {
-	// 继续提交登录或其他业务请求。
-};
-</script>
-```
-
 ## 接入约定
 
 - 业务请求由父组件持有，展示组件只返回 `captchaVerification`。
-- 短信验证码场景优先使用 `SmsCodeButton.vue`，不要在页面里重复实现倒计时和验证码类型选择。
+- 短信验证码场景使用 `SmsCodeButton.vue` 统一处理数学验证码和倒计时。
 - 数学验证码失败后应调用 `refresh()`，避免用户继续提交旧图片验证码。
-- 需要直接使用行为验证码时，只给 `Verify.vue` 传 `clickWord` 或 `blockPuzzle`。
 - 路径名 `Verifition` 为历史目录名，新增引用继续沿用 `/@/components/Verifition/...`，不要另建同义目录。

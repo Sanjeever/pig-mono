@@ -36,7 +36,6 @@
         <velocity.version>2.4.1</velocity.version>
         <common.io.version>2.16.1</common.io.version>
         <velocity.tool.version>3.1</velocity.tool.version>
-        <captcha.version>1.4.0</captcha.version>
         <captcha.image.version>2.2.3</captcha.image.version>
     </properties>
 
@@ -111,17 +110,6 @@
                 <groupId>io.springboot.plugin</groupId>
                 <artifactId>captcha-core</artifactId>
                 <version>${captcha.image.version}</version>
-            </dependency>
-            <!-- 滑块验证码 starter -->
-            <dependency>
-                <groupId>io.github.pig-mesh.plugin</groupId>
-                <artifactId>captcha-spring-boot-starter</artifactId>
-                <version>${captcha.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.anji-plus</groupId>
-                <artifactId>captcha</artifactId>
-                <version>${captcha.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.ow2.asm</groupId>

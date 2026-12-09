@@ -11,7 +11,12 @@ import com.pig4cloud.pig.admin.service.SysOauthClientDetailsService;
 import com.pig4cloud.pig.admin.service.SysPublicParamService;
 import org.apache.ibatis.builder.MapperBuilderAssistant;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -19,6 +24,34 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class SysSiteConfigServiceImplTests {
+
+	@ParameterizedTest
+	@CsvSource({ "clickWord,math", "blockPuzzle,math", "math,math", "none,none" })
+	void mapsStoredCaptchaTypeToSupportedMode(String stored, String expected) {
+		SysPublicParamService params = mock(SysPublicParamService.class);
+		SysPublicParam captcha = new SysPublicParam();
+		captcha.setPublicKey("SITE_CAPTCHA_TYPE");
+		captcha.setPublicValue(stored);
+		when(params.list(any(Wrapper.class))).thenReturn(List.of(captcha));
+		SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class),
+				mock(SysOauthClientDetailsService.class));
+
+		assertThat(service.getSiteConfig().getCaptchaType()).isEqualTo(expected);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "clickWord", "blockPuzzle" })
+	void rejectsSavingRetiredCaptchaModes(String retiredMode) {
+		SysPublicParamService params = mock(SysPublicParamService.class);
+		SysOauthClientDetailsService clients = mock(SysOauthClientDetailsService.class);
+		SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class), clients);
+		SiteConfigDTO config = new SiteConfigDTO();
+		config.setCaptchaType(retiredMode);
+		config.setCaptchaClientId("website");
+
+		assertThatThrownBy(() -> service.updateSiteConfig(config)).isInstanceOf(IllegalArgumentException.class);
+		verifyNoInteractions(params, clients);
+	}
 
 	@Test
 	void changesOnlyTheSelectedWebsiteClientAndInvalidatesItsCache() {

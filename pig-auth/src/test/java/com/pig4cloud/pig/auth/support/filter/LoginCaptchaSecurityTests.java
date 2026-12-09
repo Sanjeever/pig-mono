@@ -45,7 +45,7 @@ class LoginCaptchaSecurityTests {
 	private final OauthClientDetailsLoader loader = mock(OauthClientDetailsLoader.class);
 
 	private final ValidateCodeFilter filter = new ValidateCodeFilter(
-			new AuthCaptchaSupport(new CaptchaValidator(null, redis), loader));
+			new AuthCaptchaSupport(new CaptchaValidator(redis), loader));
 
 	private final MockHttpServletRequest request = new MockHttpServletRequest("POST", "/oauth2/token");
 

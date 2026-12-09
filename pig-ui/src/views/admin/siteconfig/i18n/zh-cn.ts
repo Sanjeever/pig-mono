@@ -50,9 +50,7 @@ export default {
 		accountPasswordDesc: '始终启用，作为兜底登录方式',
 		captchaMode: '验证码模式',
 		captchaModeDesc: '登录与注册时校验人机身份',
-		captchaModeTip: '仅控制前端是否显示验证码组件，切换时将自动同步更新密码登录终端的验证码配置（captchaFlag）',
-		clickWord: '文字点选',
-		blockPuzzle: '滑块拼图',
+		captchaModeTip: '保存后同步密码登录客户端的验证码设置。',
 		math: '数学题',
 		captchaOff: '关闭',
 		forceResetPwd: '强制定期重置',
@@ -124,10 +122,7 @@ export default {
 		save: '保存配置',
 
 		// 消息提示
-		clientNotFound: '终端数据不存在，请刷新后重试',
-		captchaSynced: '终端验证码配置已同步',
 		syncFailedPermission: '同步失败：需要终端编辑权限',
-		syncFailed: '同步失败',
 		saveSuccess: '保存成功',
 		saveFailed: '保存失败',
 	},

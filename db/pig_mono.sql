@@ -684,7 +684,7 @@ INSERT INTO `sys_public_param` VALUES (7, '表前缀', 'GEN_TABLE_PREFIX', 'tb_'
 INSERT INTO `sys_public_param` VALUES (8, '接口文档不显示的字段', 'GEN_HIDDEN_COLUMNS', 'create_by,create_time,update_by,update_time,del_flag', '0', '', ' ', ' ', '2020-05-12 04:25:19', NULL, '9', '1', '0');
 INSERT INTO `sys_public_param` VALUES (9, '注册用户默认角色', 'USER_DEFAULT_ROLE', 'GENERAL_USER', '0', NULL, ' ', ' ', '2022-03-31 16:52:24', NULL, '2', '1', '0');
 INSERT INTO `sys_public_param` VALUES (10, 'Clarity 追踪 ID', 'SITE_CLARITY_ID', 'r2uywff1r4', '0', NULL, 'admin', 'admin', '2026-03-28 00:00:00', NULL, '2', '1', '0');
-INSERT INTO `sys_public_param` VALUES (11, '验证码类型', 'SITE_CAPTCHA_TYPE', 'clickWord', '0', NULL, 'admin', 'admin', '2026-03-28 00:00:00', NULL, '2', '1', '0');
+INSERT INTO `sys_public_param` VALUES (11, '验证码类型', 'SITE_CAPTCHA_TYPE', 'math', '0', NULL, 'admin', 'admin', '2026-03-28 00:00:00', NULL, '2', '1', '0');
 INSERT INTO `sys_public_param` VALUES (12, '强制重置密码', 'SITE_FORCE_RESET_PWD', '0', '0', NULL, 'admin', 'admin', '2026-03-28 00:00:00', NULL, '2', '1', '0');
 INSERT INTO `sys_public_param` VALUES (13, '强制退出', 'SITE_FORCE_LOGOUT', '0', '0', NULL, 'admin', 'admin', '2026-03-28 00:00:00', NULL, '2', '1', '0');
 INSERT INTO `sys_public_param` VALUES (14, '短信登录开关', 'SITE_SMS_LOGIN_ENABLE', '0', '0', NULL, 'admin', 'admin', '2026-03-28 00:00:00', NULL, '2', '1', '0');

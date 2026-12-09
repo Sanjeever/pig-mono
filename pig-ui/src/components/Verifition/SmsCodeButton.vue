@@ -3,17 +3,8 @@
 		<span class="font-semibold">{{ buttonText }}</span>
 	</el-button>
 
-	<Verify
-		v-if="behaviorCaptchaEnable"
-		ref="verifyRef"
-		:mode="'pop'"
-		:captchaType="normalizedCaptchaType"
-		:imgSize="{ width: '330px', height: '155px' }"
-		@success="handleBehaviorCaptchaSuccess"
-	/>
 
 	<MathCaptcha
-		v-else
 		ref="mathRef"
 		:placeholder="t('mobile.placeholder2')"
 		:emptyMessage="codeRequiredText"
@@ -25,16 +16,14 @@
 <script setup lang="ts" name="SmsCodeButton">
 import { sendMobileCode } from '/@/api/login';
 import { useMessage } from '/@/hooks/message';
-import { CaptchaType, useSiteConfig } from '/@/stores/siteConfig';
+import { CaptchaType } from '/@/stores/siteConfig';
+import MathCaptcha from '/@/components/Verifition/MathCaptcha.vue';
 import { useIntervalFn } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 
 defineOptions({
 	inheritAttrs: false,
 });
-
-const Verify = defineAsyncComponent(() => import('/@/components/Verifition/Verify.vue'));
-const MathCaptcha = defineAsyncComponent(() => import('/@/components/Verifition/MathCaptcha.vue'));
 
 const props = withDefaults(
 	defineProps<{
@@ -51,23 +40,11 @@ const props = withDefaults(
 
 const { t } = useI18n();
 const attrs = useAttrs();
-const { siteConfig } = storeToRefs(useSiteConfig());
-
-const verifyRef = ref();
 const mathRef = ref();
 const sending = ref(false);
 const counting = ref(false);
 const countSeconds = ref(60);
 
-const normalizedCaptchaType = computed(() => {
-	const type = siteConfig.value.captchaType;
-	if (type === CaptchaType.BlockPuzzle || type === CaptchaType.ClickWord || type === CaptchaType.Math) {
-		return type;
-	}
-	return CaptchaType.ClickWord;
-});
-
-const behaviorCaptchaEnable = computed(() => normalizedCaptchaType.value !== CaptchaType.Math);
 const codeText = computed(() => t(`${props.textKey}.codeText`));
 const secondsText = computed(() => t(`${props.textKey}.seconds`));
 const sendSuccessText = computed(() => t(`${props.textKey}.sendSuccess`));
@@ -106,34 +83,24 @@ const sendCode = async (captchaVerification: string) => {
 		const { msg, ok } = await sendMobileCode({
 			mobile: props.mobile,
 			registered: props.registered,
-			captchaType: normalizedCaptchaType.value,
+			captchaType: CaptchaType.Math,
 			captchaVerification,
 		});
 		if (ok) {
 			useMessage().success(sendSuccessText.value);
-			if (normalizedCaptchaType.value === CaptchaType.Math) {
-				mathRef.value?.close();
-			}
+			mathRef.value?.close();
 			startCountdown();
 		} else {
 			useMessage().error(msg || sendFailedText.value);
-			if (normalizedCaptchaType.value === CaptchaType.Math) {
-				mathRef.value?.refresh();
-			}
+			mathRef.value?.refresh();
 		}
 	} catch (error: any) {
 		const errorMsg = error?.msg || error?.message || sendFailedText.value;
 		useMessage().error(errorMsg);
-		if (normalizedCaptchaType.value === CaptchaType.Math) {
-			mathRef.value?.refresh();
-		}
+		mathRef.value?.refresh();
 	} finally {
 		sending.value = false;
 	}
-};
-
-const handleBehaviorCaptchaSuccess = async (params: { captchaVerification: string }) => {
-	await sendCode(params.captchaVerification);
 };
 
 const handleMathSuccess = async (params: { captchaVerification: string }) => {
@@ -145,11 +112,7 @@ const handleClick = async () => {
 
 	try {
 		await props.validate();
-		if (normalizedCaptchaType.value === CaptchaType.Math) {
-			mathRef.value?.show();
-			return;
-		}
-		verifyRef.value?.show();
+		mathRef.value?.show();
 	} catch (error) {
 		// 表单项会展示自身校验错误。
 	}

@@ -1,5 +1,5 @@
 <template>
-	<el-form size="large" class="login-content-form" ref="loginFormRef" :rules="loginRules" :model="state.ruleForm" @keyup.enter="handleVerify" style="font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;">
+	<el-form size="large" class="login-content-form" ref="loginFormRef" :rules="loginRules" :model="state.ruleForm" @submit.prevent="handleVerify" style="font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;">
 		<!-- 用户名输入框 -->
 		<el-form-item class="mb-6 login-animation1" prop="username">
 			<el-input
@@ -47,8 +47,10 @@
 		<el-form-item class="mb-6 login-animation2" prop="code" v-if="verifyImageEnable">
 			<div class="flex gap-3">
 				<el-input
-					text
+					name="code"
 					maxlength="4"
+					inputmode="numeric"
+					:aria-label="$t('verify.answer')"
 					:placeholder="$t('mobile.placeholder2')"
 					v-model="state.ruleForm.code"
 					clearable
@@ -61,12 +63,9 @@
 						</el-icon>
 					</template>
 				</el-input>
-				<img
-					:src="imgSrc"
-					@click="getVerifyImageCode"
-					class="captcha-img w-[120px] h-11 rounded-md cursor-pointer object-cover transition-all duration-200"
-					alt="验证码"
-				/>
+				<button type="button" :aria-label="$t('verify.refresh')" @click="getVerifyImageCode">
+					<img :src="imgSrc" class="captcha-img w-[120px] h-11 rounded-md object-cover" :alt="$t('verify.challenge')" />
+				</button>
 			</div>
 		</el-form-item>
 
@@ -74,9 +73,9 @@
 		<el-form-item class="mb-6 login-animation4">
 			<el-button
 				type="primary"
+				native-type="submit"
 				class="login-btn w-full h-11 rounded-md font-medium text-[15px] transition-all duration-200"
 				v-waves
-				@click="handleVerify"
 				:loading="loading"
 			>
 				<span class="font-semibold tracking-wide">{{ $t('password.accountBtnText') }}</span>
@@ -122,14 +121,6 @@
 			</span>
 		</div>
 	</el-form>
-	<Verify
-		@success="verifySuccess"
-		:mode="'pop'"
-		:captchaType="captchaType"
-		v-if="verifyEnable"
-		:imgSize="{ width: '330px', height: '155px' }"
-		ref="verifyref"
-	/>
 </template>
 
 <script setup lang="ts" name="password">
@@ -142,8 +133,6 @@ import loginZh from '/@/i18n/pages/login/zh-cn';
 // 使用国际化插件
 const { t } = useI18n();
 
-// 动态加载滑块验证码组件
-const Verify = defineAsyncComponent(() => import('/@/components/Verifition/Verify.vue'));
 import { useSiteConfig, CaptchaType } from '/@/stores/siteConfig';
 const { siteConfig } = storeToRefs(useSiteConfig());
 
@@ -166,8 +155,6 @@ const privacyTip = computed(() => {
 	return template.innerHTML;
 });
 
-const captchaType = computed(() => siteConfig.value.captchaType || CaptchaType.ClickWord);
-
 // 定义变量内容
 const autoRegisterEnable = computed(() => siteConfig.value.registerEnable);
 const emit = defineEmits(['signInSuccess', 'change']); // 声明事件名称
@@ -184,7 +171,7 @@ const state = reactive({
 		username: previewUserName, // 用户名
 		password: previewPassword, // 密码
 		code: '', // 验证码
-		randomStr: 'clickWord', // 验证码随机数
+		randomStr: '', // 验证码随机数
 	},
 });
 
@@ -194,13 +181,7 @@ const loginRules = reactive({
 	code: [{ required: true, trigger: 'blur', message: t('password.imageCodeTip') }],
 });
 
-const verifyref = ref<InstanceType<typeof Verify>>(null); // 定义verify组件引用
-// 是否开启验证码
-const verifyEnable = computed(() => {
-  const t = siteConfig.value.captchaType;
-  return t && t !== CaptchaType.None && t !== CaptchaType.Math;
-});
-const verifyImageEnable = computed(() => siteConfig.value.captchaType === CaptchaType.Math);
+const verifyImageEnable = computed(() => siteConfig.value.captchaType !== CaptchaType.None);
 const imgSrc = ref('');
 
 /**
@@ -208,42 +189,17 @@ const imgSrc = ref('');
  * @description 生成随机字符串并获取图形验证码图片
  */
 const getVerifyImageCode = () => {
+	state.ruleForm.code = '';
 	state.ruleForm.randomStr = generateUUID();
-	imgSrc.value = `/admin/code/image?randomStr=${
-		state.ruleForm.randomStr
-	}`;
+	imgSrc.value = `/admin/code/image?randomStr=${state.ruleForm.randomStr}`;
 };
 
-/**
- * 处理验证流程
- * @description 先进行表单验证，然后根据配置决定是否显示滑块验证码
- */
 const handleVerify = async () => {
+	if (loading.value) return;
+
 	const valid = await loginFormRef.value.validate().catch(() => false);
-	if (!valid) return;
+	if (!valid || loading.value) return;
 
-	if (verifyEnable.value) {
-		verifyref.value.show(); // 显示验证组件
-	} else {
-		await onSignIn(); // 调用登录方法
-	}
-};
-
-/**
- * 滑块验证码校验成功回调
- * @param params - 验证码参数
- * @description 获取验证码并调用登录方法
- */
-const verifySuccess = async (params: any) => {
-	state.ruleForm.code = params.captchaVerification; // 获取验证码
-	await onSignIn(); // 调用登录方法
-};
-
-/**
- * 账号密码登录
- * @description 处理账号密码登录逻辑，包括错误处理和状态管理
- */
-const onSignIn = async () => {
 	loading.value = true; // 正在登录中
 	try {
 		await useUserInfo().login(state.ruleForm); // 调用登录方法
@@ -251,12 +207,11 @@ const onSignIn = async () => {
 	} catch (err: any) {
 		if (err?.data === LoginErrorEnum.CREDENTIALS_EXPIRED) {
 			emit('change', LoginTypeEnum.EXPIRE, state.ruleForm.username); // 触发修改密码
-		}
-	} finally {
-		loading.value = false; // 登录结束
-		if (verifyImageEnable.value) {
+		} else if (verifyImageEnable.value) {
 			getVerifyImageCode();
 		}
+	} finally {
+		loading.value = false;
 	}
 };
 

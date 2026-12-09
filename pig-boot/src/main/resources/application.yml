@@ -43,14 +43,10 @@ security:
         - /token/**
         - /error
         - /actuator/**
-        - /code/**
+        - /code/image
 
 file:
   type: local
-
-aj:
-  captcha:
-    water-mark: pig4cloud
 
 #--------------如下配置尽量不要变动-------------
 management.endpoints.access.default: none # 默认所有端点都不允许访问

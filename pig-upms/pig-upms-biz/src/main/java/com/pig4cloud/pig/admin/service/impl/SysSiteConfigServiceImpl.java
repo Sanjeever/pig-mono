@@ -51,6 +51,8 @@ import java.util.*;
 @RequiredArgsConstructor
 public class SysSiteConfigServiceImpl implements SysSiteConfigService {
 
+	private static final String CAPTCHA_DISABLED = "none";
+
 	/**
 	 * SITE_ 参数键与 DTO 字段名的映射
 	 */
@@ -89,7 +91,7 @@ public class SysSiteConfigServiceImpl implements SysSiteConfigService {
 	private final SysOauthClientDetailsService sysOauthClientDetailsService;
 
 	@Override
-	@Cacheable(value = CacheConstants.SITE_CONFIG_DETAILS)
+	@Cacheable(value = CacheConstants.SITE_CONFIG_DETAILS, key = "'math-captcha'")
 	public Map<String, Object> getAggregatedConfig() {
 		Map<String, Object> result = new HashMap<>(4);
 		result.put("i18n", sysI18nService.listMap());
@@ -118,6 +120,8 @@ public class SysSiteConfigServiceImpl implements SysSiteConfigService {
 			}
 			BeanUtil.setFieldValue(dto, fieldName, value);
 		}
+		dto.setCaptchaType(CAPTCHA_DISABLED.equals(dto.getCaptchaType()) ? CAPTCHA_DISABLED
+				: CommonConstants.IMAGE_CODE_MATH);
 		return dto;
 	}
 
@@ -127,6 +131,8 @@ public class SysSiteConfigServiceImpl implements SysSiteConfigService {
 	public void updateSiteConfig(SiteConfigDTO dto) {
 		SysOauthClientDetails captchaClient = null;
 		if (dto.getCaptchaType() != null) {
+			Assert.isTrue(CommonConstants.IMAGE_CODE_MATH.equals(dto.getCaptchaType())
+					|| CAPTCHA_DISABLED.equals(dto.getCaptchaType()), "验证码类型仅支持 math 或 none");
 			Assert.hasText(dto.getCaptchaClientId(), "网站登录客户端 ID 不能为空");
 			captchaClient = sysOauthClientDetailsService.getOne(Wrappers.<SysOauthClientDetails>lambdaQuery()
 				.eq(SysOauthClientDetails::getClientId, dto.getCaptchaClientId()));
@@ -169,7 +175,7 @@ public class SysSiteConfigServiceImpl implements SysSiteConfigService {
 
 		// 只同步网站密码登录客户端，保留其他终端的独立配置。
 		if (captchaClient != null) {
-			syncCaptchaFlagToClient(captchaClient, !"none".equals(dto.getCaptchaType()));
+			syncCaptchaFlagToClient(captchaClient, !CAPTCHA_DISABLED.equals(dto.getCaptchaType()));
 		}
 	}
 

@@ -2,8 +2,6 @@ import { defineStore } from 'pinia';
 
 /** 验证码类型枚举 */
 export enum CaptchaType {
-	ClickWord = 'clickWord',
-	BlockPuzzle = 'blockPuzzle',
 	Math = 'math',
 	None = 'none',
 }
@@ -41,7 +39,7 @@ export interface SiteConfig {
 /** 默认配置（兜底值） */
 const DEFAULT_SITE_CONFIG: SiteConfig = {
 	clarityId: '',
-	captchaType: CaptchaType.ClickWord,
+	captchaType: CaptchaType.Math,
 	passwordRule: PasswordRule.LetterNumber,
 	forceResetPwd: false,
 	forceLogout: false,
@@ -65,7 +63,12 @@ export const useSiteConfig = defineStore('siteConfig', {
 	}),
 	actions: {
 		setSiteConfig(config: SiteConfig) {
-			this.siteConfig = { ...DEFAULT_SITE_CONFIG, ...config, passwordRule: config?.passwordRule || DEFAULT_SITE_CONFIG.passwordRule };
+			this.siteConfig = {
+				...DEFAULT_SITE_CONFIG,
+				...config,
+				captchaType: config?.captchaType === CaptchaType.None ? CaptchaType.None : CaptchaType.Math,
+				passwordRule: config?.passwordRule || DEFAULT_SITE_CONFIG.passwordRule,
+			};
 		},
 	},
 });

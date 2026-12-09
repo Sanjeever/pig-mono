@@ -91,16 +91,6 @@ public interface CommonConstants {
 	String BUCKET_NAME = "lengleng";
 
 	/**
-	 * 滑块验证码
-	 */
-	String IMAGE_CODE_BLOCK_PUZZLE = "blockPuzzle";
-
-	/**
-	 * 点击文字验证码类型
-	 */
-	String IMAGE_CODE_CLICK_WORD = "clickWord";
-
-	/**
 	 * 数学（算术）图形验证码类型
 	 */
 	String IMAGE_CODE_MATH = "math";

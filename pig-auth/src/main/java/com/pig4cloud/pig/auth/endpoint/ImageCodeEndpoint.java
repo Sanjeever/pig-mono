@@ -1,20 +1,13 @@
 package com.pig4cloud.pig.auth.endpoint;
 
 import cn.hutool.core.lang.Validator;
-import com.anji.captcha.model.vo.CaptchaVO;
-import com.anji.captcha.service.CaptchaService;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
 import com.pig4cloud.pig.common.core.constant.SecurityConstants;
-import com.pig4cloud.pig.common.core.util.R;
-import com.pig4cloud.pig.common.core.util.SpringContextHolder;
 import com.pig4cloud.pig.common.data.cache.RedisUtils;
 import io.springboot.captcha.ArithmeticCaptcha;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -26,7 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/code")
-@RequiredArgsConstructor
 public class ImageCodeEndpoint {
 
 	private static final Integer DEFAULT_IMAGE_WIDTH = 100;
@@ -53,31 +45,5 @@ public class ImageCodeEndpoint {
 		captcha.out(response.getOutputStream());
 	}
 
-	/**
-	 * 行为 创建滑块图形验证码
-	 */
-	@SneakyThrows
-	@GetMapping("/create")
-	public R behavior(String captchaType) {
-		CaptchaVO vo = new CaptchaVO();
-		vo.setCaptchaType(captchaType);
-		CaptchaService captchaService = SpringContextHolder.getBean(CaptchaService.class);
-		return R.ok(captchaService.get(vo));
-	}
-
-	/**
-	 * 行为 创建滑块图形验证码
-	 */
-	@SneakyThrows
-	@PostMapping("/check")
-	public R check(HttpServletRequest request) {
-		CaptchaVO vo = new CaptchaVO();
-		vo.setPointJson(request.getParameter("pointJson"));
-		vo.setToken(request.getParameter("token"));
-		vo.setCaptchaType(request.getParameter("captchaType"));
-
-		CaptchaService captchaService = SpringContextHolder.getBean(CaptchaService.class);
-		return R.ok(captchaService.check(vo));
-	}
 
 }
