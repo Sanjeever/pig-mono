@@ -25,7 +25,7 @@
 - **接口和鉴权**。在 `src/api/` 封装 `/admin/**` 请求，在 `src/types/` 定义请求与响应类型。调用方使用 `await`，按业务需要处理错误。复用 `/@/utils/request.ts` 注入鉴权头、处理报文加密和令牌失效响应。
 - **路由和状态**。`src/router/backEnd.ts` 按后端菜单与权限加载动态路由，`src/router/route.ts` 定义静态路由，`src/router/index.ts` 管理导航守卫并为 KeepAlive 将路由压平至两级。为需要缓存的页面保留匹配的组件名称。用户、路由、标签页、主题和字典等状态放在 `src/stores/`，按需配置 Pinia 持久化。
 - **组件和样式**。使用 Vue 3 Composition API 和 `<script setup>`，共享组件采用 `PascalCase.vue` 命名。TypeScript 优先使用明确的类型。沿用 Element Plus 表单校验、Tailwind CSS 响应式样式和 `src/theme/` 的主题变量。中英文文案通过 `src/i18n/` 维护。
-- **检查和测试**。`pnpm lint` 用 Oxlint 检查前端脚本，`pnpm lint:vue` 用 ESLint 检查 Vue 专用规则及模板中的变量引用，`pnpm fmt:check` 用 Oxfmt 检查格式。使用两个空格缩进、单引号、语句末尾分号和 150 字符行宽。`pnpm lint:fix` 和 `pnpm fmt` 会改写文件，处理后核对 diff。前端改动按需验证 `pnpm build` 和浏览器交互。需要引入自动化测试时，单元测试优先采用 Vitest，端到端测试可用 Playwright 或 Cypress。`*.spec.ts` 与被测代码同目录，覆盖率目标为 80% 及以上。
+- **检查和测试**。`pnpm lint` 用 Oxlint 检查 JavaScript、TypeScript 和 Vue 组件中的脚本，`pnpm fmt:check` 用 Oxfmt 检查格式。使用两个空格缩进、单引号、语句末尾分号和 150 字符行宽。`pnpm lint:fix` 和 `pnpm fmt` 会改写文件，处理后核对 diff。前端改动按需验证 `pnpm build` 和浏览器交互。需要引入自动化测试时，单元测试优先采用 Vitest，端到端测试可用 Playwright 或 Cypress。`*.spec.ts` 与被测代码同目录，覆盖率目标为 80% 及以上。
 
 开发站点默认端口为 `8888`，可通过 `VITE_PORT` 修改。使用 `.env.development.local` 覆盖本地配置。代理地址由 `VITE_BACKEND_URL` 指定，灰度请求头由 `VITE_GRAY_VERSION` 配置。
 

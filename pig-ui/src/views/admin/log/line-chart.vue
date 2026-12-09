@@ -36,7 +36,7 @@ interface LogSumItem {
 const { state: logSumData } = useAsyncState(
   () => getSum().then(({ data }) => data as LogSumItem[]),
   [],
-  { onError: (err) => console.error('Failed to load log statistics:', err) } // eslint-disable-line no-console
+  { onError: (err) => console.error('Failed to load log statistics:', err) } // oxlint-disable-line no-console
 );
 
 const xAxisData = computed(() => logSumData.value.map((item) => formatPast(new Date(item.createTime), 'mm-dd')));

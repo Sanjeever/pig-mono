@@ -10,7 +10,6 @@
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vite build",
     "lint": "oxlint src",
     "lint:fix": "oxlint --fix src",
-    "lint:vue": "eslint --ext .vue src",
     "fmt": "oxfmt .",
     "fmt:check": "oxfmt --check ."
   },
@@ -52,15 +51,11 @@
     "@types/nprogress": "0.2.3",
     "@types/sm-crypto": "0.3.4",
     "@types/sortablejs": "1.15.9",
-    "@typescript-eslint/eslint-plugin": "5.53.0",
-    "@typescript-eslint/parser": "5.53.0",
     "@vitejs/plugin-vue": "6.0.10",
     "@vue/compiler-sfc": "3.5.45",
     "autoprefixer": "10.4.27",
     "cross-env": "7.0.3",
     "daisyui": "3.9.4",
-    "eslint": "8.34.0",
-    "eslint-plugin-vue": "9.9.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "pin-devtools": "0.1.1",
@@ -74,8 +69,7 @@
     "unplugin-auto-import": "21.0.0",
     "vite": "8.1.6",
     "vite-plugin-compression2": "2.5.4",
-    "vite-plugin-vue-setup-extend": "0.4.0",
-    "vue-eslint-parser": "9.1.1"
+    "vite-plugin-vue-setup-extend": "0.4.0"
   },
   "browserslist": [
     "> 1%",

@@ -176,8 +176,8 @@ const typeList = ref([]) as any;
 const fieldTypeRuleMap = ref<Record<string, { formType?: string; queryFormType?: string }>>({});
 const fieldDictList = ref([]) as any;
 const selectRow = ref();
-const dsName = ref();
-const tableName = ref();
+const currentDsName = ref();
+const currentTableName = ref();
 
 const fieldList = ref([]);
 const fillList = reactive([
@@ -281,8 +281,8 @@ const handleDictRefresh = (dictType: string) => {
 };
 
 const openDialog = (dName: string, tName: string) => {
-  tableName.value = tName;
-  dsName.value = dName;
+  currentTableName.value = tName;
+  currentDsName.value = dName;
 
   activeName.value = 'field';
 
@@ -293,11 +293,11 @@ const openDialog = (dName: string, tName: string) => {
 };
 
 onMounted(() => {
-  tableName.value = String(props.tableName);
-  dsName.value = String(props.dsName);
+  currentTableName.value = String(props.tableName);
+  currentDsName.value = String(props.dsName);
   activeName.value = 'field';
   rowDrop();
-  getTable(dsName.value, tableName.value);
+  getTable(currentDsName.value, currentTableName.value);
   getFieldTypeList();
   getDictList();
 });
@@ -361,7 +361,7 @@ const getDictList = () => {
 // 表单提交
 const submitHandle = () => {
   return new Promise((resolve, reject) => {
-    useTableFieldSubmitApi(dsName.value, tableName.value, fieldList.value)
+    useTableFieldSubmitApi(currentDsName.value, currentTableName.value, fieldList.value)
       .then(() => resolve(tableId.value))
       .catch(reject);
   });

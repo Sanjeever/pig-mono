@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint"],
+  "plugins": ["eslint", "vue"],
   "categories": {
     "correctness": "off",
   },
@@ -10,7 +10,6 @@
     "es2021": true,
   },
   "ignorePatterns": ["src/assets/"],
-  // 迁移原有 ESLint 推荐规则，避免在切换工具时同时引入新规则。
   "rules": {
     "constructor-super": "error",
     "for-direction": "error",
@@ -62,19 +61,39 @@
     "require-yield": "error",
     "use-isnan": "error",
     "valid-typeof": "error",
+    // 沿用 Oxlint 已支持的 Vue 脚本规则。
+    "vue/no-async-in-computed-properties": "error",
+    "vue/no-computed-properties-in-data": "error",
+    "vue/no-deprecated-data-object-declaration": "error",
+    "vue/no-deprecated-destroyed-lifecycle": "error",
+    "vue/no-deprecated-events-api": "error",
+    "vue/no-deprecated-props-default-this": "error",
+    "vue/no-deprecated-vue-config-keycodes": "error",
+    "vue/no-dupe-keys": "error",
+    "vue/no-export-in-script-setup": "error",
+    "vue/no-expose-after-await": "error",
+    "vue/no-lifecycle-after-await": "error",
+    "vue/no-reserved-component-names": "error",
+    "vue/no-reserved-keys": "error",
+    "vue/no-reserved-props": ["error", { "vueVersion": 2 }],
+    "vue/no-shared-component-data": "error",
+    "vue/no-side-effects-in-computed-properties": "error",
+    "vue/no-watch-after-await": "error",
+    "vue/prefer-import-from-vue": "error",
+    "vue/require-prop-type-constructor": "error",
+    "vue/require-render-return": "error",
+    "vue/require-slots-as-functions": "error",
+    "vue/return-in-computed-property": "error",
+    "vue/return-in-emits-validator": "error",
+    "vue/valid-define-emits": "error",
+    "vue/valid-define-props": "error",
+    "vue/valid-next-tick": "error",
   },
   "overrides": [
     {
       "files": ["**/*.ts", "**/*.tsx", "**/*.vue"],
       "rules": {
         "no-undef": "off",
-      },
-    },
-    {
-      "files": ["**/*.vue"],
-      "rules": {
-        // ESLint 检查脚本变量在 Vue 模板中的引用。
-        "no-unused-vars": "off",
       },
     },
   ],

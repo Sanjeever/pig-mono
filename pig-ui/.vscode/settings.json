@@ -23,10 +23,6 @@
   "[css]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
-  "eslint.validate": ["vue"],
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
-  },
   "files.associations": {
     "*.cjson": "jsonc",
     "*.wxss": "css",

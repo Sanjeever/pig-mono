@@ -35,7 +35,6 @@ jobs:
         working-directory: pig-ui
         run: |
           pnpm lint
-          pnpm lint:vue
           pnpm fmt:check
 
       - name: 构建管理端

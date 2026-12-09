@@ -96,7 +96,7 @@ function filterEmptyPathRoutes(routes: RouteRecordRaw[]): RouteRecordRaw[] {
   return routes
     .filter((route) => {
       if (!route.path) {
-        console.error('[router] 跳过 path 为空的路由，请检查后端菜单配置:', route); // eslint-disable-line no-console
+        console.error('[router] 跳过 path 为空的路由，请检查后端菜单配置:', route); // oxlint-disable-line no-console
         return false;
       }
       return true;
