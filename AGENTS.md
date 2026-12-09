@@ -6,7 +6,7 @@
 
 - `pig-auth` 负责 OAuth2、登录和令牌。 `pig-upms/pig-upms-api` 保存共享类型和进程内接口，`pig-upms/pig-upms-biz` 实现用户、权限及其他系统管理功能。
 - `pig-common` 保存公共代码。 `pig-visual/pig-codegen` 和 `pig-visual/pig-quartz` 分别负责代码生成和调度。
-- `pig-ui` 是 Vue 管理端。 `db/pig_mono.sql` 包含业务表、种子数据和 Quartz 表。MySQL 与 Redis 独立运行。
+- `pig-ui` 是 Vue 管理端，`pig-uniapp` 提供 H5 和微信小程序入口。`db/pig_mono.sql` 包含业务表、种子数据和 Quartz 表。MySQL 与 Redis 独立运行。
 
 跨模块调用使用 Spring Bean 或已有应用事件。共享接口放在 API 模块，避免业务实现模块互相依赖。保持现有 REST 路径、OAuth2 协议、权限和存量数据格式。开源版范围沿用上游，包括用户权限、消息、文件、代码生成和定时任务。
 
@@ -30,6 +30,8 @@ Java 源码每级缩进使用四个空格。`mvn spring-javaformat:apply` 会格
 - **检查和测试**。`pnpm lint` 用 Oxlint 检查 JavaScript、TypeScript 和 Vue 组件中的脚本，`pnpm fmt:check` 用 Oxfmt 检查格式。使用两个空格缩进、单引号、语句末尾分号和 150 字符行宽。`pnpm lint:fix` 和 `pnpm fmt` 会改写文件，处理后核对 diff。前端改动按需验证 `pnpm build` 和浏览器交互。需要引入自动化测试时，单元测试优先采用 Vitest，端到端测试可用 Playwright 或 Cypress。`*.spec.ts` 与被测代码同目录，覆盖率目标为 80% 及以上。
 
 开发站点默认端口为 `8888`，可通过 `VITE_PORT` 修改。使用 `.env.development.local` 覆盖本地配置。代理地址由 `VITE_BACKEND_URL` 指定，灰度请求头由 `VITE_GRAY_VERSION` 配置。
+
+`pig-uniapp` 的通用控件优先使用 Wot UI（`@wot-ui/ui`），通过 `pages.config.ts` 的 `easycom` 引入。布局使用 uni-app 基础组件和 UnoCSS。浏览器原生导航和键盘操作需要保留原生语义。提交前运行 `pnpm lint`、`pnpm fmt:check`、`pnpm type-check`，组件改动用 `pnpm build:h5` 和 `pnpm build:mp` 验证两端。
 
 ## 改动和提交
 

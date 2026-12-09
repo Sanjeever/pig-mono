@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onLoad } from '@dcloudio/uni-app';
+// #ifdef MP-WEIXIN
+import WdButton from '@wot-ui/ui/components/wd-button/wd-button.vue';
+// #endif
 import { useSessionStore } from '../../store/session';
 
 const session = useSessionStore();
@@ -43,9 +46,11 @@ function authorizeMini(event: { detail: { code?: string } }) {
         </component>
         <!-- #endif -->
         <!-- #ifdef MP-WEIXIN -->
-        <button class="account-action secondary" :disabled="session.busy" @click="session.user ? session.signOut() : session.load()">
-          {{ session.user ? '退出登录' : '重试' }}
-        </button>
+        <view class="mt-5">
+          <WdButton block size="large" variant="plain" :disabled="session.busy" @click="session.user ? session.signOut() : session.load()">
+            {{ session.user ? '退出登录' : '重试' }}
+          </WdButton>
+        </view>
         <!-- #endif -->
       </template>
       <template v-else>
@@ -53,9 +58,9 @@ function authorizeMini(event: { detail: { code?: string } }) {
         <a v-if="!session.busy" class="account-action primary" href="/admin/mobile-auth/h5/login">使用 Pig 账号登录</a>
         <!-- #endif -->
         <!-- #ifdef MP-WEIXIN -->
-        <button class="account-action primary" :disabled="session.busy" open-type="getPhoneNumber" @getphonenumber="authorizeMini">
-          手机号授权登录
-        </button>
+        <view class="mt-5">
+          <WdButton block size="large" :disabled="session.busy" open-type="getPhoneNumber" @getphonenumber="authorizeMini">手机号授权登录</WdButton>
+        </view>
         <!-- #endif -->
       </template>
     </view>
