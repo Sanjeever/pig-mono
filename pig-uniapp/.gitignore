@@ -1,0 +1,5 @@
+dist/
+*.local
+src/manifest.json
+src/pages.json
+src/types/uni-pages.d.ts
