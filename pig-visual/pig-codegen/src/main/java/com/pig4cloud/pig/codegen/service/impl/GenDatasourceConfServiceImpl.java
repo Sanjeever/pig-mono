@@ -152,18 +152,13 @@ public class GenDatasourceConfServiceImpl extends ServiceImpl<GenDatasourceConfM
 	 */
 	@Override
 	public Boolean checkDataSource(GenDatasourceConf conf) {
+		DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
 		String url;
 		// JDBC 配置形式
 		if (DsConfTypeEnum.JDBC.getType().equals(conf.getConfType())) {
 			url = conf.getUrl();
 		}
-		else if (DsTypeEnum.MSSQL.getDbName().equals(conf.getDsType())) {
-			// 主机形式 sql server 特殊处理
-			DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
-			url = String.format(urlEnum.getUrl(), conf.getHost(), conf.getPort(), conf.getDsName());
-		}
 		else {
-			DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
 			url = String.format(urlEnum.getUrl(), conf.getHost(), conf.getPort(), conf.getDsName());
 		}
 

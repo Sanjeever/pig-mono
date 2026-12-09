@@ -97,14 +97,14 @@ public class JdbcDynamicDataSourceProvider extends AbstractJdbcDataSourceProvide
 				String password = rs.getString(DataSourceConstants.DS_USER_PWD);
 				Integer confType = rs.getInt(DataSourceConstants.DS_CONFIG_TYPE);
 				String dsType = rs.getString(DataSourceConstants.DS_TYPE);
-
-				DataSourceProperty property = new DataSourceProperty();
-				property.setUsername(username);
-				property.setPassword(stringEncryptor.decrypt(password));
+				if (!DsTypeEnum.MYSQL.getDbName().equals(dsType)) {
+					log.warn("跳过非 MySQL 扩展数据源：{}", name);
+					continue;
+				}
 
 				String url;
 				// JDBC 配置形式
-				DsTypeEnum urlEnum = DsTypeEnum.get(dsType);
+				DsTypeEnum urlEnum = DsTypeEnum.MYSQL;
 				if (DsConfTypeEnum.JDBC.getType().equals(confType)) {
 					url = rs.getString(DataSourceConstants.DS_JDBC_URL);
 				}
@@ -114,7 +114,14 @@ public class JdbcDynamicDataSourceProvider extends AbstractJdbcDataSourceProvide
 					String dsName = rs.getString(DataSourceConstants.DS_NAME);
 					url = String.format(urlEnum.getUrl(), host, port, dsName);
 				}
+				if (!DsTypeEnum.isMysqlUrl(url)) {
+					log.warn("扩展数据源 {} 的 JDBC URL 需要使用 MySQL 格式", name);
+					continue;
+				}
 
+				DataSourceProperty property = new DataSourceProperty();
+				property.setUsername(username);
+				property.setPassword(stringEncryptor.decrypt(password));
 				property.setType(HikariDataSource.class);
 				property.getHikari().setConnectionTestQuery(urlEnum.getValidationQuery());
 				property.setUrl(url);

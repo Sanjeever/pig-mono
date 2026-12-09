@@ -9,7 +9,7 @@
         <el-col :span="12" class="mb20">
           <el-form-item :label="t('datasourceconf.dsType')" prop="dsType">
             <el-select v-model="form.dsType" :placeholder="t('datasourceconf.inputdsTypeTip')">
-              <el-option :key="item.value" :label="item.label" :value="item.value" v-for="item in ds_type"></el-option>
+              <el-option label="MySQL" value="mysql" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -35,11 +35,6 @@
                 {{ item.label }}
               </el-radio>
             </el-radio-group>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12" class="mb20" v-if="form.confType === 0 && form.dsType === 'mssql'">
-          <el-form-item :label="t('datasourceconf.instance')" prop="instance">
-            <el-input v-model="form.instance" :placeholder="t('datasourceconf.inputinstanceTip')" />
           </el-form-item>
         </el-col>
         <el-col :span="12" class="mb20" v-if="form.confType === 0">
@@ -86,7 +81,7 @@ const { t } = useI18n();
 const dataFormRef = ref();
 const visible = ref(false);
 const loading = ref(false);
-const { ds_config_type, ds_type } = useDict('ds_config_type', 'ds_type');
+const { ds_config_type } = useDict('ds_config_type');
 const parserPlugins = ref<DatasourceParserPlugins>({});
 const parserPluginsLoaded = ref(false);
 
@@ -99,10 +94,9 @@ const form = reactive({
   password: undefined as string | undefined,
   createTime: '',
   updateTime: '',
-  dsType: '',
+  dsType: 'mysql',
   confType: 0,
   dsName: '',
-  instance: '',
   port: 3306,
   host: '',
 });
@@ -139,7 +133,6 @@ const dataRules = ref({
   dsType: [{ required: true, message: '数据库类型不能为空', trigger: 'blur' }],
   confType: [{ required: true, message: '配置类型不能为空', trigger: 'blur' }],
   dsName: [{ validator: rule.overLength, trigger: 'blur' }, { required: true, message: '数据库名称不能为空', trigger: 'blur' }],
-  instance: [{ validator: rule.overLength, trigger: 'blur' }, { required: true, message: '实例不能为空', trigger: 'blur' }],
   port: [{ required: true, message: '端口不能为空', trigger: 'blur' }],
   host: [{ validator: rule.overLength, trigger: 'blur' }, { required: true, message: '主机不能为空', trigger: 'blur' }],
 });

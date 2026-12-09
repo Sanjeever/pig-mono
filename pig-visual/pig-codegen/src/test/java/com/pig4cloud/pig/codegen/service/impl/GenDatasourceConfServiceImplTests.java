@@ -77,19 +77,7 @@ class GenDatasourceConfServiceImplTests {
 			"jdbc:mysql://127.0.0.1:3306/test?propertiesTransform=example.UnsafeTransform",
 			"jdbc:mysql://127.0.0.1:3306/test?serverRSAPublicKeyFile=/tmp/server-key.pem",
 			"jdbc:mysql://address=(host=127.0.0.1)(allowLoadLocalInfile=true)/test",
-			"jdbc:mysql://(host=127.0.0.1,allowUrlInLocalInfile=true)/test",
-			"jdbc:postgresql://127.0.0.1:5432/test?socketFactory=example.UnsafeSocketFactory",
-			"jdbc:postgresql://127.0.0.1:5432/test?service=unsafe-service",
-			"jdbc:postgresql://127.0.0.1:5432/test?sslkey=/tmp/client-key.pk8",
-			"jdbc:highgo://127.0.0.1:5866/test?xmlFactoryFactory=LEGACY_INSECURE",
-			"jdbc:highgo://127.0.0.1:5866/test?bulkloadCtlFile=/tmp/load.ctl",
-			"jdbc:sqlserver://127.0.0.1:1433;trustManagerClass=example.UnsafeTrustManager",
-			"jdbc:sqlserver://127.0.0.1:1433;clientCertificate=/tmp/client.pem",
-			"jdbc:oracle:thin:@127.0.0.1:1521:test?TNS_ADMIN=/tmp/wallet",
-			"jdbc:oracle:thin:@127.0.0.1:1521:test?oracle.net.wallet_location=/tmp/wallet",
-			"jdbc:db2://127.0.0.1:50000/test:pluginClassName=example.UnsafePlugin;",
-			"jdbc:db2://127.0.0.1:50000/test:traceFile=/tmp/db2.log;",
-			"jdbc:dm://127.0.0.1:5236/test?customFilter=example.UnsafeFilter" })
+			"jdbc:mysql://(host=127.0.0.1,allowUrlInLocalInfile=true)/test" })
 	void validateJdbcUrlShouldRejectUnsafeParameters(String url) {
 		assertThatThrownBy(() -> JdbcUrlSecurityValidator.validate(url)).isInstanceOf(CheckedException.class)
 			.hasMessage("JDBC URL 包含不安全参数");
@@ -97,12 +85,29 @@ class GenDatasourceConfServiceImplTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "jdbc:mysql://127.0.0.1:3306/test?characterEncoding=utf8&allowMultiQueries=true",
-			"jdbc:postgresql://127.0.0.1:5432/test?ssl=true", "jdbc:highgo://127.0.0.1:5866/test?connectTimeout=10",
-			"jdbc:sqlserver://127.0.0.1:1433;databaseName=test;encrypt=true", "jdbc:oracle:thin:@127.0.0.1:1521:test",
-			"jdbc:db2://127.0.0.1:50000/test:user=test;", "jdbc:dm://127.0.0.1:5236/test?schema=test",
+			"jdbc:mysql:loadbalance://127.0.0.1:3306,127.0.0.1:3307/test",
 			"jdbc:mysql://127.0.0.1:3306/test?note=allowLoadLocalInfile%3Dtrue" })
 	void validateJdbcUrlShouldAllowSafeParameters(String url) {
 		assertThatCode(() -> JdbcUrlSecurityValidator.validate(url)).doesNotThrowAnyException();
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "jdbc:postgresql://127.0.0.1:5432/test", "jdbc:highgo://127.0.0.1:5866/test",
+			"jdbc:sqlserver://127.0.0.1:1433;databaseName=test", "jdbc:oracle:thin:@127.0.0.1:1521:test",
+			"jdbc:db2://127.0.0.1:50000/test", "jdbc:dm://127.0.0.1:5236/test",
+			"jdbc:kingbase8://127.0.0.1:54321/test", "jdbc:mysqlOther://127.0.0.1:3306/test", "" })
+	void saveDsByEncShouldRejectUnsupportedUrlBeforeConnecting(String url) {
+		DefaultDataSourceCreator dataSourceCreator = mock(DefaultDataSourceCreator.class);
+		GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
+				dataSourceCreator);
+		GenDatasourceConf conf = new GenDatasourceConf();
+		conf.setDsType("mysql");
+		conf.setConfType(1);
+		conf.setUrl(url);
+
+		assertThatThrownBy(() -> service.saveDsByEnc(conf)).isInstanceOf(CheckedException.class)
+			.hasMessage("仅支持 MySQL JDBC URL");
+		verifyNoInteractions(dataSourceCreator);
 	}
 
 }
