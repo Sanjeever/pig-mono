@@ -227,21 +227,4 @@ public class GenTemplateServiceImpl extends ServiceImpl<GenTemplateMapper, GenTe
         return name + version;
     }
 
-    @RequiredArgsConstructor
-    private static final class ConfigAndVersion {
-
-        private final JSONObject configJsonObj;
-
-        private final String versionFile;
-
-        private JSONObject getConfigJsonObj() {
-            return configJsonObj;
-        }
-
-        private String getVersionFile() {
-            return versionFile;
-        }
-
-    }
-
 }

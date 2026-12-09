@@ -24,6 +24,7 @@ import com.pig4cloud.pig.daemon.quartz.entity.SysJobLog;
 import com.pig4cloud.pig.daemon.quartz.event.SysJobLogEvent;
 import com.pig4cloud.pig.daemon.quartz.service.SysJobService;
 import com.pig4cloud.pig.daemon.quartz.support.QuartzExecutionMetadata;
+import com.pig4cloud.pig.daemon.quartz.support.ProtectionLock;
 import com.pig4cloud.pig.daemon.quartz.support.QuartzProtectionSupport;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -86,7 +87,7 @@ public class TaskInvokUtil {
         // 更新定时任务表内的状态、执行时间、上次执行时间、下次执行时间等信息
         SysJob updateSysjob = createUpdateJob(sysJob);
         SysJobLog sysJobLog = buildBaseJobLog(sysJob, executionMetadata);
-        QuartzProtectionSupport.ProtectionLock runningLock = quartzProtectionSupport.tryAcquireRunningLock(sysJob);
+        ProtectionLock runningLock = quartzProtectionSupport.tryAcquireRunningLock(sysJob);
         try {
             if (!runningLock.isAcquired()) {
                 markRunningSkipped(sysJobLog);
@@ -142,8 +143,8 @@ public class TaskInvokUtil {
         sysJobLog.setMethodName(sysJob.getMethodName());
         sysJobLog.setMethodParamsValue(sysJob.getMethodParamsValue());
         sysJobLog.setCronExpression(sysJob.getCronExpression());
-        sysJobLog.setScheduledFireTime(executionMetadata.scheduledFireTime());
-        sysJobLog.setFireInstanceId(executionMetadata.fireInstanceId());
+        sysJobLog.setScheduledFireTime(executionMetadata.getScheduledFireTime());
+        sysJobLog.setFireInstanceId(executionMetadata.getFireInstanceId());
         sysJobLog.setDedupStatus(PigQuartzEnum.JOB_DEDUP_STATUS_NORMAL.getType());
         return sysJobLog;
     }
@@ -212,7 +213,7 @@ public class TaskInvokUtil {
      * 按需释放运行锁。
      * @param runningLock 当前任务持有的运行锁句柄
      */
-    private void releaseRunningLockIfNecessary(QuartzProtectionSupport.ProtectionLock runningLock) {
+    private void releaseRunningLockIfNecessary(ProtectionLock runningLock) {
         if (runningLock.isAcquired()) {
             quartzProtectionSupport.releaseRunningLock(runningLock);
         }

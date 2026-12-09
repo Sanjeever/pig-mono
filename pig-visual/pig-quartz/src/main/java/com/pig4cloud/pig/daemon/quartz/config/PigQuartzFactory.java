@@ -22,6 +22,7 @@ import com.pig4cloud.pig.daemon.quartz.entity.SysJob;
 import com.pig4cloud.pig.daemon.quartz.entity.SysJobLog;
 import com.pig4cloud.pig.daemon.quartz.event.SysJobLogEvent;
 import com.pig4cloud.pig.daemon.quartz.support.QuartzExecutionMetadata;
+import com.pig4cloud.pig.daemon.quartz.support.ProtectionLock;
 import com.pig4cloud.pig.daemon.quartz.support.QuartzProtectionSupport;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -64,8 +65,7 @@ public class PigQuartzFactory implements Job {
         QuartzExecutionMetadata executionMetadata = quartzProtectionSupport.buildExecutionMetadata(jobExecutionContext,
                 jobExecutionContext.getTrigger());
         if (quartzProtectionSupport.isProtectionEnabled()) {
-            QuartzProtectionSupport.ProtectionLock protectionLock = quartzProtectionSupport
-                .tryAcquireFireDedupLock(sysJob, executionMetadata);
+            ProtectionLock protectionLock = quartzProtectionSupport.tryAcquireFireDedupLock(sysJob, executionMetadata);
             if (!protectionLock.isAcquired()) {
                 publishSkippedLog(sysJob, executionMetadata);
                 return;
@@ -107,8 +107,8 @@ public class PigQuartzFactory implements Job {
             .jobMessage(PigQuartzEnum.JOB_DEDUP_STATUS_DUPLICATE_FIRE.getDescription())
             .jobLogStatus(PigQuartzEnum.JOB_LOG_STATUS_SUCCESS.getType())
             .dedupStatus(PigQuartzEnum.JOB_DEDUP_STATUS_DUPLICATE_FIRE.getType())
-            .scheduledFireTime(executionMetadata.scheduledFireTime())
-            .fireInstanceId(executionMetadata.fireInstanceId())
+            .scheduledFireTime(executionMetadata.getScheduledFireTime())
+            .fireInstanceId(executionMetadata.getFireInstanceId())
             .build();
     }
 

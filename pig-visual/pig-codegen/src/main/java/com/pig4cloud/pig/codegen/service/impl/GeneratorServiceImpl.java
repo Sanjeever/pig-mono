@@ -154,13 +154,10 @@ public class GeneratorServiceImpl implements GeneratorService {
             String content = VelocityKit.renderStr(templateCode, dataModel);
             String path = VelocityKit.renderStr(generatorPath, dataModel);
 
-            // 使用 map 简化代码
-            result.add(new HashMap<>(4) {
-                {
-                    put("code", content);
-                    put("codePath", path);
-                }
-            });
+            Map<String, String> preview = new HashMap<>(4);
+            preview.put("code", content);
+            preview.put("codePath", path);
+            result.add(preview);
         }
 
         return result;

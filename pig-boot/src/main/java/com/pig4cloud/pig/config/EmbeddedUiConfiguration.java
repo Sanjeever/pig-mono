@@ -50,7 +50,7 @@ public class EmbeddedUiConfiguration implements WebMvcConfigurer {
     @Bean
     @Order(Ordered.HIGHEST_PRECEDENCE)
     SecurityFilterChain embeddedUiSecurityFilterChain(HttpSecurity http) throws Exception {
-        var paths = PathPatternRequestMatcher.withDefaults();
+        PathPatternRequestMatcher.Builder paths = PathPatternRequestMatcher.withDefaults();
         http.securityMatchers(matchers -> {
             for (HttpMethod method : new HttpMethod[] { HttpMethod.GET, HttpMethod.HEAD }) {
                 matchers.requestMatchers(paths.matcher(method, "/"), paths.matcher(method, "/assets/**"));

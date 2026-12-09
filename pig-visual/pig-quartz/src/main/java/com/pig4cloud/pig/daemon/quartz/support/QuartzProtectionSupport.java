@@ -4,7 +4,6 @@ import cn.hutool.core.util.IdUtil;
 import com.pig4cloud.pig.common.data.cache.RedisUtils;
 import com.pig4cloud.pig.daemon.quartz.config.QuartzProtectionProperties;
 import com.pig4cloud.pig.daemon.quartz.entity.SysJob;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.quartz.JobExecutionContext;
 import org.quartz.Trigger;
@@ -73,7 +72,7 @@ public class QuartzProtectionSupport {
             return ProtectionLock.disabled();
         }
         String token = IdUtil.fastSimpleUUID();
-        String lockKey = FIRE_DEDUP_KEY_PREFIX + sysJob.getJobId() + ":" + metadata.scheduledFireTime().getTime();
+        String lockKey = FIRE_DEDUP_KEY_PREFIX + sysJob.getJobId() + ":" + metadata.getScheduledFireTime().getTime();
         boolean acquired = RedisUtils.getLock(lockKey, token, toExpireSeconds(properties.getFireDedupTtlSeconds()));
         return new ProtectionLock(lockKey, token, acquired, false);
     }
@@ -98,10 +97,10 @@ public class QuartzProtectionSupport {
      * @param protectionLock 当前持有的锁句柄，为空或不可释放时直接忽略
      */
     public void releaseRunningLock(ProtectionLock protectionLock) {
-        if (protectionLock == null || !protectionLock.releasable || !protectionLock.acquired) {
+        if (protectionLock == null || !protectionLock.isReleasable() || !protectionLock.isAcquired()) {
             return;
         }
-        RedisUtils.releaseLock(protectionLock.lockKey, protectionLock.token);
+        RedisUtils.releaseLock(protectionLock.getLockKey(), protectionLock.getToken());
     }
 
     /**
@@ -114,41 +113,6 @@ public class QuartzProtectionSupport {
             return 1;
         }
         return expireSeconds > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) expireSeconds;
-    }
-
-    @Getter
-    public static final class ProtectionLock {
-
-        private final String lockKey;
-
-        private final String token;
-
-        private final boolean acquired;
-
-        private final boolean releasable;
-
-        /**
-         * 创建一个锁句柄。
-         * @param lockKey Redis 锁键，防护关闭时允许为空
-         * @param token 当前线程持有的锁值，防护关闭时允许为空
-         * @param acquired 是否已成功获取锁
-         * @param releasable 当前锁是否需要在结束时释放
-         */
-        public ProtectionLock(String lockKey, String token, boolean acquired, boolean releasable) {
-            this.lockKey = lockKey;
-            this.token = token;
-            this.acquired = acquired;
-            this.releasable = releasable;
-        }
-
-        /**
-         * 创建一个“防护关闭”场景下的空锁句柄。
-         * @return 视为已获取且无需释放的空锁句柄
-         */
-        public static ProtectionLock disabled() {
-            return new ProtectionLock(null, null, true, false);
-        }
-
     }
 
 }

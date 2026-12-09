@@ -1,5 +1,6 @@
 package com.pig4cloud.pig.daemon.quartz.support;
 
+import lombok.Value;
 import org.quartz.Trigger;
 
 import java.util.Date;
@@ -11,8 +12,16 @@ import java.util.Date;
  * 中取值，也便于记录排查日志。
  * </p>
  */
-public record QuartzExecutionMetadata(Date scheduledFireTime, String fireInstanceId, String triggerType,
-        String dedupSource) {
+@Value
+public class QuartzExecutionMetadata {
+
+    private final Date scheduledFireTime;
+
+    private final String fireInstanceId;
+
+    private final String triggerType;
+
+    private final String dedupSource;
 
     /**
      * 根据 Quartz 原生触发器构建执行元数据。
