@@ -27,11 +27,20 @@ jobs:
           cache: pnpm
           cache-dependency-path: pig-ui/pnpm-lock.yaml
 
-      - name: 构建管理端
+      - name: 安装前端依赖
+        working-directory: pig-ui
+        run: pnpm install --frozen-lockfile
+
+      - name: 检查前端代码与格式
         working-directory: pig-ui
         run: |
-          pnpm install --frozen-lockfile
-          pnpm build
+          pnpm lint
+          pnpm lint:vue
+          pnpm fmt:check
+
+      - name: 构建管理端
+        working-directory: pig-ui
+        run: pnpm build
 
       - uses: actions/setup-java@v5
         with:
