@@ -14,7 +14,7 @@
 
 在 `pig-ui` 使用 Node.js 22.12+ 和项目锁定的 pnpm 版本，运行 `pnpm install --frozen-lockfile` 和 `pnpm build`。开发时用 `pnpm dev`，Vite 将 `/admin/**` 代理至 `pig-boot`。
 
-在根目录运行 `mvn -B -ntp -DskipTests=false clean verify`。交付物为 `pig-boot/target/pig-boot.jar` 和 `pig-ui/dist`。运行同一个 JAR 可启用内嵌页面，或关闭内嵌映射后由独立站点发布前端。运行配置与代理示例见 [README.md](README.md)。
+在根目录运行 `mvn -B -ntp -DskipTests=false clean verify`。交付物为 `pig-boot/target/pig-boot.jar` 和 `pig-ui/dist`。运行同一个 JAR 可启用内嵌页面，或关闭内嵌映射后由独立站点发布前端。运行配置与代理示例见[部署指南](docs/deployment.md)。
 
 Java 源码每级缩进使用四个空格。`mvn spring-javaformat:apply` 会格式化源码，`mvn spring-javaformat:validate` 会检查格式。
 

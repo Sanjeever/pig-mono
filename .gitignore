@@ -65,7 +65,8 @@ node_modules
 
 ### claude code ###
 .claude
-docs
+
+### local documentation plans ###
 docs/plans/
 
 ### test
