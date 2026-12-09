@@ -1,6 +1,5 @@
 package com.pig4cloud.pig.common.log.util;
 
-import com.fasterxml.jackson.annotation.JsonFilter;
 import com.fasterxml.jackson.databind.Module;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
@@ -73,11 +72,6 @@ public class JacksonSensitiveFieldUtil {
     @SneakyThrows
     public static String writeValueAsString(Object value) {
         return objectMapper.writeValueAsString(value);
-    }
-
-    @JsonFilter("filter properties by name")
-    private static class PropertyFilterMixIn {
-
     }
 
 }

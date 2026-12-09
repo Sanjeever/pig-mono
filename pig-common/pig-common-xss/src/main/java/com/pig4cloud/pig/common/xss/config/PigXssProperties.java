@@ -48,7 +48,7 @@ public class PigXssProperties {
     /**
      * 模式：clear 清理（默认），escape 转义
      */
-    private Mode mode = Mode.clear;
+    private XssMode mode = XssMode.clear;
 
     /**
      * [clear 专用] prettyPrint，默认关闭： 保留换行
@@ -69,18 +69,5 @@ public class PigXssProperties {
      * 放行的路由，默认为空
      */
     private List<String> pathExcludePatterns = new ArrayList<>();
-
-    public enum Mode {
-
-        /**
-         * 清理
-         */
-        clear,
-        /**
-         * 转义
-         */
-        escape;
-
-    }
 
 }

@@ -18,7 +18,7 @@ package com.pig4cloud.pig.admin.api.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.spring.activerecord.Model;
-import com.pig4cloud.pig.common.core.util.ValidGroup;
+import com.pig4cloud.pig.common.core.util.InsertValidationGroup;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -70,7 +70,7 @@ public class SysSocialDetails extends Model<SysSocialDetails> {
     /**
      * app_secret
      */
-    @NotBlank(message = "密钥不能为空", groups = { ValidGroup.Insert.class })
+    @NotBlank(message = "密钥不能为空", groups = { InsertValidationGroup.class })
     @Schema(description = "app secret")
     private String appSecret;
 

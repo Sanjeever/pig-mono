@@ -18,6 +18,7 @@
 package com.pig4cloud.pig.common.core.web;
 
 import com.pig4cloud.pig.common.core.constant.CommonConstants;
+import com.pig4cloud.pig.common.core.util.R;
 import java.sql.SQLException;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.BadSqlGrammarException;
@@ -42,7 +43,7 @@ class GlobalBizExceptionHandlerTests {
         BadSqlGrammarException exception = new BadSqlGrammarException("badSqlGrammar", sql,
                 new SQLException("syntax error"));
 
-        var result = handler.handleDataAccessException(exception);
+        R<?> result = handler.handleDataAccessException(exception);
 
         assertThat(result.getCode()).isEqualTo(CommonConstants.FAIL);
         assertThat(result.getMsg()).isEqualTo("数据库调用异常，请联系管理员处理");

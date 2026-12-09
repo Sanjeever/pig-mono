@@ -8,6 +8,7 @@ import com.pig4cloud.pig.admin.api.entity.SysDept;
 import com.pig4cloud.pig.admin.api.entity.SysUser;
 import com.pig4cloud.pig.common.core.constant.CacheConstants;
 import com.pig4cloud.pig.common.core.util.SpringContextHolder;
+import com.pig4cloud.pig.common.core.util.R;
 import org.springframework.context.support.StaticApplicationContext;
 import org.springframework.context.support.ResourceBundleMessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -43,24 +44,24 @@ class SysUserDeptSwitchTests {
         previousLocale = LocaleContextHolder.getLocale();
         previousContext = ReflectionTestUtils.getField(SpringContextHolder.class, "applicationContext");
         context = new StaticApplicationContext();
-        var messages = new ResourceBundleMessageSource();
+        ResourceBundleMessageSource messages = new ResourceBundleMessageSource();
         messages.setBasename("i18n/messages");
         context.getBeanFactory().registerSingleton("pigMessageSource", messages);
-        var securityMessages = new ResourceBundleMessageSource();
+        ResourceBundleMessageSource securityMessages = new ResourceBundleMessageSource();
         securityMessages.setBasename("errors/messages");
         context.getBeanFactory().registerSingleton("securityMessageSource", securityMessages);
         new SpringContextHolder().setApplicationContext(context);
         TableInfoHelper.initTableInfo(new MapperBuilderAssistant(new MybatisConfiguration(), "user"), SysUser.class);
         service = mock(SysUserServiceImpl.class, CALLS_REAL_METHODS);
-        var cacheManager = mock(CacheManager.class);
+        CacheManager cacheManager = mock(CacheManager.class);
         cache = mock(Cache.class);
         ReflectionTestUtils.setField(service, "cacheManager", cacheManager);
         when(cacheManager.getCache(CacheConstants.USER_DETAILS)).thenReturn(cache);
-        var user = mock(PigUser.class);
+        PigUser user = mock(PigUser.class);
         when(user.getId()).thenReturn(1001L);
         when(user.getUsername()).thenReturn("dept-user");
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(user, null));
-        var dept = new SysDept();
+        SysDept dept = new SysDept();
         dept.setDeptId(10L);
         doReturn(List.of(dept)).when(service).getUserDeptList();
         doReturn(true).when(service).update(any(Wrapper.class));
@@ -77,9 +78,9 @@ class SysUserDeptSwitchTests {
     @Test
     void switchesToAssociatedDepartmentAndEvictsUserCache() {
         assertThat(service.updateUserDept(10L).getData()).isTrue();
-        var condition = ArgumentCaptor.forClass(Wrapper.class);
+        ArgumentCaptor<Wrapper<SysUser>> condition = ArgumentCaptor.captor();
         verify(service).update(condition.capture());
-        var update = (LambdaUpdateWrapper<?>) condition.getValue();
+        LambdaUpdateWrapper<?> update = (LambdaUpdateWrapper<?>) condition.getValue();
         assertThat(update.getSqlSegment()).contains("user_id");
         assertThat(update.getSqlSet()).contains("dept_id");
         assertThat(update.getParamNameValuePairs().values()).containsExactlyInAnyOrder(10L, 1001L);
@@ -91,7 +92,7 @@ class SysUserDeptSwitchTests {
         for (Locale locale : List.of(Locale.CHINA, Locale.ENGLISH)) {
             LocaleContextHolder.setLocale(locale);
             for (Long deptId : new Long[] { 20L, null }) {
-                var result = service.updateUserDept(deptId);
+                R<Boolean> result = service.updateUserDept(deptId);
                 assertThat(result.getCode()).isEqualTo(CommonConstants.FAIL);
                 assertThat(result.getMsg()).isEqualTo(Locale.CHINA.equals(locale) ? "权限不足,不允许访问" : "Access is denied");
             }

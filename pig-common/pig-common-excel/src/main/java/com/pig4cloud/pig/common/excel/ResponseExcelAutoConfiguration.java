@@ -1,7 +1,6 @@
 package com.pig4cloud.pig.common.excel;
 
 import com.pig4cloud.pig.common.excel.aop.DynamicNameAspect;
-import com.pig4cloud.pig.common.excel.aop.RequestExcelArgumentResolver;
 import com.pig4cloud.pig.common.excel.aop.ResponseExcelReturnValueHandler;
 import com.pig4cloud.pig.common.excel.config.ExcelConfigProperties;
 import com.pig4cloud.pig.common.excel.processor.NameProcessor;
@@ -12,7 +11,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
-import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.HandlerMethodReturnValueHandler;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter;
@@ -57,12 +55,7 @@ public class ResponseExcelAutoConfiguration {
      */
     @Bean
     public WebMvcConfigurer excelWebMvcConfigurer() {
-        return new WebMvcConfigurer() {
-            @Override
-            public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
-                resolvers.add(new RequestExcelArgumentResolver());
-            }
-        };
+        return new ExcelWebMvcConfigurer();
     }
 
     /**

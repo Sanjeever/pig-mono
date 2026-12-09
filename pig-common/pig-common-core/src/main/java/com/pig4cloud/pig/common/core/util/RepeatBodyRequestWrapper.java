@@ -16,7 +16,6 @@
 
 package com.pig4cloud.pig.common.core.util;
 
-import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletInputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletRequestWrapper;
@@ -25,7 +24,6 @@ import org.springframework.util.ObjectUtils;
 import org.springframework.util.StreamUtils;
 
 import java.io.BufferedReader;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.HashMap;
@@ -58,28 +56,7 @@ public class RepeatBodyRequestWrapper extends HttpServletRequestWrapper {
 
     @Override
     public ServletInputStream getInputStream() {
-        final ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(this.bodyByteArray);
-        return new ServletInputStream() {
-            @Override
-            public boolean isFinished() {
-                return byteArrayInputStream.available() == 0;
-            }
-
-            @Override
-            public boolean isReady() {
-                return true; // 可以读取
-            }
-
-            @Override
-            public void setReadListener(ReadListener readListener) {
-                // doNothing
-            }
-
-            @Override
-            public int read() {
-                return byteArrayInputStream.read();
-            }
-        };
+        return new RepeatBodyInputStream(this.bodyByteArray);
     }
 
     private static byte[] getByteBody(HttpServletRequest request) {

@@ -18,6 +18,7 @@ package com.pig4cloud.pig.common.xss.core;
 
 import cn.hutool.core.util.CharsetUtil;
 import com.pig4cloud.pig.common.xss.config.PigXssProperties;
+import com.pig4cloud.pig.common.xss.config.XssMode;
 import com.pig4cloud.pig.common.xss.utils.XssUtil;
 import lombok.RequiredArgsConstructor;
 import org.jsoup.Jsoup;
@@ -43,8 +44,8 @@ public class DefaultXssCleaner implements XssCleaner {
         if (StringUtil.isBlank(bodyHtml)) {
             return bodyHtml;
         }
-        PigXssProperties.Mode mode = properties.getMode();
-        if (PigXssProperties.Mode.escape == mode) {
+        XssMode mode = properties.getMode();
+        if (XssMode.escape == mode) {
             // html 转义
             return HtmlUtils.htmlEscape(bodyHtml, CharsetUtil.UTF_8);
         }

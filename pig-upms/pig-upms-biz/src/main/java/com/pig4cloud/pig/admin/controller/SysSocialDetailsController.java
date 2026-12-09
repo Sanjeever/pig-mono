@@ -24,7 +24,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.pig4cloud.pig.admin.api.entity.SysSocialDetails;
 import com.pig4cloud.pig.admin.service.SysSocialDetailsService;
 import com.pig4cloud.pig.common.core.util.R;
-import com.pig4cloud.pig.common.core.util.ValidGroup;
+import com.pig4cloud.pig.common.core.util.UpdateValidationGroup;
 import com.pig4cloud.pig.common.log.annotation.SysLog;
 import com.pig4cloud.pig.common.security.annotation.HasPermission;
 import com.pig4cloud.pig.common.security.annotation.Inner;
@@ -112,7 +112,7 @@ public class SysSocialDetailsController {
     @SysLog("修改三方信息")
     @PutMapping
     @HasPermission("sys_social_details_edit")
-    public R updateById(@Validated({ ValidGroup.Update.class }) @RequestBody SysSocialDetails sysSocialDetails) {
+    public R updateById(@Validated({ UpdateValidationGroup.class }) @RequestBody SysSocialDetails sysSocialDetails) {
         sysSocialDetailsService.updateById(sysSocialDetails);
         return R.ok(Boolean.TRUE);
     }

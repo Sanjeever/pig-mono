@@ -18,17 +18,18 @@ public enum StringArrayConverter implements Converter<String[]> {
     /**
      * 实例
      */
-    INSTANCE,
+    INSTANCE(CellDataTypeEnum.STRING),
 
     /**
      * 未指定目标单元格类型时，FESOD 使用 null 作为导出转换器的类型键。
      */
-    WRITE_INSTANCE {
-        @Override
-        public CellDataTypeEnum supportExcelTypeKey() {
-            return null;
-        }
-    };
+    WRITE_INSTANCE(null);
+
+    private final CellDataTypeEnum excelType;
+
+    StringArrayConverter(CellDataTypeEnum excelType) {
+        this.excelType = excelType;
+    }
 
     @Override
     public Class<?> supportJavaTypeKey() {
@@ -37,7 +38,7 @@ public enum StringArrayConverter implements Converter<String[]> {
 
     @Override
     public CellDataTypeEnum supportExcelTypeKey() {
-        return CellDataTypeEnum.STRING;
+        return excelType;
     }
 
     @Override

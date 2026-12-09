@@ -1,6 +1,7 @@
 package com.pig4cloud.pig.common.datasource.config;
 
 import com.baomidou.dynamic.datasource.creator.DefaultDataSourceCreator;
+import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
 import com.pig4cloud.pig.common.datasource.support.DataSourceConstants;
 import org.jasypt.encryption.StringEncryptor;
 import org.junit.jupiter.api.Test;
@@ -10,8 +11,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -58,24 +61,15 @@ class JdbcDynamicDataSourceProviderTests {
         when(rows.getInt(DataSourceConstants.DS_CONFIG_TYPE)).thenReturn(1);
         when(rows.getString(DataSourceConstants.DS_JDBC_URL)).thenReturn("jdbc:mysql://localhost:3306/codegen");
 
-        var sources = newProvider(properties).executeStmt(statement);
+        Map<String, DataSourceProperty> sources = newProvider(properties).executeStmt(statement);
 
         assertThat(sources).containsOnlyKeys("codegen_mysql");
         assertThat(sources.get("codegen_mysql").getUrl()).isEqualTo("jdbc:mysql://localhost:3306/codegen");
     }
 
     private static JdbcDynamicDataSourceProvider newProvider(DynamicDataSourceQueryProperties queryProperties) {
-        StringEncryptor stringEncryptor = new StringEncryptor() {
-            @Override
-            public String encrypt(String message) {
-                return message;
-            }
-
-            @Override
-            public String decrypt(String encryptedMessage) {
-                return encryptedMessage;
-            }
-        };
+        StringEncryptor stringEncryptor = mock(StringEncryptor.class);
+        when(stringEncryptor.decrypt(nullable(String.class))).thenAnswer(invocation -> invocation.getArgument(0));
         return new JdbcDynamicDataSourceProvider(new DefaultDataSourceCreator(), stringEncryptor,
                 new DataSourceProperties(), queryProperties);
     }

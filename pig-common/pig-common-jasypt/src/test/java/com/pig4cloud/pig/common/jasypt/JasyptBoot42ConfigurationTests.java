@@ -36,7 +36,7 @@ class JasyptBoot42ConfigurationTests {
             .run(context -> {
                 assertThat(context).hasNotFailed();
                 assertThat(context.getBean("enableEncryptablePropertySourcesPostProcessor"))
-                    .isInstanceOf(JasyptBoot42Configuration.Boot42EncryptablePostProcessor.class);
+                    .isInstanceOf(Boot42EncryptablePostProcessor.class);
                 assertThat(context.getEnvironment().getProperty("sample.property")).isEqualTo("decrypted-value");
                 assertThat(context.getEnvironment().getProperty("sample.reference")).isEqualTo("decrypted-value");
                 assertThat(Binder.get(context.getEnvironment()).bind("sample.environment", String.class).get())
