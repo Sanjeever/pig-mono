@@ -20,6 +20,13 @@ Java 源码每级缩进使用四个空格。`mvn spring-javaformat:apply` 会格
 
 按改动运行最小有效验证。缺陷修复用失败测试复现后验证修复，新增校验覆盖无效输入。沿用 `spring-boot-starter-test` 中的 JUnit 5、AssertJ 和 Mockito。测试类以 `Tests.java` 结尾，测试数据放在对应模块的 `src/test/resources`。交付前用同一套产物验证两种部署。
 
+## Java 开发约定
+
+- 禁止声明 `record`。数据类优先使用顶层 Java POJO 和 Lombok。迁移时保留不可变性、构造校验及现有序列化字段。
+- 禁止声明嵌套类型，包括静态成员类、内部类、局部类、匿名类、嵌套接口、枚举和注解。将类型定义移到同包独立文件，优先使用包级可见性。可引用第三方库的嵌套类型。
+- 禁止使用 `var` 声明局部变量、资源或 Lambda 参数。需要声明类型时写出具体类型。普通 Lambda 参数可沿用类型推断。
+- Checkstyle 覆盖手写生产和测试 Java 源码。根目录运行 `mvn -B -ntp validate` 即可检查，CI 的 Maven 构建会自动执行。
+
 ## 前端开发约定
 
 以下路径以 `pig-ui/` 为基准。源码位于 `src/`，使用 `/@/` 别名导入。功能页面以 `views/<功能>/index.vue` 为入口，共享组件放在 `components/`，布局放在 `layout/`。静态资源放在 `public/`，SVG 图标放在 `src/assets/icons/`，由 Vite 的 `svgBuilder` 处理。
