@@ -29,13 +29,13 @@ import com.pig4cloud.pig.common.security.util.SecurityUtils;
  */
 public class PigSecurityUserContextHolder implements UserContextHolder {
 
-	@Override
-	public UserContext get() {
-		PigUser user = SecurityUtils.getUser();
-		if (user == null) {
-			return null;
-		}
-		return new PigUserContextAdapter(user);
-	}
+    @Override
+    public UserContext get() {
+        PigUser user = SecurityUtils.getUser();
+        if (user == null) {
+            return null;
+        }
+        return new PigUserContextAdapter(user);
+    }
 
 }

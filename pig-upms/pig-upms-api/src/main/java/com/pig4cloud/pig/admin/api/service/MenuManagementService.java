@@ -27,8 +27,8 @@ import java.util.List;
 
 public interface MenuManagementService {
 
-	List<SysMenu> getMenuDetails(SysMenu query);
+    List<SysMenu> getMenuDetails(SysMenu query);
 
-	R<SysMenu> saveMenu(@Valid SysMenu menu);
+    R<SysMenu> saveMenu(@Valid SysMenu menu);
 
 }

@@ -14,26 +14,26 @@ import org.springframework.security.oauth2.server.authorization.token.OAuth2Toke
  */
 public class CustomeOAuth2TokenCustomizer implements OAuth2TokenCustomizer<OAuth2TokenClaimsContext> {
 
-	/**
-	 * Customize the OAuth 2.0 Token attributes.
-	 * @param context the context containing the OAuth 2.0 Token attributes
-	 */
-	@Override
-	public void customize(OAuth2TokenClaimsContext context) {
-		OAuth2TokenClaimsSet.Builder claims = context.getClaims();
-		claims.claim(SecurityConstants.DETAILS_LICENSE, SecurityConstants.PIG_LICENSE);
-		String clientId = context.getAuthorizationGrant().getName();
-		claims.claim(SecurityConstants.CLIENT_ID, clientId);
-		claims.claim(SecurityConstants.ACTIVE, Boolean.TRUE);
+    /**
+     * Customize the OAuth 2.0 Token attributes.
+     * @param context the context containing the OAuth 2.0 Token attributes
+     */
+    @Override
+    public void customize(OAuth2TokenClaimsContext context) {
+        OAuth2TokenClaimsSet.Builder claims = context.getClaims();
+        claims.claim(SecurityConstants.DETAILS_LICENSE, SecurityConstants.PIG_LICENSE);
+        String clientId = context.getAuthorizationGrant().getName();
+        claims.claim(SecurityConstants.CLIENT_ID, clientId);
+        claims.claim(SecurityConstants.ACTIVE, Boolean.TRUE);
 
-		// 客户端模式不返回具体用户信息
-		if (SecurityConstants.CLIENT_CREDENTIALS.equals(context.getAuthorizationGrantType().getValue())) {
-			return;
-		}
+        // 客户端模式不返回具体用户信息
+        if (SecurityConstants.CLIENT_CREDENTIALS.equals(context.getAuthorizationGrantType().getValue())) {
+            return;
+        }
 
-		PigUser pigUser = (PigUser) context.getPrincipal().getPrincipal();
-		claims.claim(SecurityConstants.DETAILS_USER_ID, pigUser.getId().toString());
-		claims.claim(SecurityConstants.DETAILS_USERNAME, pigUser.getUsername());
-	}
+        PigUser pigUser = (PigUser) context.getPrincipal().getPrincipal();
+        claims.claim(SecurityConstants.DETAILS_USER_ID, pigUser.getId().toString());
+        claims.claim(SecurityConstants.DETAILS_USERNAME, pigUser.getUsername());
+    }
 
 }

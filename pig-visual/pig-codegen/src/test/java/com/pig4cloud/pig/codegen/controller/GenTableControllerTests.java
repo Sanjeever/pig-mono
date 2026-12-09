@@ -14,30 +14,30 @@ import static org.mockito.Mockito.when;
 
 class GenTableControllerTests {
 
-	private final GenTableColumnService tableColumnService = mock(GenTableColumnService.class);
+    private final GenTableColumnService tableColumnService = mock(GenTableColumnService.class);
 
-	private final GenTableService tableService = mock(GenTableService.class);
+    private final GenTableService tableService = mock(GenTableService.class);
 
-	private final GenTableController controller = new GenTableController(tableColumnService, tableService);
+    private final GenTableController controller = new GenTableController(tableColumnService, tableService);
 
-	@Test
-	void rejectsIssue1273PayloadBeforeCallingService() throws Exception {
-		String tableName = "fcrawler_demo_item WHERE 1=EXTRACTVALUE(1,CONCAT(0x7e,user(),0x7e))#";
+    @Test
+    void rejectsIssue1273PayloadBeforeCallingService() throws Exception {
+        String tableName = "fcrawler_demo_item WHERE 1=EXTRACTVALUE(1,CONCAT(0x7e,user(),0x7e))#";
 
-		R result = controller.getColumn("master", tableName);
+        R result = controller.getColumn("master", tableName);
 
-		assertThat(result.isOk()).isFalse();
-		assertThat(result.getMsg()).isEqualTo("非法内容");
-		verifyNoInteractions(tableService);
-	}
+        assertThat(result.isOk()).isFalse();
+        assertThat(result.getMsg()).isEqualTo("非法内容");
+        verifyNoInteractions(tableService);
+    }
 
-	@Test
-	void acceptsRegularTableName() throws Exception {
-		when(tableService.queryTableColumn("master", "sys_user")).thenReturn(List.of());
+    @Test
+    void acceptsRegularTableName() throws Exception {
+        when(tableService.queryTableColumn("master", "sys_user")).thenReturn(List.of());
 
-		R result = controller.getColumn("master", "sys_user");
+        R result = controller.getColumn("master", "sys_user");
 
-		assertThat(result.isOk()).isTrue();
-	}
+        assertThat(result.isOk()).isTrue();
+    }
 
 }

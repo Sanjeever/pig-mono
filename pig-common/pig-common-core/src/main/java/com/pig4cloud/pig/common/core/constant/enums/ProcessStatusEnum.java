@@ -28,19 +28,19 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum ProcessStatusEnum {
 
-	/**
-	 * 激活
-	 */
-	ACTIVE("active"),
+    /**
+     * 激活
+     */
+    ACTIVE("active"),
 
-	/**
-	 * 暂停
-	 */
-	SUSPEND("suspend");
+    /**
+     * 暂停
+     */
+    SUSPEND("suspend");
 
-	/**
-	 * 状态
-	 */
-	private final String status;
+    /**
+     * 状态
+     */
+    private final String status;
 
 }

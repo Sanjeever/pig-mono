@@ -13,10 +13,10 @@ import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
  */
 public class PigLongModule extends SimpleModule {
 
-	public PigLongModule() {
-		super("PigLongModule");
-		this.addSerializer(Long.class, ToStringSerializer.instance);
-		this.addSerializer(Long.TYPE, ToStringSerializer.instance);
-	}
+    public PigLongModule() {
+        super("PigLongModule");
+        this.addSerializer(Long.class, ToStringSerializer.instance);
+        this.addSerializer(Long.TYPE, ToStringSerializer.instance);
+    }
 
 }

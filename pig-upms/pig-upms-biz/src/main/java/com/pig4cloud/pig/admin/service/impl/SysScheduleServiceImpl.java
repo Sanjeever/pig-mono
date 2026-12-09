@@ -42,40 +42,40 @@ import java.util.Objects;
  */
 @Service
 public class SysScheduleServiceImpl extends ServiceImpl<SysScheduleMapper, SysScheduleEntity>
-		implements SysScheduleService {
+        implements SysScheduleService {
 
-	/**
-	 * 根据范围获取计划列表
-	 * @param page 分页对象
-	 * @param sysSchedule 计划实体对象
-	 * @return 分页对象
-	 */
-	@Override
-	public IPage<SysScheduleEntity> getScheduleByScope(Page page, SysScheduleEntity sysSchedule) {
-		LambdaQueryWrapper<SysScheduleEntity> wrapper = Wrappers.lambdaQuery();
-		wrapper.like(StrUtil.isNotBlank(sysSchedule.getTitle()), SysScheduleEntity::getTitle, sysSchedule.getTitle());
-		wrapper.like(StrUtil.isNotBlank(sysSchedule.getScheduleType()), SysScheduleEntity::getScheduleType,
-				sysSchedule.getScheduleType());
-		wrapper.eq(Objects.nonNull(sysSchedule.getScheduleDate()), SysScheduleEntity::getScheduleDate,
-				sysSchedule.getScheduleDate());
-		return this.page(page, wrapper);
-	}
+    /**
+     * 根据范围获取计划列表
+     * @param page 分页对象
+     * @param sysSchedule 计划实体对象
+     * @return 分页对象
+     */
+    @Override
+    public IPage<SysScheduleEntity> getScheduleByScope(Page page, SysScheduleEntity sysSchedule) {
+        LambdaQueryWrapper<SysScheduleEntity> wrapper = Wrappers.lambdaQuery();
+        wrapper.like(StrUtil.isNotBlank(sysSchedule.getTitle()), SysScheduleEntity::getTitle, sysSchedule.getTitle());
+        wrapper.like(StrUtil.isNotBlank(sysSchedule.getScheduleType()), SysScheduleEntity::getScheduleType,
+                sysSchedule.getScheduleType());
+        wrapper.eq(Objects.nonNull(sysSchedule.getScheduleDate()), SysScheduleEntity::getScheduleDate,
+                sysSchedule.getScheduleDate());
+        return this.page(page, wrapper);
+    }
 
-	/**
-	 * 根据月份查询日程列表
-	 * @param startDate 本周开始日期
-	 * @param endDate 本周结束日期
-	 * @return 日程列表
-	 */
-	@Override
-	public List<SysScheduleEntity> selectListByScope(LocalDate startDate, LocalDate endDate) {
-		DateTime beginOfWeek = DateUtil.beginOfWeek(DateUtil.date());
-		DateTime endOfWeek = DateUtil.endOfWeek(DateUtil.date());
-		LambdaQueryWrapper<SysScheduleEntity> wrapper = Wrappers.lambdaQuery();
-		wrapper.between(SysScheduleEntity::getScheduleDate, Objects.isNull(startDate) ? beginOfWeek : startDate,
-				Objects.isNull(endDate) ? endOfWeek : endDate);
-		wrapper.ne(SysScheduleEntity::getScheduleState, ScheduleStateEnum.END.getCode());
-		return this.list(wrapper);
-	}
+    /**
+     * 根据月份查询日程列表
+     * @param startDate 本周开始日期
+     * @param endDate 本周结束日期
+     * @return 日程列表
+     */
+    @Override
+    public List<SysScheduleEntity> selectListByScope(LocalDate startDate, LocalDate endDate) {
+        DateTime beginOfWeek = DateUtil.beginOfWeek(DateUtil.date());
+        DateTime endOfWeek = DateUtil.endOfWeek(DateUtil.date());
+        LambdaQueryWrapper<SysScheduleEntity> wrapper = Wrappers.lambdaQuery();
+        wrapper.between(SysScheduleEntity::getScheduleDate, Objects.isNull(startDate) ? beginOfWeek : startDate,
+                Objects.isNull(endDate) ? endOfWeek : endDate);
+        wrapper.ne(SysScheduleEntity::getScheduleState, ScheduleStateEnum.END.getCode());
+        return this.list(wrapper);
+    }
 
 }

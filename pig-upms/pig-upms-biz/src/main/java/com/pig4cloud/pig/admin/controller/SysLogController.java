@@ -54,61 +54,61 @@ import java.util.Objects;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class SysLogController {
 
-	private final SysLogService sysLogService;
+    private final SysLogService sysLogService;
 
-	/**
-	 * 简单分页查询
-	 * @param page 分页对象
-	 * @param sysLog 系统日志
-	 * @return
-	 */
-	@GetMapping("/page")
-	@HasPermission("sys_log_view")
-	public R getLogPage(@ParameterObject Page page, @ParameterObject SysLogDTO sysLog) {
-		return R.ok(sysLogService.getLogByPage(page, sysLog));
-	}
+    /**
+     * 简单分页查询
+     * @param page 分页对象
+     * @param sysLog 系统日志
+     * @return
+     */
+    @GetMapping("/page")
+    @HasPermission("sys_log_view")
+    public R getLogPage(@ParameterObject Page page, @ParameterObject SysLogDTO sysLog) {
+        return R.ok(sysLogService.getLogByPage(page, sysLog));
+    }
 
-	/**
-	 * 统计三十天内的数据
-	 * @return R
-	 */
-	@GetMapping("/sum")
-	public R getLogSum() {
-		return R.ok(sysLogService.getLogSum());
-	}
+    /**
+     * 统计三十天内的数据
+     * @return R
+     */
+    @GetMapping("/sum")
+    public R getLogSum() {
+        return R.ok(sysLogService.getLogSum());
+    }
 
-	/**
-	 * 批量删除日志
-	 * @param ids ID
-	 * @return success/false
-	 */
-	@DeleteMapping
-	@HasPermission("sys_log_del")
-	public R removeByIds(@RequestBody Long[] ids) {
-		return R.ok(sysLogService.removeBatchByIds(CollUtil.toList(ids)));
-	}
+    /**
+     * 批量删除日志
+     * @param ids ID
+     * @return success/false
+     */
+    @DeleteMapping
+    @HasPermission("sys_log_del")
+    public R removeByIds(@RequestBody Long[] ids) {
+        return R.ok(sysLogService.removeBatchByIds(CollUtil.toList(ids)));
+    }
 
-	/**
-	 * 批量插入前端异常日志
-	 * @param preLogVoList 日志实体
-	 * @return success/false
-	 */
-	@PostMapping("/logs")
-	public R saveBatchLogs(@RequestBody List<PreLogVO> preLogVoList) {
-		return R.ok(sysLogService.saveBatchLogs(preLogVoList));
-	}
+    /**
+     * 批量插入前端异常日志
+     * @param preLogVoList 日志实体
+     * @return success/false
+     */
+    @PostMapping("/logs")
+    public R saveBatchLogs(@RequestBody List<PreLogVO> preLogVoList) {
+        return R.ok(sysLogService.saveBatchLogs(preLogVoList));
+    }
 
-	/**
-	 * 导出excel 表格
-	 * @param sysLog 查询条件
-	 * @return
-	 */
-	@ResponseExcel
-	@GetMapping("/export")
-	@HasPermission("sys_log_export")
-	public List<SysLog> export(SysLog sysLog, Long[] ids) {
-		return sysLogService
-			.list(Wrappers.lambdaQuery(sysLog).in(Objects.nonNull(ids), SysLog::getId, CollUtil.toList(ids)));
-	}
+    /**
+     * 导出excel 表格
+     * @param sysLog 查询条件
+     * @return
+     */
+    @ResponseExcel
+    @GetMapping("/export")
+    @HasPermission("sys_log_export")
+    public List<SysLog> export(SysLog sysLog, Long[] ids) {
+        return sysLogService
+            .list(Wrappers.lambdaQuery(sysLog).in(Objects.nonNull(ids), SysLog::getId, CollUtil.toList(ids)));
+    }
 
 }

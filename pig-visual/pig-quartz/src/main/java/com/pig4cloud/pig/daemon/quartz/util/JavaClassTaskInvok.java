@@ -36,68 +36,68 @@ import java.lang.reflect.Method;
 @Slf4j
 public class JavaClassTaskInvok implements ITaskInvok {
 
-	private final JobSecurityValidator jobSecurityValidator;
+    private final JobSecurityValidator jobSecurityValidator;
 
-	public JavaClassTaskInvok(JobSecurityValidator jobSecurityValidator) {
-		this.jobSecurityValidator = jobSecurityValidator;
-	}
+    public JavaClassTaskInvok(JobSecurityValidator jobSecurityValidator) {
+        this.jobSecurityValidator = jobSecurityValidator;
+    }
 
-	@Override
-	public void invokMethod(SysJob sysJob) throws TaskException {
-		// Security validation before reflection
-		// 在执行反射之前进行安全验证
-		String securityError = jobSecurityValidator.validateJobConfig(sysJob.getClassName(), sysJob.getMethodName(),
-				sysJob.getMethodParamsValue());
+    @Override
+    public void invokMethod(SysJob sysJob) throws TaskException {
+        // Security validation before reflection
+        // 在执行反射之前进行安全验证
+        String securityError = jobSecurityValidator.validateJobConfig(sysJob.getClassName(), sysJob.getMethodName(),
+                sysJob.getMethodParamsValue());
 
-		if (securityError != null) {
-			log.error("Security validation failed during job execution: {}", securityError);
-			throw new TaskException("安全验证失败: " + securityError);
-		}
+        if (securityError != null) {
+            log.error("Security validation failed during job execution: {}", securityError);
+            throw new TaskException("安全验证失败: " + securityError);
+        }
 
-		Object obj;
-		Class clazz;
-		Method method;
-		Object returnValue;
-		try {
-			if (StrUtil.isNotEmpty(sysJob.getMethodParamsValue())) {
-				clazz = Class.forName(sysJob.getClassName());
-				obj = clazz.newInstance();
-				method = clazz.getDeclaredMethod(sysJob.getMethodName(), String.class);
-				returnValue = method.invoke(obj, sysJob.getMethodParamsValue());
-			}
-			else {
-				clazz = Class.forName(sysJob.getClassName());
-				obj = clazz.newInstance();
-				method = clazz.getDeclaredMethod(sysJob.getMethodName());
-				returnValue = method.invoke(obj);
-			}
-			if (StrUtil.isEmpty(returnValue.toString())
-					|| PigQuartzEnum.JOB_LOG_STATUS_FAIL.getType().equals(returnValue.toString())) {
-				log.error("定时任务javaClassTaskInvok异常,执行任务：{}", sysJob.getClassName());
-				throw new TaskException("定时任务javaClassTaskInvok业务执行失败,任务：" + sysJob.getClassName());
-			}
-		}
-		catch (ClassNotFoundException e) {
-			log.error("定时任务java反射类没有找到,执行任务：{}", sysJob.getClassName());
-			throw new TaskException("定时任务java反射类没有找到,执行任务：" + sysJob.getClassName());
-		}
-		catch (IllegalAccessException e) {
-			log.error("定时任务java反射类异常,执行任务：{}", sysJob.getClassName());
-			throw new TaskException("定时任务java反射类异常,执行任务：" + sysJob.getClassName());
-		}
-		catch (InstantiationException e) {
-			log.error("定时任务java反射类异常,执行任务：{}", sysJob.getClassName());
-			throw new TaskException("定时任务java反射类异常,执行任务：" + sysJob.getClassName());
-		}
-		catch (NoSuchMethodException e) {
-			log.error("定时任务java反射执行方法名异常,执行任务：{}", sysJob.getClassName());
-			throw new TaskException("定时任务java反射执行方法名异常,执行任务：" + sysJob.getClassName());
-		}
-		catch (InvocationTargetException e) {
-			log.error("定时任务java反射执行异常,执行任务：{}", sysJob.getClassName());
-			throw new TaskException("定时任务java反射执行异常,执行任务：" + sysJob.getClassName());
-		}
+        Object obj;
+        Class clazz;
+        Method method;
+        Object returnValue;
+        try {
+            if (StrUtil.isNotEmpty(sysJob.getMethodParamsValue())) {
+                clazz = Class.forName(sysJob.getClassName());
+                obj = clazz.newInstance();
+                method = clazz.getDeclaredMethod(sysJob.getMethodName(), String.class);
+                returnValue = method.invoke(obj, sysJob.getMethodParamsValue());
+            }
+            else {
+                clazz = Class.forName(sysJob.getClassName());
+                obj = clazz.newInstance();
+                method = clazz.getDeclaredMethod(sysJob.getMethodName());
+                returnValue = method.invoke(obj);
+            }
+            if (StrUtil.isEmpty(returnValue.toString())
+                    || PigQuartzEnum.JOB_LOG_STATUS_FAIL.getType().equals(returnValue.toString())) {
+                log.error("定时任务javaClassTaskInvok异常,执行任务：{}", sysJob.getClassName());
+                throw new TaskException("定时任务javaClassTaskInvok业务执行失败,任务：" + sysJob.getClassName());
+            }
+        }
+        catch (ClassNotFoundException e) {
+            log.error("定时任务java反射类没有找到,执行任务：{}", sysJob.getClassName());
+            throw new TaskException("定时任务java反射类没有找到,执行任务：" + sysJob.getClassName());
+        }
+        catch (IllegalAccessException e) {
+            log.error("定时任务java反射类异常,执行任务：{}", sysJob.getClassName());
+            throw new TaskException("定时任务java反射类异常,执行任务：" + sysJob.getClassName());
+        }
+        catch (InstantiationException e) {
+            log.error("定时任务java反射类异常,执行任务：{}", sysJob.getClassName());
+            throw new TaskException("定时任务java反射类异常,执行任务：" + sysJob.getClassName());
+        }
+        catch (NoSuchMethodException e) {
+            log.error("定时任务java反射执行方法名异常,执行任务：{}", sysJob.getClassName());
+            throw new TaskException("定时任务java反射执行方法名异常,执行任务：" + sysJob.getClassName());
+        }
+        catch (InvocationTargetException e) {
+            log.error("定时任务java反射执行异常,执行任务：{}", sysJob.getClassName());
+            throw new TaskException("定时任务java反射执行异常,执行任务：" + sysJob.getClassName());
+        }
 
-	}
+    }
 
 }

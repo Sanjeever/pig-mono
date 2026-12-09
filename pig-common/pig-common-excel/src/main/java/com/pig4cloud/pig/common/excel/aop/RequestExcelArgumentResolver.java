@@ -34,56 +34,56 @@ import java.util.List;
 @Slf4j
 public class RequestExcelArgumentResolver implements HandlerMethodArgumentResolver {
 
-	@Override
-	public boolean supportsParameter(MethodParameter parameter) {
-		return parameter.hasParameterAnnotation(RequestExcel.class);
-	}
+    @Override
+    public boolean supportsParameter(MethodParameter parameter) {
+        return parameter.hasParameterAnnotation(RequestExcel.class);
+    }
 
-	@Override
-	public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer modelAndViewContainer,
-			NativeWebRequest webRequest, WebDataBinderFactory webDataBinderFactory) throws Exception {
-		Class<?> parameterType = parameter.getParameterType();
-		if (!parameterType.isAssignableFrom(List.class)) {
-			throw new IllegalArgumentException(
-					"Excel upload request resolver error, @RequestExcel parameter is not List " + parameterType);
-		}
+    @Override
+    public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer modelAndViewContainer,
+            NativeWebRequest webRequest, WebDataBinderFactory webDataBinderFactory) throws Exception {
+        Class<?> parameterType = parameter.getParameterType();
+        if (!parameterType.isAssignableFrom(List.class)) {
+            throw new IllegalArgumentException(
+                    "Excel upload request resolver error, @RequestExcel parameter is not List " + parameterType);
+        }
 
-		// 处理自定义 readListener
-		RequestExcel requestExcel = parameter.getParameterAnnotation(RequestExcel.class);
-		Assert.notNull(requestExcel, "@RequestExcel annotation must not be null");
-		Class<? extends ListAnalysisEventListener<?>> readListenerClass = requestExcel.readListener();
-		ListAnalysisEventListener<?> readListener = BeanUtils.instantiateClass(readListenerClass);
+        // 处理自定义 readListener
+        RequestExcel requestExcel = parameter.getParameterAnnotation(RequestExcel.class);
+        Assert.notNull(requestExcel, "@RequestExcel annotation must not be null");
+        Class<? extends ListAnalysisEventListener<?>> readListenerClass = requestExcel.readListener();
+        ListAnalysisEventListener<?> readListener = BeanUtils.instantiateClass(readListenerClass);
 
-		// 获取请求文件流
-		HttpServletRequest request = webRequest.getNativeRequest(HttpServletRequest.class);
-		Assert.notNull(request, "HttpServletRequest must not be null");
-		InputStream inputStream;
-		if (request instanceof MultipartRequest multipartRequest) {
-			MultipartFile file = multipartRequest.getFile(requestExcel.fileName());
-			Assert.notNull(file, "Multipart file [" + requestExcel.fileName() + "] must not be null");
-			inputStream = file.getInputStream();
-		}
-		else {
-			inputStream = request.getInputStream();
-		}
+        // 获取请求文件流
+        HttpServletRequest request = webRequest.getNativeRequest(HttpServletRequest.class);
+        Assert.notNull(request, "HttpServletRequest must not be null");
+        InputStream inputStream;
+        if (request instanceof MultipartRequest multipartRequest) {
+            MultipartFile file = multipartRequest.getFile(requestExcel.fileName());
+            Assert.notNull(file, "Multipart file [" + requestExcel.fileName() + "] must not be null");
+            inputStream = file.getInputStream();
+        }
+        else {
+            inputStream = request.getInputStream();
+        }
 
-		// 获取目标类型
-		Class<?> excelModelClass = ResolvableType.forMethodParameter(parameter).getGeneric(0).resolve();
+        // 获取目标类型
+        Class<?> excelModelClass = ResolvableType.forMethodParameter(parameter).getGeneric(0).resolve();
 
-		// 这里需要指定读用哪个 class 去读，然后读取第一个 sheet 文件流会自动关闭
-		ExcelReaderBuilder readerBuilder = FesodSheet.read(inputStream, excelModelClass, readListener);
-		BuiltinConverters.registerTo(readerBuilder);
-		readerBuilder.ignoreEmptyRow(requestExcel.ignoreEmptyRow())
-			.sheet()
-			.headRowNumber(requestExcel.headRowNumber())
-			.doRead();
+        // 这里需要指定读用哪个 class 去读，然后读取第一个 sheet 文件流会自动关闭
+        ExcelReaderBuilder readerBuilder = FesodSheet.read(inputStream, excelModelClass, readListener);
+        BuiltinConverters.registerTo(readerBuilder);
+        readerBuilder.ignoreEmptyRow(requestExcel.ignoreEmptyRow())
+            .sheet()
+            .headRowNumber(requestExcel.headRowNumber())
+            .doRead();
 
-		// 校验失败的数据处理 交给 BindResult
-		WebDataBinder dataBinder = webDataBinderFactory.createBinder(webRequest, readListener.getErrors(), "excel");
-		ModelMap model = modelAndViewContainer.getModel();
-		model.put(BindingResult.MODEL_KEY_PREFIX + "excel", dataBinder.getBindingResult());
+        // 校验失败的数据处理 交给 BindResult
+        WebDataBinder dataBinder = webDataBinderFactory.createBinder(webRequest, readListener.getErrors(), "excel");
+        ModelMap model = modelAndViewContainer.getModel();
+        model.put(BindingResult.MODEL_KEY_PREFIX + "excel", dataBinder.getBindingResult());
 
-		return readListener.getList();
-	}
+        return readListener.getList();
+    }
 
 }

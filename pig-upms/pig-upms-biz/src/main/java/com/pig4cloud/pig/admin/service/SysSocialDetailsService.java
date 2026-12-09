@@ -32,14 +32,14 @@ import java.util.List;
  */
 public interface SysSocialDetailsService extends IService<SysSocialDetails>, SocialUserLookup {
 
-	/**
-	 * 绑定社交账号
-	 * @param state 类型
-	 * @param code code
-	 * @return
-	 */
-	Boolean bindSocial(String state, String code);
+    /**
+     * 绑定社交账号
+     * @param state 类型
+     * @param code code
+     * @return
+     */
+    Boolean bindSocial(String state, String code);
 
-	List<SysSocialDetailsVO> selectList();
+    List<SysSocialDetailsVO> selectList();
 
 }

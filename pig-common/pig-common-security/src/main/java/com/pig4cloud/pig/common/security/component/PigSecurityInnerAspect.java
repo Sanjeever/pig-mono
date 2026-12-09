@@ -45,31 +45,31 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class PigSecurityInnerAspect implements Ordered {
 
-	private final HttpServletRequest request;
+    private final HttpServletRequest request;
 
-	@SneakyThrows
-	@Before("@within(inner) || @annotation(inner)")
-	public void around(JoinPoint point, Inner inner) {
-		RequestAttributes attrs = RequestContextHolder.getRequestAttributes();
-		if (Objects.isNull(attrs)) {
-			return;
-		}
+    @SneakyThrows
+    @Before("@within(inner) || @annotation(inner)")
+    public void around(JoinPoint point, Inner inner) {
+        RequestAttributes attrs = RequestContextHolder.getRequestAttributes();
+        if (Objects.isNull(attrs)) {
+            return;
+        }
 
-		String header = request.getHeader(SecurityConstants.FROM);
-		if (inner == null) {
-			Class<?> clazz = point.getTarget().getClass();
-			inner = AnnotationUtils.findAnnotation(clazz, Inner.class);
-		}
+        String header = request.getHeader(SecurityConstants.FROM);
+        if (inner == null) {
+            Class<?> clazz = point.getTarget().getClass();
+            inner = AnnotationUtils.findAnnotation(clazz, Inner.class);
+        }
 
-		if (inner.value() && !StrUtil.equals(SecurityConstants.FROM_IN, header)) {
-			log.warn("访问接口 {} 没有权限", point.getSignature().getName());
-			throw new AccessDeniedException("Access is denied");
-		}
-	}
+        if (inner.value() && !StrUtil.equals(SecurityConstants.FROM_IN, header)) {
+            log.warn("访问接口 {} 没有权限", point.getSignature().getName());
+            throw new AccessDeniedException("Access is denied");
+        }
+    }
 
-	@Override
-	public int getOrder() {
-		return Ordered.HIGHEST_PRECEDENCE + 1;
-	}
+    @Override
+    public int getOrder() {
+        return Ordered.HIGHEST_PRECEDENCE + 1;
+    }
 
 }

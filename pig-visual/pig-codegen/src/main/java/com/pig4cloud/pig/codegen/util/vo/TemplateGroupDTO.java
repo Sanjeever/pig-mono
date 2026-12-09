@@ -12,10 +12,10 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 public class TemplateGroupDTO extends GenGroupEntity {
 
-	/**
-	 * 模板id集合
-	 */
-	@Schema(description = "模板id集合")
-	private List<Long> templateId;
+    /**
+     * 模板id集合
+     */
+    @Schema(description = "模板id集合")
+    private List<Long> templateId;
 
 }

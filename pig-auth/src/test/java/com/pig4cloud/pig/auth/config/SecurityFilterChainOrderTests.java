@@ -12,18 +12,18 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class SecurityFilterChainOrderTests {
 
-	@Test
-	void authorizationEndpointsAreMatchedBeforeTheCatchAllResourceChain() {
-		assertThat(chainOrder(AuthorizationServerConfiguration.class))
-			.isLessThan(chainOrder(PigResourceServerConfiguration.class));
-	}
+    @Test
+    void authorizationEndpointsAreMatchedBeforeTheCatchAllResourceChain() {
+        assertThat(chainOrder(AuthorizationServerConfiguration.class))
+            .isLessThan(chainOrder(PigResourceServerConfiguration.class));
+    }
 
-	private int chainOrder(Class<?> configuration) {
-		Method method = Arrays.stream(configuration.getDeclaredMethods())
-			.filter(candidate -> SecurityFilterChain.class.isAssignableFrom(candidate.getReturnType()))
-			.findFirst()
-			.orElseThrow();
-		return method.getAnnotation(Order.class).value();
-	}
+    private int chainOrder(Class<?> configuration) {
+        Method method = Arrays.stream(configuration.getDeclaredMethods())
+            .filter(candidate -> SecurityFilterChain.class.isAssignableFrom(candidate.getReturnType()))
+            .findFirst()
+            .orElseThrow();
+        return method.getAnnotation(Order.class).value();
+    }
 
 }

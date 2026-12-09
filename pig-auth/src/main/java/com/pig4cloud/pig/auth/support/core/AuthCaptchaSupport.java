@@ -35,98 +35,98 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class AuthCaptchaSupport {
 
-	private final RequestCache requestCache = new HttpSessionRequestCache();
+    private final RequestCache requestCache = new HttpSessionRequestCache();
 
-	private final CaptchaValidator captchaValidator;
+    private final CaptchaValidator captchaValidator;
 
-	private final OauthClientDetailsLoader clientDetailsLoader;
+    private final OauthClientDetailsLoader clientDetailsLoader;
 
-	/**
-	 * 解析当前授权流程中的真实客户端ID
-	 * @param request 当前请求
-	 * @param response 当前响应
-	 * @param includeCurrentRequestId 是否优先读取当前请求参数中的 client_id
-	 * @return 授权客户端ID
-	 */
-	public String resolveAuthorizationClientId(HttpServletRequest request, HttpServletResponse response,
-			boolean includeCurrentRequestId) {
-		return resolveAuthorizationParameter(request, response, OAuth2ParameterNames.CLIENT_ID,
-				includeCurrentRequestId);
-	}
+    /**
+     * 解析当前授权流程中的真实客户端ID
+     * @param request 当前请求
+     * @param response 当前响应
+     * @param includeCurrentRequestId 是否优先读取当前请求参数中的 client_id
+     * @return 授权客户端ID
+     */
+    public String resolveAuthorizationClientId(HttpServletRequest request, HttpServletResponse response,
+            boolean includeCurrentRequestId) {
+        return resolveAuthorizationParameter(request, response, OAuth2ParameterNames.CLIENT_ID,
+                includeCurrentRequestId);
+    }
 
-	/**
-	 * 判断客户端是否开启验证码
-	 * @param clientId 客户端ID
-	 * @return true 开启验证码
-	 */
-	public boolean isCaptchaEnabled(String clientId) {
-		if (StrUtil.isBlank(clientId)) {
-			return true;
-		}
+    /**
+     * 判断客户端是否开启验证码
+     * @param clientId 客户端ID
+     * @return true 开启验证码
+     */
+    public boolean isCaptchaEnabled(String clientId) {
+        if (StrUtil.isBlank(clientId)) {
+            return true;
+        }
 
-		SysOauthClientDetails clientDetails = clientDetailsLoader.getByClientId(clientId);
-		if (clientDetails == null || StrUtil.isBlank(clientDetails.getAdditionalInformation())) {
-			return true;
-		}
+        SysOauthClientDetails clientDetails = clientDetailsLoader.getByClientId(clientId);
+        if (clientDetails == null || StrUtil.isBlank(clientDetails.getAdditionalInformation())) {
+            return true;
+        }
 
-		JSONObject information = JSONUtil.parseObj(clientDetails.getAdditionalInformation());
-		return !StrUtil.equals(CaptchaFlagTypeEnum.OFF.getType(), information.getStr(CommonConstants.CAPTCHA_FLAG));
-	}
+        JSONObject information = JSONUtil.parseObj(clientDetails.getAdditionalInformation());
+        return !StrUtil.equals(CaptchaFlagTypeEnum.OFF.getType(), information.getStr(CommonConstants.CAPTCHA_FLAG));
+    }
 
-	/**
-	 * 校验请求中的验证码
-	 * @param request 当前请求
-	 * @throws ValidateCodeException 验证码校验失败
-	 */
-	public void validateCode(HttpServletRequest request) throws ValidateCodeException {
-		String code = request.getParameter("code");
-		if (StrUtil.isBlank(code)) {
-			throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_EMPTY));
-		}
+    /**
+     * 校验请求中的验证码
+     * @param request 当前请求
+     * @throws ValidateCodeException 验证码校验失败
+     */
+    public void validateCode(HttpServletRequest request) throws ValidateCodeException {
+        String code = request.getParameter("code");
+        if (StrUtil.isBlank(code)) {
+            throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_EMPTY));
+        }
 
-		String randomStr = request.getParameter("randomStr");
+        String randomStr = request.getParameter("randomStr");
 
-		if (!captchaValidator.validateMath(randomStr, code).isOk()) {
-			throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_INVALID));
-		}
-	}
+        if (!captchaValidator.validateMath(randomStr, code).isOk()) {
+            throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_INVALID));
+        }
+    }
 
-	public boolean isSmsLogin(String mobile) {
-		return StrUtil.startWith(mobile, LoginTypeEnum.SMS.getType() + StrUtil.AT)
-				|| StrUtil.startWith(mobile, LoginTypeEnum.APPSMS.getType() + StrUtil.AT);
-	}
+    public boolean isSmsLogin(String mobile) {
+        return StrUtil.startWith(mobile, LoginTypeEnum.SMS.getType() + StrUtil.AT)
+                || StrUtil.startWith(mobile, LoginTypeEnum.APPSMS.getType() + StrUtil.AT);
+    }
 
-	public void validateSmsCode(HttpServletRequest request) {
-		String mobile = request.getParameter("mobile");
-		String code = request.getParameter("code");
-		if (StrUtil.isBlank(code)) {
-			throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_EMPTY));
-		}
-		if (!isSmsLogin(mobile) || !captchaValidator.validateSms(mobile, code).isOk()) {
-			throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_INVALID));
-		}
-	}
+    public void validateSmsCode(HttpServletRequest request) {
+        String mobile = request.getParameter("mobile");
+        String code = request.getParameter("code");
+        if (StrUtil.isBlank(code)) {
+            throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_EMPTY));
+        }
+        if (!isSmsLogin(mobile) || !captchaValidator.validateSms(mobile, code).isOk()) {
+            throw new ValidateCodeException(MsgUtils.getMessage(AuthErrorCodes.AUTH_CAPTCHA_INVALID));
+        }
+    }
 
-	private String resolveAuthorizationParameter(HttpServletRequest request, HttpServletResponse response,
-			String parameterName, boolean includeCurrentRequestId) {
-		if (includeCurrentRequestId) {
-			String parameterValue = request.getParameter(parameterName);
-			if (StrUtil.isNotBlank(parameterValue)) {
-				return parameterValue;
-			}
-		}
+    private String resolveAuthorizationParameter(HttpServletRequest request, HttpServletResponse response,
+            String parameterName, boolean includeCurrentRequestId) {
+        if (includeCurrentRequestId) {
+            String parameterValue = request.getParameter(parameterName);
+            if (StrUtil.isNotBlank(parameterValue)) {
+                return parameterValue;
+            }
+        }
 
-		SavedRequest savedRequest = requestCache.getRequest(request, response);
-		if (Objects.isNull(savedRequest)) {
-			return null;
-		}
+        SavedRequest savedRequest = requestCache.getRequest(request, response);
+        if (Objects.isNull(savedRequest)) {
+            return null;
+        }
 
-		String[] parameterValues = savedRequest.getParameterValues(parameterName);
-		if (Objects.isNull(parameterValues) || parameterValues.length == 0) {
-			return null;
-		}
+        String[] parameterValues = savedRequest.getParameterValues(parameterName);
+        if (Objects.isNull(parameterValues) || parameterValues.length == 0) {
+            return null;
+        }
 
-		return parameterValues[0];
-	}
+        return parameterValues[0];
+    }
 
 }

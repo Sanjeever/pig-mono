@@ -23,18 +23,18 @@ package com.pig4cloud.pig.common.xss.core;
  */
 class XssHolder {
 
-	private static final ThreadLocal<Boolean> TL = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> TL = new ThreadLocal<>();
 
-	public static boolean isEnabled() {
-		return Boolean.TRUE.equals(TL.get());
-	}
+    public static boolean isEnabled() {
+        return Boolean.TRUE.equals(TL.get());
+    }
 
-	public static void setEnable() {
-		TL.set(Boolean.TRUE);
-	}
+    public static void setEnable() {
+        TL.set(Boolean.TRUE);
+    }
 
-	public static void remove() {
-		TL.remove();
-	}
+    public static void remove() {
+        TL.remove();
+    }
 
 }

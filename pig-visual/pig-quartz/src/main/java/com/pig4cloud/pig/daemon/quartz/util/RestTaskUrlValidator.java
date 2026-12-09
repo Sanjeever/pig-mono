@@ -35,65 +35,65 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class RestTaskUrlValidator {
 
-	private static final Set<String> ALLOWED_SCHEMES = Set.of("http", "https");
+    private static final Set<String> ALLOWED_SCHEMES = Set.of("http", "https");
 
-	private final QuartzProtectionProperties properties;
+    private final QuartzProtectionProperties properties;
 
-	/**
-	 * 校验任务地址是否命中 URL 源白名单。
-	 * @param executePath REST 任务地址
-	 * @return 是否允许请求
-	 */
-	public boolean isAllowed(String executePath) {
-		URI target = parseHttpUri(executePath, false);
-		if (target == null || CollUtil.isEmpty(properties.getRestTaskUrlWhitelist())) {
-			return false;
-		}
+    /**
+     * 校验任务地址是否命中 URL 源白名单。
+     * @param executePath REST 任务地址
+     * @return 是否允许请求
+     */
+    public boolean isAllowed(String executePath) {
+        URI target = parseHttpUri(executePath, false);
+        if (target == null || CollUtil.isEmpty(properties.getRestTaskUrlWhitelist())) {
+            return false;
+        }
 
-		return properties.getRestTaskUrlWhitelist()
-			.stream()
-			.map(item -> parseHttpUri(item, true))
-			.anyMatch(allowed -> sameOrigin(target, allowed));
-	}
+        return properties.getRestTaskUrlWhitelist()
+            .stream()
+            .map(item -> parseHttpUri(item, true))
+            .anyMatch(allowed -> sameOrigin(target, allowed));
+    }
 
-	private URI parseHttpUri(String value, boolean originOnly) {
-		if (StrUtil.isBlank(value)) {
-			return null;
-		}
+    private URI parseHttpUri(String value, boolean originOnly) {
+        if (StrUtil.isBlank(value)) {
+            return null;
+        }
 
-		try {
-			URI uri = URLUtil.toURI(value).normalize();
-			String scheme = uri.getScheme();
-			if (StrUtil.isBlank(scheme) || !ALLOWED_SCHEMES.contains(scheme.toLowerCase(Locale.ROOT))
-					|| StrUtil.isBlank(uri.getHost()) || uri.getUserInfo() != null) {
-				return null;
-			}
-			if (originOnly && (StrUtil.isNotBlank(uri.getQuery()) || StrUtil.isNotBlank(uri.getFragment())
-					|| !(StrUtil.isBlank(uri.getPath()) || StrUtil.equals(uri.getPath(), "/")))) {
-				return null;
-			}
-			return uri;
-		}
-		catch (RuntimeException ex) {
-			return null;
-		}
-	}
+        try {
+            URI uri = URLUtil.toURI(value).normalize();
+            String scheme = uri.getScheme();
+            if (StrUtil.isBlank(scheme) || !ALLOWED_SCHEMES.contains(scheme.toLowerCase(Locale.ROOT))
+                    || StrUtil.isBlank(uri.getHost()) || uri.getUserInfo() != null) {
+                return null;
+            }
+            if (originOnly && (StrUtil.isNotBlank(uri.getQuery()) || StrUtil.isNotBlank(uri.getFragment())
+                    || !(StrUtil.isBlank(uri.getPath()) || StrUtil.equals(uri.getPath(), "/")))) {
+                return null;
+            }
+            return uri;
+        }
+        catch (RuntimeException ex) {
+            return null;
+        }
+    }
 
-	private boolean sameOrigin(URI target, URI allowed) {
-		return allowed != null && target.getScheme().equalsIgnoreCase(allowed.getScheme())
-				&& normalizeHost(target.getHost()).equals(normalizeHost(allowed.getHost()))
-				&& effectivePort(target) == effectivePort(allowed);
-	}
+    private boolean sameOrigin(URI target, URI allowed) {
+        return allowed != null && target.getScheme().equalsIgnoreCase(allowed.getScheme())
+                && normalizeHost(target.getHost()).equals(normalizeHost(allowed.getHost()))
+                && effectivePort(target) == effectivePort(allowed);
+    }
 
-	private String normalizeHost(String host) {
-		return host.toLowerCase(Locale.ROOT);
-	}
+    private String normalizeHost(String host) {
+        return host.toLowerCase(Locale.ROOT);
+    }
 
-	private int effectivePort(URI uri) {
-		if (uri.getPort() >= 0) {
-			return uri.getPort();
-		}
-		return "https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80;
-	}
+    private int effectivePort(URI uri) {
+        if (uri.getPort() >= 0) {
+            return uri.getPort();
+        }
+        return "https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80;
+    }
 
 }

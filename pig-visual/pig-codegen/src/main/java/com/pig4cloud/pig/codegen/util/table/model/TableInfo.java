@@ -31,14 +31,14 @@ import org.anyline.metadata.Table;
 @EqualsAndHashCode(callSuper = true)
 public class TableInfo extends Table<TableInfo> {
 
-	/**
-	 * 建表模式
-	 */
-	private String model = TableModelEnum.CREATE.name().toLowerCase();
+    /**
+     * 建表模式
+     */
+    private String model = TableModelEnum.CREATE.name().toLowerCase();
 
-	/**
-	 * 表CRUD模式
-	 */
-	private String crudModel;
+    /**
+     * 表CRUD模式
+     */
+    private String crudModel;
 
 }

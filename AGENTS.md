@@ -16,6 +16,8 @@
 
 在根目录运行 `mvn -B -ntp -DskipTests=false clean verify`。交付物为 `pig-boot/target/pig-boot.jar` 和 `pig-ui/dist`。运行同一个 JAR 可启用内嵌页面，或关闭内嵌映射后由独立站点发布前端。运行配置与代理示例见 [README.md](README.md)。
 
+Java 源码每级缩进使用四个空格。`mvn spring-javaformat:apply` 会格式化源码，`mvn spring-javaformat:validate` 会检查格式。
+
 按改动运行最小有效验证。缺陷修复用失败测试复现后验证修复，新增校验覆盖无效输入。沿用 `spring-boot-starter-test` 中的 JUnit 5、AssertJ 和 Mockito。测试类以 `Tests.java` 结尾，测试数据放在对应模块的 `src/test/resources`。交付前用同一套产物验证两种部署。
 
 ## 前端开发约定

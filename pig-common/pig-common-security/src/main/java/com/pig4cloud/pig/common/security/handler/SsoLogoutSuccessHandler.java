@@ -17,23 +17,23 @@ import java.io.IOException;
  */
 public class SsoLogoutSuccessHandler implements LogoutSuccessHandler {
 
-	private static final String REDIRECT_URL = "redirect_url";
+    private static final String REDIRECT_URL = "redirect_url";
 
-	@Override
-	public void onLogoutSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication)
-			throws IOException {
+    @Override
+    public void onLogoutSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication)
+            throws IOException {
 
-		// 获取请求参数中是否包含 回调地址
-		String redirectUrl = request.getParameter(REDIRECT_URL);
-		String referer = request.getHeader(HttpHeaders.REFERER);
+        // 获取请求参数中是否包含 回调地址
+        String redirectUrl = request.getParameter(REDIRECT_URL);
+        String referer = request.getHeader(HttpHeaders.REFERER);
 
-		if (StrUtil.isNotBlank(redirectUrl)) {
-			response.sendRedirect(redirectUrl);
-		}
-		else if (StrUtil.isNotBlank(referer)) {
-			// 默认跳转referer 地址
-			response.sendRedirect(referer);
-		}
-	}
+        if (StrUtil.isNotBlank(redirectUrl)) {
+            response.sendRedirect(redirectUrl);
+        }
+        else if (StrUtil.isNotBlank(referer)) {
+            // 默认跳转referer 地址
+            response.sendRedirect(referer);
+        }
+    }
 
 }

@@ -47,56 +47,56 @@ import java.util.*;
 @Service
 @RequiredArgsConstructor
 public class SysSystemInfoServiceImpl extends ServiceImpl<SysClarityDataMapper, SysClarityData>
-		implements SysSystemInfoService {
+        implements SysSystemInfoService {
 
-	private final ClarityFetchTaskHandler clarityFetchTask;
+    private final ClarityFetchTaskHandler clarityFetchTask;
 
-	@Override
-	public R<Map<String, Object>> getCacheInfo() {
-		Properties info = RedisUtils.execute((RedisCallback<Properties>) RedisServerCommands::info);
-		Properties commandStats = RedisUtils
-			.execute((RedisCallback<Properties>) connection -> connection.serverCommands().info("commandstats"));
-		Object dbSize = RedisUtils.execute((RedisCallback<Object>) RedisServerCommands::dbSize);
+    @Override
+    public R<Map<String, Object>> getCacheInfo() {
+        Properties info = RedisUtils.execute((RedisCallback<Properties>) RedisServerCommands::info);
+        Properties commandStats = RedisUtils
+            .execute((RedisCallback<Properties>) connection -> connection.serverCommands().info("commandstats"));
+        Object dbSize = RedisUtils.execute((RedisCallback<Object>) RedisServerCommands::dbSize);
 
-		if (commandStats == null) {
-			return R.failed(MsgUtils.getMessage(UpmsErrorCodes.SYS_SYSTEM_CACHE_FETCH_ERROR));
-		}
+        if (commandStats == null) {
+            return R.failed(MsgUtils.getMessage(UpmsErrorCodes.SYS_SYSTEM_CACHE_FETCH_ERROR));
+        }
 
-		Map<String, Object> result = new HashMap<>(3);
-		result.put("info", info);
-		result.put("dbSize", dbSize);
+        Map<String, Object> result = new HashMap<>(3);
+        result.put("info", info);
+        result.put("dbSize", dbSize);
 
-		List<Map<String, String>> pieList = new ArrayList<>();
-		commandStats.stringPropertyNames().forEach(key -> {
-			Map<String, String> data = new HashMap<>(2);
-			String property = commandStats.getProperty(key);
-			data.put("name", StringUtils.removeStart(key, "cmdstat_"));
-			data.put("value", StringUtils.substringBetween(property, "calls=", ",usec"));
-			pieList.add(data);
-		});
+        List<Map<String, String>> pieList = new ArrayList<>();
+        commandStats.stringPropertyNames().forEach(key -> {
+            Map<String, String> data = new HashMap<>(2);
+            String property = commandStats.getProperty(key);
+            data.put("name", StringUtils.removeStart(key, "cmdstat_"));
+            data.put("value", StringUtils.substringBetween(property, "calls=", ",usec"));
+            pieList.add(data);
+        });
 
-		result.put("commandStats", pieList);
-		return R.ok(result);
-	}
+        result.put("commandStats", pieList);
+        return R.ok(result);
+    }
 
-	@Override
-	public R<?> getClarityData(int numOfDays) {
-		// 查询今日对应 numOfDays 的缓存数据
-		SysClarityData today = baseMapper.selectOne(Wrappers.<SysClarityData>lambdaQuery()
-			.eq(SysClarityData::getDataDate, LocalDate.now())
-			.eq(SysClarityData::getNumOfDays, numOfDays));
+    @Override
+    public R<?> getClarityData(int numOfDays) {
+        // 查询今日对应 numOfDays 的缓存数据
+        SysClarityData today = baseMapper.selectOne(Wrappers.<SysClarityData>lambdaQuery()
+            .eq(SysClarityData::getDataDate, LocalDate.now())
+            .eq(SysClarityData::getNumOfDays, numOfDays));
 
-		if (today != null) {
-			return R.ok(today);
-		}
+        if (today != null) {
+            return R.ok(today);
+        }
 
-		// 无数据：触发异步拉取，立即返回 loading 状态
-		clarityFetchTask.fetchAndSave(numOfDays);
+        // 无数据：触发异步拉取，立即返回 loading 状态
+        clarityFetchTask.fetchAndSave(numOfDays);
 
-		Map<String, Object> loading = new HashMap<>(2);
-		loading.put("loading", true);
-		loading.put("message", "数据获取中，请稍后手动刷新");
-		return R.ok(loading);
-	}
+        Map<String, Object> loading = new HashMap<>(2);
+        loading.put("loading", true);
+        loading.put("message", "数据获取中，请稍后手动刷新");
+        return R.ok(loading);
+    }
 
 }

@@ -4,6 +4,6 @@ import com.pig4cloud.pig.admin.api.dto.UserInfo;
 
 public interface SocialUserLookup {
 
-	UserInfo getUserInfo(String login);
+    UserInfo getUserInfo(String login);
 
 }

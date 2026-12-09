@@ -7,6 +7,6 @@ package com.pig4cloud.pig.codegen.util;
  */
 public enum AutoFillEnum {
 
-	DEFAULT, INSERT, UPDATE, INSERT_UPDATE, CREATE;
+    DEFAULT, INSERT, UPDATE, INSERT_UPDATE, CREATE;
 
 }

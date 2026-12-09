@@ -13,24 +13,24 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum CaptchaFlagTypeEnum {
 
-	/**
-	 * 开启验证码
-	 */
-	ON("1", "开启验证码"),
+    /**
+     * 开启验证码
+     */
+    ON("1", "开启验证码"),
 
-	/**
-	 * 关闭验证码
-	 */
-	OFF("0", "关闭验证码");
+    /**
+     * 关闭验证码
+     */
+    OFF("0", "关闭验证码");
 
-	/**
-	 * 类型
-	 */
-	private final String type;
+    /**
+     * 类型
+     */
+    private final String type;
 
-	/**
-	 * 描述
-	 */
-	private final String description;
+    /**
+     * 描述
+     */
+    private final String description;
 
 }

@@ -32,6 +32,6 @@ import org.apache.ibatis.annotations.Param;
 @Mapper
 public interface GenGroupMapper extends MPJBaseMapper<GenGroupEntity> {
 
-	GroupVO getGroupVoById(@Param("id") Long id);
+    GroupVO getGroupVoById(@Param("id") Long id);
 
 }

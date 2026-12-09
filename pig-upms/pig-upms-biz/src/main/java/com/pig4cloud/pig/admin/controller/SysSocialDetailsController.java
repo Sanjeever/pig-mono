@@ -52,101 +52,101 @@ import java.util.List;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class SysSocialDetailsController {
 
-	private final SysSocialDetailsService sysSocialDetailsService;
+    private final SysSocialDetailsService sysSocialDetailsService;
 
-	/**
-	 * 社交登录账户简单分页查询
-	 * @param page 分页对象
-	 * @param sysSocialDetails 社交登录
-	 * @return
-	 */
-	@GetMapping("/page")
-	@HasPermission("sys_social_details_view")
-	public R getSocialDetailsPage(@ParameterObject Page page, @ParameterObject SysSocialDetails sysSocialDetails) {
-		return R.ok(sysSocialDetailsService.page(page, Wrappers.query(sysSocialDetails)));
-	}
+    /**
+     * 社交登录账户简单分页查询
+     * @param page 分页对象
+     * @param sysSocialDetails 社交登录
+     * @return
+     */
+    @GetMapping("/page")
+    @HasPermission("sys_social_details_view")
+    public R getSocialDetailsPage(@ParameterObject Page page, @ParameterObject SysSocialDetails sysSocialDetails) {
+        return R.ok(sysSocialDetailsService.page(page, Wrappers.query(sysSocialDetails)));
+    }
 
-	/**
-	 * 获取三方登录列表
-	 * @return R List
-	 */
-	@Inner(value = false)
-	@GetMapping("/getLoginAppList")
-	public R getLoginAppList() {
-		return R.ok(sysSocialDetailsService.selectList());
-	}
+    /**
+     * 获取三方登录列表
+     * @return R List
+     */
+    @Inner(value = false)
+    @GetMapping("/getLoginAppList")
+    public R getLoginAppList() {
+        return R.ok(sysSocialDetailsService.selectList());
+    }
 
-	/**
-	 * 信息
-	 * @param type 类型
-	 * @return R
-	 */
-	@GetMapping("/{type}")
-	public R getByType(@PathVariable("type") String type) {
-		return R.ok(sysSocialDetailsService
-			.list(Wrappers.<SysSocialDetails>lambdaQuery().eq(SysSocialDetails::getType, type)));
-	}
+    /**
+     * 信息
+     * @param type 类型
+     * @return R
+     */
+    @GetMapping("/{type}")
+    public R getByType(@PathVariable("type") String type) {
+        return R.ok(sysSocialDetailsService
+            .list(Wrappers.<SysSocialDetails>lambdaQuery().eq(SysSocialDetails::getType, type)));
+    }
 
-	@GetMapping("/getById/{id}")
-	public R info(@PathVariable("id") Long id) {
-		return R.ok(sysSocialDetailsService.getById(id));
-	}
+    @GetMapping("/getById/{id}")
+    public R info(@PathVariable("id") Long id) {
+        return R.ok(sysSocialDetailsService.getById(id));
+    }
 
-	/**
-	 * 保存
-	 * @param sysSocialDetails
-	 * @return R
-	 */
-	@SysLog("保存三方信息")
-	@PostMapping
-	@HasPermission("sys_social_details_add")
-	public R save(@Valid @RequestBody SysSocialDetails sysSocialDetails) {
-		return R.ok(sysSocialDetailsService.save(sysSocialDetails));
-	}
+    /**
+     * 保存
+     * @param sysSocialDetails
+     * @return R
+     */
+    @SysLog("保存三方信息")
+    @PostMapping
+    @HasPermission("sys_social_details_add")
+    public R save(@Valid @RequestBody SysSocialDetails sysSocialDetails) {
+        return R.ok(sysSocialDetailsService.save(sysSocialDetails));
+    }
 
-	/**
-	 * 修改
-	 * @param sysSocialDetails
-	 * @return R
-	 */
-	@SysLog("修改三方信息")
-	@PutMapping
-	@HasPermission("sys_social_details_edit")
-	public R updateById(@Validated({ ValidGroup.Update.class }) @RequestBody SysSocialDetails sysSocialDetails) {
-		sysSocialDetailsService.updateById(sysSocialDetails);
-		return R.ok(Boolean.TRUE);
-	}
+    /**
+     * 修改
+     * @param sysSocialDetails
+     * @return R
+     */
+    @SysLog("修改三方信息")
+    @PutMapping
+    @HasPermission("sys_social_details_edit")
+    public R updateById(@Validated({ ValidGroup.Update.class }) @RequestBody SysSocialDetails sysSocialDetails) {
+        sysSocialDetailsService.updateById(sysSocialDetails);
+        return R.ok(Boolean.TRUE);
+    }
 
-	/**
-	 * 删除
-	 * @param ids id 列表
-	 * @return R
-	 */
-	@SysLog("删除三方信息")
-	@DeleteMapping
-	@HasPermission("sys_social_details_del")
-	public R removeById(@RequestBody Long[] ids) {
-		return R.ok(sysSocialDetailsService.removeBatchByIds(CollUtil.toList(ids)));
-	}
+    /**
+     * 删除
+     * @param ids id 列表
+     * @return R
+     */
+    @SysLog("删除三方信息")
+    @DeleteMapping
+    @HasPermission("sys_social_details_del")
+    public R removeById(@RequestBody Long[] ids) {
+        return R.ok(sysSocialDetailsService.removeBatchByIds(CollUtil.toList(ids)));
+    }
 
-	/**
-	 * 绑定社交账号
-	 * @param state 类型
-	 * @param code code
-	 * @return
-	 */
-	@PostMapping("/bind")
-	public R bindSocial(String state, String code) {
-		return R.ok(sysSocialDetailsService.bindSocial(state, code));
-	}
+    /**
+     * 绑定社交账号
+     * @param state 类型
+     * @param code code
+     * @return
+     */
+    @PostMapping("/bind")
+    public R bindSocial(String state, String code) {
+        return R.ok(sysSocialDetailsService.bindSocial(state, code));
+    }
 
-	/**
-	 * 导出
-	 */
-	@GetMapping("/export")
-	public List<SysSocialDetails> export(SysSocialDetails sysSocialDetails, Long[] ids) {
-		return sysSocialDetailsService.list(Wrappers.lambdaQuery(sysSocialDetails)
-			.in(ArrayUtil.isNotEmpty(ids), SysSocialDetails::getId, CollUtil.toList(ids)));
-	}
+    /**
+     * 导出
+     */
+    @GetMapping("/export")
+    public List<SysSocialDetails> export(SysSocialDetails sysSocialDetails, Long[] ids) {
+        return sysSocialDetailsService.list(Wrappers.lambdaQuery(sysSocialDetails)
+            .in(ArrayUtil.isNotEmpty(ids), SysSocialDetails::getId, CollUtil.toList(ids)));
+    }
 
 }

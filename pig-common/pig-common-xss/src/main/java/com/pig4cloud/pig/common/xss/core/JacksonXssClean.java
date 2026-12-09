@@ -33,31 +33,31 @@ import java.io.IOException;
 @Slf4j
 public class JacksonXssClean extends StdDeserializer<String> {
 
-	private final PigXssProperties properties;
+    private final PigXssProperties properties;
 
-	private final XssCleaner xssCleaner;
+    private final XssCleaner xssCleaner;
 
-	public JacksonXssClean(PigXssProperties properties, XssCleaner xssCleaner) {
-		super(String.class);
-		this.properties = properties;
-		this.xssCleaner = xssCleaner;
-	}
+    public JacksonXssClean(PigXssProperties properties, XssCleaner xssCleaner) {
+        super(String.class);
+        this.properties = properties;
+        this.xssCleaner = xssCleaner;
+    }
 
-	@Override
-	public String deserialize(JsonParser p, DeserializationContext ctx) throws IOException {
-		// XSS filter
-		String text = p.getValueAsString();
-		if (text == null) {
-			return null;
-		}
-		if (XssHolder.isEnabled()) {
-			String value = xssCleaner.clean(XssUtil.trim(text, properties.isTrimText()));
-			log.debug("Json property value:{} cleaned up by mica-xss, current value is:{}.", text, value);
-			return value;
-		}
-		else {
-			return XssUtil.trim(text, properties.isTrimText());
-		}
-	}
+    @Override
+    public String deserialize(JsonParser p, DeserializationContext ctx) throws IOException {
+        // XSS filter
+        String text = p.getValueAsString();
+        if (text == null) {
+            return null;
+        }
+        if (XssHolder.isEnabled()) {
+            String value = xssCleaner.clean(XssUtil.trim(text, properties.isTrimText()));
+            log.debug("Json property value:{} cleaned up by mica-xss, current value is:{}.", text, value);
+            return value;
+        }
+        else {
+            return XssUtil.trim(text, properties.isTrimText());
+        }
+    }
 
 }

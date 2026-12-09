@@ -49,83 +49,83 @@ import java.util.List;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class GenTemplateGroupController {
 
-	private final GenTemplateGroupService genTemplateGroupService;
+    private final GenTemplateGroupService genTemplateGroupService;
 
-	/**
-	 * 分页查询
-	 * @param page 分页对象
-	 * @param genTemplateGroup 模板分组关联表
-	 * @return
-	 */
-	@Operation(summary = "分页查询", description = "分页查询")
-	@GetMapping("/page")
-	@HasPermission("codegen_templateGroup_view")
-	public R getgenTemplateGroupPage(Page page, GenTemplateGroupEntity genTemplateGroup) {
-		LambdaQueryWrapper<GenTemplateGroupEntity> wrapper = Wrappers.lambdaQuery();
-		return R.ok(genTemplateGroupService.page(page, wrapper));
-	}
+    /**
+     * 分页查询
+     * @param page 分页对象
+     * @param genTemplateGroup 模板分组关联表
+     * @return
+     */
+    @Operation(summary = "分页查询", description = "分页查询")
+    @GetMapping("/page")
+    @HasPermission("codegen_templateGroup_view")
+    public R getgenTemplateGroupPage(Page page, GenTemplateGroupEntity genTemplateGroup) {
+        LambdaQueryWrapper<GenTemplateGroupEntity> wrapper = Wrappers.lambdaQuery();
+        return R.ok(genTemplateGroupService.page(page, wrapper));
+    }
 
-	/**
-	 * 通过id查询模板分组关联表
-	 * @param groupId id
-	 * @return R
-	 */
-	@Operation(summary = "通过id查询", description = "通过id查询")
-	@GetMapping("/{groupId}")
-	@HasPermission("codegen_templateGroup_view")
-	public R getById(@PathVariable("groupId") Long groupId) {
-		return R.ok(genTemplateGroupService.getById(groupId));
-	}
+    /**
+     * 通过id查询模板分组关联表
+     * @param groupId id
+     * @return R
+     */
+    @Operation(summary = "通过id查询", description = "通过id查询")
+    @GetMapping("/{groupId}")
+    @HasPermission("codegen_templateGroup_view")
+    public R getById(@PathVariable("groupId") Long groupId) {
+        return R.ok(genTemplateGroupService.getById(groupId));
+    }
 
-	/**
-	 * 新增模板分组关联表
-	 * @param genTemplateGroup 模板分组关联表
-	 * @return R
-	 */
-	@Operation(summary = "新增模板分组关联表", description = "新增模板分组关联表")
-	@SysLog("新增模板分组关联表")
-	@PostMapping
-	@HasPermission("codegen_templateGroup_add")
-	public R save(@RequestBody GenTemplateGroupEntity genTemplateGroup) {
-		return R.ok(genTemplateGroupService.save(genTemplateGroup));
-	}
+    /**
+     * 新增模板分组关联表
+     * @param genTemplateGroup 模板分组关联表
+     * @return R
+     */
+    @Operation(summary = "新增模板分组关联表", description = "新增模板分组关联表")
+    @SysLog("新增模板分组关联表")
+    @PostMapping
+    @HasPermission("codegen_templateGroup_add")
+    public R save(@RequestBody GenTemplateGroupEntity genTemplateGroup) {
+        return R.ok(genTemplateGroupService.save(genTemplateGroup));
+    }
 
-	/**
-	 * 修改模板分组关联表
-	 * @param genTemplateGroup 模板分组关联表
-	 * @return R
-	 */
-	@Operation(summary = "修改模板分组关联表", description = "修改模板分组关联表")
-	@SysLog("修改模板分组关联表")
-	@PutMapping
-	@HasPermission("codegen_templateGroup_edit")
-	public R updateById(@RequestBody GenTemplateGroupEntity genTemplateGroup) {
-		return R.ok(genTemplateGroupService.updateById(genTemplateGroup));
-	}
+    /**
+     * 修改模板分组关联表
+     * @param genTemplateGroup 模板分组关联表
+     * @return R
+     */
+    @Operation(summary = "修改模板分组关联表", description = "修改模板分组关联表")
+    @SysLog("修改模板分组关联表")
+    @PutMapping
+    @HasPermission("codegen_templateGroup_edit")
+    public R updateById(@RequestBody GenTemplateGroupEntity genTemplateGroup) {
+        return R.ok(genTemplateGroupService.updateById(genTemplateGroup));
+    }
 
-	/**
-	 * 通过id删除模板分组关联表
-	 * @param ids groupId列表
-	 * @return R
-	 */
-	@Operation(summary = "通过id删除模板分组关联表", description = "通过id删除模板分组关联表")
-	@SysLog("通过id删除模板分组关联表")
-	@DeleteMapping
-	@HasPermission("codegen_templateGroup_del")
-	public R removeById(@RequestBody Long[] ids) {
-		return R.ok(genTemplateGroupService.removeBatchByIds(CollUtil.toList(ids)));
-	}
+    /**
+     * 通过id删除模板分组关联表
+     * @param ids groupId列表
+     * @return R
+     */
+    @Operation(summary = "通过id删除模板分组关联表", description = "通过id删除模板分组关联表")
+    @SysLog("通过id删除模板分组关联表")
+    @DeleteMapping
+    @HasPermission("codegen_templateGroup_del")
+    public R removeById(@RequestBody Long[] ids) {
+        return R.ok(genTemplateGroupService.removeBatchByIds(CollUtil.toList(ids)));
+    }
 
-	/**
-	 * 导出excel 表格
-	 * @param genTemplateGroup 查询条件
-	 * @return excel 文件流
-	 */
-	@ResponseExcel
-	@GetMapping("/export")
-	@HasPermission("codegen_templateGroup_export")
-	public List<GenTemplateGroupEntity> export(GenTemplateGroupEntity genTemplateGroup) {
-		return genTemplateGroupService.list(Wrappers.query(genTemplateGroup));
-	}
+    /**
+     * 导出excel 表格
+     * @param genTemplateGroup 查询条件
+     * @return excel 文件流
+     */
+    @ResponseExcel
+    @GetMapping("/export")
+    @HasPermission("codegen_templateGroup_export")
+    public List<GenTemplateGroupEntity> export(GenTemplateGroupEntity genTemplateGroup) {
+        return genTemplateGroupService.list(Wrappers.query(genTemplateGroup));
+    }
 
 }

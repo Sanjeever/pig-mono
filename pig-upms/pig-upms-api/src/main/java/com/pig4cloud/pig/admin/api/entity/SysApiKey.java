@@ -36,55 +36,55 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 public class SysApiKey extends Model<SysApiKey> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@TableId(value = "id", type = IdType.ASSIGN_ID)
-	@Schema(description = "主键")
-	private Long id;
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
+    @Schema(description = "主键")
+    private Long id;
 
-	@Schema(description = "所属用户ID")
-	private Long userId;
+    @Schema(description = "所属用户ID")
+    private Long userId;
 
-	@Schema(description = "所属用户名")
-	private String username;
+    @Schema(description = "所属用户名")
+    private String username;
 
-	@Schema(description = "Key名称")
-	private String name;
+    @Schema(description = "Key名称")
+    private String name;
 
-	@Schema(description = "SHA-256哈希值")
-	private String apiKeyHash;
+    @Schema(description = "SHA-256哈希值")
+    private String apiKeyHash;
 
-	@Schema(description = "IP白名单")
-	private String allowedIps;
+    @Schema(description = "IP白名单")
+    private String allowedIps;
 
-	@Schema(description = "过期时间")
-	private LocalDateTime expiresAt;
+    @Schema(description = "过期时间")
+    private LocalDateTime expiresAt;
 
-	@Schema(description = "状态：0-正常，1-禁用")
-	private String status;
+    @Schema(description = "状态：0-正常，1-禁用")
+    private String status;
 
-	@Schema(description = "最后使用时间")
-	private LocalDateTime lastUsedAt;
+    @Schema(description = "最后使用时间")
+    private LocalDateTime lastUsedAt;
 
-	@TableLogic
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "删除标记,1:已删除,0:正常")
-	private String delFlag;
+    @TableLogic
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "删除标记,1:已删除,0:正常")
+    private String delFlag;
 
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "创建者")
-	private String createBy;
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "创建者")
+    private String createBy;
 
-	@TableField(fill = FieldFill.UPDATE)
-	@Schema(description = "更新者")
-	private String updateBy;
+    @TableField(fill = FieldFill.UPDATE)
+    @Schema(description = "更新者")
+    private String updateBy;
 
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "创建时间")
-	private LocalDateTime createTime;
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "创建时间")
+    private LocalDateTime createTime;
 
-	@TableField(fill = FieldFill.UPDATE)
-	@Schema(description = "更新时间")
-	private LocalDateTime updateTime;
+    @TableField(fill = FieldFill.UPDATE)
+    @Schema(description = "更新时间")
+    private LocalDateTime updateTime;
 
 }

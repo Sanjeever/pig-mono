@@ -21,43 +21,44 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 @Intercepts({
-		@Signature(type = StatementHandler.class, method = "query", args = { Statement.class, ResultHandler.class }),
-		@Signature(type = StatementHandler.class, method = "queryCursor", args = Statement.class),
-		@Signature(type = StatementHandler.class, method = "update", args = Statement.class)
-})
+        @Signature(type = StatementHandler.class, method = "query", args = { Statement.class, ResultHandler.class }),
+        @Signature(type = StatementHandler.class, method = "queryCursor", args = Statement.class),
+        @Signature(type = StatementHandler.class, method = "update", args = Statement.class) })
 public class MybatisSqlLogInterceptor implements Interceptor {
 
-	private final PigMybatisProperties properties;
+    private final PigMybatisProperties properties;
 
-	@Override
-	public Object intercept(Invocation invocation) throws Throwable {
-		if (!properties.isShowSql() || !log.isInfoEnabled()) {
-			return invocation.proceed();
-		}
+    @Override
+    public Object intercept(Invocation invocation) throws Throwable {
+        if (!properties.isShowSql() || !log.isInfoEnabled()) {
+            return invocation.proceed();
+        }
 
-		StatementHandler statementHandler = (StatementHandler) invocation.getTarget();
-		String sql = statementHandler.getBoundSql().getSql();
-		long start = System.nanoTime();
-		Object result = invocation.proceed();
-		double millis = (System.nanoTime() - start) / 1_000_000.0;
-		if (!matchesSkippedTable(sql, properties.getSkipTable())) {
-			log.info("SQL ({} ms): {}", String.format("%.3f", millis), sql.trim());
-		}
-		return result;
-	}
+        StatementHandler statementHandler = (StatementHandler) invocation.getTarget();
+        String sql = statementHandler.getBoundSql().getSql();
+        long start = System.nanoTime();
+        Object result = invocation.proceed();
+        double millis = (System.nanoTime() - start) / 1_000_000.0;
+        if (!matchesSkippedTable(sql, properties.getSkipTable())) {
+            log.info("SQL ({} ms): {}", String.format("%.3f", millis), sql.trim());
+        }
+        return result;
+    }
 
-	private boolean matchesSkippedTable(String sql, List<String> skippedTables) {
-		if (skippedTables.isEmpty()) {
-			return false;
-		}
-		try {
-			String[] patterns = skippedTables.toArray(String[]::new);
-			return TablesNamesFinder.findTables(sql).stream().anyMatch(table -> StrUtil.containsAnyIgnoreCase(table, patterns));
-		}
-		catch (JSQLParserException ex) {
-			log.debug("无法从 SQL 日志提取表名", ex);
-			return false;
-		}
-	}
+    private boolean matchesSkippedTable(String sql, List<String> skippedTables) {
+        if (skippedTables.isEmpty()) {
+            return false;
+        }
+        try {
+            String[] patterns = skippedTables.toArray(String[]::new);
+            return TablesNamesFinder.findTables(sql)
+                .stream()
+                .anyMatch(table -> StrUtil.containsAnyIgnoreCase(table, patterns));
+        }
+        catch (JSQLParserException ex) {
+            log.debug("无法从 SQL 日志提取表名", ex);
+            return false;
+        }
+    }
 
 }

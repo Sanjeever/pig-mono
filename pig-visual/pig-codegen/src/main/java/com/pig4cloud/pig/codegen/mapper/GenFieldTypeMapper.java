@@ -33,12 +33,12 @@ import java.util.Set;
 @Mapper
 public interface GenFieldTypeMapper extends MPJBaseMapper<GenFieldType> {
 
-	/**
-	 * 根据tableId，获取包列表
-	 * @param dsName 数据源名称
-	 * @param tableName 表名称
-	 * @return 返回包列表
-	 */
-	Set<String> getPackageByTableId(@Param("dsName") String dsName, @Param("tableName") String tableName);
+    /**
+     * 根据tableId，获取包列表
+     * @param dsName 数据源名称
+     * @param tableName 表名称
+     * @return 返回包列表
+     */
+    Set<String> getPackageByTableId(@Param("dsName") String dsName, @Param("tableName") String tableName);
 
 }

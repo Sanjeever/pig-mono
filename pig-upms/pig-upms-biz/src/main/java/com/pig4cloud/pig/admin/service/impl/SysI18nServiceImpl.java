@@ -39,37 +39,37 @@ import java.util.Map;
 @Service
 public class SysI18nServiceImpl extends ServiceImpl<SysI18nMapper, SysI18nEntity> implements SysI18nService {
 
-	/**
-	 * 生成前段需要的i18n 格式内容
-	 * @return
-	 */
-	@Override
-	public Map listMap() {
-		List<SysI18nEntity> sysI18nEntities = baseMapper.selectList(null);
-		HashMap<String, List<Map<String, String>>> stringListHashMap = new HashMap<>();
-		List<Map<String, String>> zhCh = new ArrayList<>();
-		List<Map<String, String>> en = new ArrayList<>();
-		sysI18nEntities.forEach(item -> {
-			HashMap<String, String> zhChMap = new HashMap<>();
-			HashMap<String, String> enMap = new HashMap<>();
-			zhChMap.put(item.getName(), item.getZhCn());
-			enMap.put(item.getName(), item.getEn());
-			zhCh.add(zhChMap);
-			en.add(enMap);
-		});
-		stringListHashMap.put("zh-cn", zhCh);
-		stringListHashMap.put("en", en);
-		return stringListHashMap;
-	}
+    /**
+     * 生成前段需要的i18n 格式内容
+     * @return
+     */
+    @Override
+    public Map listMap() {
+        List<SysI18nEntity> sysI18nEntities = baseMapper.selectList(null);
+        HashMap<String, List<Map<String, String>>> stringListHashMap = new HashMap<>();
+        List<Map<String, String>> zhCh = new ArrayList<>();
+        List<Map<String, String>> en = new ArrayList<>();
+        sysI18nEntities.forEach(item -> {
+            HashMap<String, String> zhChMap = new HashMap<>();
+            HashMap<String, String> enMap = new HashMap<>();
+            zhChMap.put(item.getName(), item.getZhCn());
+            enMap.put(item.getName(), item.getEn());
+            zhCh.add(zhChMap);
+            en.add(enMap);
+        });
+        stringListHashMap.put("zh-cn", zhCh);
+        stringListHashMap.put("en", en);
+        return stringListHashMap;
+    }
 
-	/**
-	 * 同步数据
-	 * @return
-	 */
-	@Override
-	@CacheEvict(value = CacheConstants.SITE_CONFIG_DETAILS, allEntries = true)
-	public R syncI18nCache() {
-		return R.ok();
-	}
+    /**
+     * 同步数据
+     * @return
+     */
+    @Override
+    @CacheEvict(value = CacheConstants.SITE_CONFIG_DETAILS, allEntries = true)
+    public R syncI18nCache() {
+        return R.ok();
+    }
 
 }

@@ -42,24 +42,24 @@ import org.springframework.web.bind.annotation.*;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class SysJobLogController {
 
-	private final SysJobLogService sysJobLogService;
+    private final SysJobLogService sysJobLogService;
 
-	/**
-	 * 分页查询
-	 * @param page 分页对象
-	 * @param sysJobLog 定时任务执行日志表
-	 * @return
-	 */
-	@GetMapping("/page")
-	@Operation(description = "分页定时任务日志查询")
-	public R getSysJobLogPage(Page page, SysJobLog sysJobLog) {
-		return R.ok(sysJobLogService.page(page, Wrappers.query(sysJobLog)));
-	}
+    /**
+     * 分页查询
+     * @param page 分页对象
+     * @param sysJobLog 定时任务执行日志表
+     * @return
+     */
+    @GetMapping("/page")
+    @Operation(description = "分页定时任务日志查询")
+    public R getSysJobLogPage(Page page, SysJobLog sysJobLog) {
+        return R.ok(sysJobLogService.page(page, Wrappers.query(sysJobLog)));
+    }
 
-	@DeleteMapping
-	@Operation(description = "批量删除日志")
-	public R deleteLogs(@RequestBody Long[] ids) {
-		return R.ok(sysJobLogService.removeBatchByIds(CollUtil.toList(ids)));
-	}
+    @DeleteMapping
+    @Operation(description = "批量删除日志")
+    public R deleteLogs(@RequestBody Long[] ids) {
+        return R.ok(sysJobLogService.removeBatchByIds(CollUtil.toList(ids)));
+    }
 
 }

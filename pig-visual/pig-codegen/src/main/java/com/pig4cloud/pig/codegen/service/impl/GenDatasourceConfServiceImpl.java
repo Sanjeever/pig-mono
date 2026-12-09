@@ -53,148 +53,148 @@ import java.util.Map;
 @Service
 @RequiredArgsConstructor
 public class GenDatasourceConfServiceImpl extends ServiceImpl<GenDatasourceConfMapper, GenDatasourceConf>
-		implements GenDatasourceConfService {
+        implements GenDatasourceConfService {
 
-	private final StringEncryptor stringEncryptor;
+    private final StringEncryptor stringEncryptor;
 
-	private final DefaultDataSourceCreator dataSourceCreator;
+    private final DefaultDataSourceCreator dataSourceCreator;
 
-	/**
-	 * 保存数据源并且加密
-	 * @param conf
-	 * @return
-	 */
-	@Override
-	public Boolean saveDsByEnc(GenDatasourceConf conf) {
-		// 校验配置合法性
-		if (!checkDataSource(conf)) {
-			return Boolean.FALSE;
-		}
+    /**
+     * 保存数据源并且加密
+     * @param conf
+     * @return
+     */
+    @Override
+    public Boolean saveDsByEnc(GenDatasourceConf conf) {
+        // 校验配置合法性
+        if (!checkDataSource(conf)) {
+            return Boolean.FALSE;
+        }
 
-		// 添加动态数据源
-		addDynamicDataSource(conf);
+        // 添加动态数据源
+        addDynamicDataSource(conf);
 
-		// 更新数据库配置
-		conf.setPassword(stringEncryptor.encrypt(conf.getPassword()));
-		this.baseMapper.insert(conf);
-		return Boolean.TRUE;
-	}
+        // 更新数据库配置
+        conf.setPassword(stringEncryptor.encrypt(conf.getPassword()));
+        this.baseMapper.insert(conf);
+        return Boolean.TRUE;
+    }
 
-	/**
-	 * 更新数据源
-	 * @param conf 数据源信息
-	 * @return
-	 */
-	@Override
-	public Boolean updateDsByEnc(GenDatasourceConf conf) {
-		// 密码为空时，从数据库查询原始密码并解密，用于连接校验
-		if (StrUtil.isBlank(conf.getPassword())) {
-			GenDatasourceConf dbConf = this.baseMapper.selectById(conf.getId());
-			conf.setPassword(stringEncryptor.decrypt(dbConf.getPassword()));
-		}
+    /**
+     * 更新数据源
+     * @param conf 数据源信息
+     * @return
+     */
+    @Override
+    public Boolean updateDsByEnc(GenDatasourceConf conf) {
+        // 密码为空时，从数据库查询原始密码并解密，用于连接校验
+        if (StrUtil.isBlank(conf.getPassword())) {
+            GenDatasourceConf dbConf = this.baseMapper.selectById(conf.getId());
+            conf.setPassword(stringEncryptor.decrypt(dbConf.getPassword()));
+        }
 
-		if (!checkDataSource(conf)) {
-			return Boolean.FALSE;
-		}
-		// 先移除
-		DynamicRoutingDataSource dynamicRoutingDataSource = SpringContextHolder.getBean(DynamicRoutingDataSource.class);
-		dynamicRoutingDataSource.removeDataSource(baseMapper.selectById(conf.getId()).getName());
+        if (!checkDataSource(conf)) {
+            return Boolean.FALSE;
+        }
+        // 先移除
+        DynamicRoutingDataSource dynamicRoutingDataSource = SpringContextHolder.getBean(DynamicRoutingDataSource.class);
+        dynamicRoutingDataSource.removeDataSource(baseMapper.selectById(conf.getId()).getName());
 
-		// 再添加
-		addDynamicDataSource(conf);
+        // 再添加
+        addDynamicDataSource(conf);
 
-		// 更新数据库配置
-		conf.setPassword(stringEncryptor.encrypt(conf.getPassword()));
-		this.baseMapper.updateById(conf);
-		return Boolean.TRUE;
-	}
+        // 更新数据库配置
+        conf.setPassword(stringEncryptor.encrypt(conf.getPassword()));
+        this.baseMapper.updateById(conf);
+        return Boolean.TRUE;
+    }
 
-	/**
-	 * 通过数据源名称删除
-	 * @param dsIds 数据源ID
-	 * @return
-	 */
-	@Override
-	public Boolean removeByDsId(Long[] dsIds) {
-		DynamicRoutingDataSource dynamicRoutingDataSource = SpringContextHolder.getBean(DynamicRoutingDataSource.class);
-		this.baseMapper.selectByIds(CollUtil.toList(dsIds))
-			.forEach(ds -> dynamicRoutingDataSource.removeDataSource(ds.getName()));
-		this.baseMapper.deleteByIds(CollUtil.toList(dsIds));
-		return Boolean.TRUE;
-	}
+    /**
+     * 通过数据源名称删除
+     * @param dsIds 数据源ID
+     * @return
+     */
+    @Override
+    public Boolean removeByDsId(Long[] dsIds) {
+        DynamicRoutingDataSource dynamicRoutingDataSource = SpringContextHolder.getBean(DynamicRoutingDataSource.class);
+        this.baseMapper.selectByIds(CollUtil.toList(dsIds))
+            .forEach(ds -> dynamicRoutingDataSource.removeDataSource(ds.getName()));
+        this.baseMapper.deleteByIds(CollUtil.toList(dsIds));
+        return Boolean.TRUE;
+    }
 
-	/**
-	 * 添加动态数据源
-	 * @param conf 数据源信息
-	 */
-	@Override
-	public void addDynamicDataSource(GenDatasourceConf conf) {
-		JdbcUrlSecurityValidator.validate(conf.getUrl());
-		DataSourceProperty dataSourceProperty = new DataSourceProperty();
-		dataSourceProperty.setPoolName(conf.getName());
-		dataSourceProperty.setUrl(conf.getUrl());
-		dataSourceProperty.setUsername(conf.getUsername());
-		dataSourceProperty.setPassword(conf.getPassword());
-		dataSourceProperty.setType(HikariDataSource.class);
+    /**
+     * 添加动态数据源
+     * @param conf 数据源信息
+     */
+    @Override
+    public void addDynamicDataSource(GenDatasourceConf conf) {
+        JdbcUrlSecurityValidator.validate(conf.getUrl());
+        DataSourceProperty dataSourceProperty = new DataSourceProperty();
+        dataSourceProperty.setPoolName(conf.getName());
+        dataSourceProperty.setUrl(conf.getUrl());
+        dataSourceProperty.setUsername(conf.getUsername());
+        dataSourceProperty.setPassword(conf.getPassword());
+        dataSourceProperty.setType(HikariDataSource.class);
 
-		DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
-		dataSourceProperty.getHikari().setConnectionTestQuery(urlEnum.getValidationQuery());
-		DataSource dataSource = dataSourceCreator.createDataSource(dataSourceProperty);
+        DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
+        dataSourceProperty.getHikari().setConnectionTestQuery(urlEnum.getValidationQuery());
+        DataSource dataSource = dataSourceCreator.createDataSource(dataSourceProperty);
 
-		DynamicRoutingDataSource dynamicRoutingDataSource = SpringContextHolder.getBean(DynamicRoutingDataSource.class);
-		dynamicRoutingDataSource.addDataSource(dataSourceProperty.getPoolName(), dataSource);
-	}
+        DynamicRoutingDataSource dynamicRoutingDataSource = SpringContextHolder.getBean(DynamicRoutingDataSource.class);
+        dynamicRoutingDataSource.addDataSource(dataSourceProperty.getPoolName(), dataSource);
+    }
 
-	/**
-	 * 校验数据源配置是否有效
-	 * @param conf 数据源信息
-	 * @return 有效/无效
-	 */
-	@Override
-	public Boolean checkDataSource(GenDatasourceConf conf) {
-		DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
-		String url;
-		// JDBC 配置形式
-		if (DsConfTypeEnum.JDBC.getType().equals(conf.getConfType())) {
-			url = conf.getUrl();
-		}
-		else {
-			url = String.format(urlEnum.getUrl(), conf.getHost(), conf.getPort(), conf.getDsName());
-		}
+    /**
+     * 校验数据源配置是否有效
+     * @param conf 数据源信息
+     * @return 有效/无效
+     */
+    @Override
+    public Boolean checkDataSource(GenDatasourceConf conf) {
+        DsTypeEnum urlEnum = DsTypeEnum.get(conf.getDsType());
+        String url;
+        // JDBC 配置形式
+        if (DsConfTypeEnum.JDBC.getType().equals(conf.getConfType())) {
+            url = conf.getUrl();
+        }
+        else {
+            url = String.format(urlEnum.getUrl(), conf.getHost(), conf.getPort(), conf.getDsName());
+        }
 
-		conf.setUrl(url);
-		JdbcUrlSecurityValidator.validate(url);
+        conf.setUrl(url);
+        JdbcUrlSecurityValidator.validate(url);
 
-		try (Connection connection = DriverManager.getConnection(url, conf.getUsername(), conf.getPassword())) {
-		}
-		catch (SQLException e) {
-			log.error("数据源配置 {} , 获取链接失败", conf.getName(), e);
-			throw new RuntimeException("数据库配置错误，链接失败");
-		}
-		return Boolean.TRUE;
-	}
+        try (Connection connection = DriverManager.getConnection(url, conf.getUsername(), conf.getPassword())) {
+        }
+        catch (SQLException e) {
+            log.error("数据源配置 {} , 获取链接失败", conf.getName(), e);
+            throw new RuntimeException("数据库配置错误，链接失败");
+        }
+        return Boolean.TRUE;
+    }
 
-	/**
-	 * 查询数据库解析插件加载状态
-	 * @return 数据源类型与解析插件状态
-	 */
-	@Override
-	public Map<String, Boolean> listParserPlugins() {
-		Map<String, Boolean> result = new LinkedHashMap<>();
-		for (DsTypeEnum dsEnum : DsTypeEnum.values()) {
-			result.put(dsEnum.getDbName(), isClassPresent(dsEnum.getAnylineAdapter()));
-		}
-		return result;
-	}
+    /**
+     * 查询数据库解析插件加载状态
+     * @return 数据源类型与解析插件状态
+     */
+    @Override
+    public Map<String, Boolean> listParserPlugins() {
+        Map<String, Boolean> result = new LinkedHashMap<>();
+        for (DsTypeEnum dsEnum : DsTypeEnum.values()) {
+            result.put(dsEnum.getDbName(), isClassPresent(dsEnum.getAnylineAdapter()));
+        }
+        return result;
+    }
 
-	private boolean isClassPresent(String className) {
-		try {
-			ClassUtil.loadClass(className, false);
-			return true;
-		}
-		catch (Exception e) {
-			return false;
-		}
-	}
+    private boolean isClassPresent(String className) {
+        try {
+            ClassUtil.loadClass(className, false);
+            return true;
+        }
+        catch (Exception e) {
+            return false;
+        }
+    }
 
 }

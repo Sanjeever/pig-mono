@@ -26,18 +26,18 @@ import java.util.regex.Pattern;
  */
 public final class SqlSortUtils {
 
-	private static final Pattern SORT_COLUMN = Pattern.compile("[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)?");
+    private static final Pattern SORT_COLUMN = Pattern.compile("[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)?");
 
-	private SqlSortUtils() {
-	}
+    private SqlSortUtils() {
+    }
 
-	/**
-	 * 校验单个排序字段。多个字段应由调用方拆分后分别校验。
-	 * @param column 前端传入的排序字段
-	 * @return 是否为合法的字段名或别名限定字段名
-	 */
-	public static boolean isValidColumn(String column) {
-		return column != null && SORT_COLUMN.matcher(column).matches();
-	}
+    /**
+     * 校验单个排序字段。多个字段应由调用方拆分后分别校验。
+     * @param column 前端传入的排序字段
+     * @return 是否为合法的字段名或别名限定字段名
+     */
+    public static boolean isValidColumn(String column) {
+        return column != null && SORT_COLUMN.matcher(column).matches();
+    }
 
 }

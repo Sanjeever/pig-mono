@@ -24,10 +24,10 @@ package com.pig4cloud.pig.common.core.context;
  */
 public interface UserContextHolder {
 
-	/**
-	 * 获取当前登录用户上下文。
-	 * @return 未登录时返回 {@code null}
-	 */
-	UserContext get();
+    /**
+     * 获取当前登录用户上下文。
+     * @return 未登录时返回 {@code null}
+     */
+    UserContext get();
 
 }

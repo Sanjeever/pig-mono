@@ -30,24 +30,24 @@ import com.pig4cloud.pig.codegen.util.vo.TemplateGroupDTO;
  */
 public interface GenGroupService extends IService<GenGroupEntity> {
 
-	void saveGenGroup(TemplateGroupDTO genTemplateGroup);
+    void saveGenGroup(TemplateGroupDTO genTemplateGroup);
 
-	/**
-	 * 删除分组极其关系
-	 * @param ids
-	 */
-	void delGroupAndTemplate(Long[] ids);
+    /**
+     * 删除分组极其关系
+     * @param ids
+     */
+    void delGroupAndTemplate(Long[] ids);
 
-	/**
-	 * 查询group数据
-	 * @param id
-	 */
-	GroupVO getGroupVoById(Long id);
+    /**
+     * 查询group数据
+     * @param id
+     */
+    GroupVO getGroupVoById(Long id);
 
-	/**
-	 * 更新group数据
-	 * @param GroupVo
-	 */
-	void updateGroupAndTemplateById(GroupVO GroupVo);
+    /**
+     * 更新group数据
+     * @param GroupVo
+     */
+    void updateGroupAndTemplateById(GroupVO GroupVo);
 
 }

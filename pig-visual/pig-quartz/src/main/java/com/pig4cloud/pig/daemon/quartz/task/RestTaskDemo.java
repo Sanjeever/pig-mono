@@ -21,14 +21,14 @@ import java.time.LocalDateTime;
 @RequestMapping("/inner-job")
 public class RestTaskDemo {
 
-	/**
-	 * 测试REST风格调用定时任务的演示方法
-	 */
-	@Inner(value = false)
-	@GetMapping("/{param}")
-	public R demoMethod(@PathVariable("param") String param) {
-		log.info("测试于:{}，传入参数{}", LocalDateTime.now(), param);
-		return R.ok();
-	}
+    /**
+     * 测试REST风格调用定时任务的演示方法
+     */
+    @Inner(value = false)
+    @GetMapping("/{param}")
+    public R demoMethod(@PathVariable("param") String param) {
+        log.info("测试于:{}，传入参数{}", LocalDateTime.now(), param);
+        return R.ok();
+    }
 
 }

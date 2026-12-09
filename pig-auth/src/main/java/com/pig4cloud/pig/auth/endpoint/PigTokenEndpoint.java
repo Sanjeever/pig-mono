@@ -58,101 +58,101 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class PigTokenEndpoint {
 
-	private static final String DEFAULT_FORM_CLIENT_ID = "pig";
+    private static final String DEFAULT_FORM_CLIENT_ID = "pig";
 
-	private final OAuth2AuthorizationService authorizationService;
+    private final OAuth2AuthorizationService authorizationService;
 
-	private final OauthClientDetailsLoader clientDetailsLoader;
+    private final OauthClientDetailsLoader clientDetailsLoader;
 
-	private final TokenService tokenService;
+    private final TokenService tokenService;
 
-	private final AuthCaptchaSupport authCaptchaSupport;
+    private final AuthCaptchaSupport authCaptchaSupport;
 
-	/**
-	 * 认证页面
-	 * @param modelAndView
-	 * @param error 表单登录失败处理回调的错误信息
-	 * @return ModelAndView
-	 */
-	@GetMapping("/token/login")
-	public ModelAndView require(ModelAndView modelAndView, @RequestParam(required = false) String error,
-			HttpServletRequest request, HttpServletResponse response) {
-		modelAndView.setViewName("ftl/login");
-		// Note: XSS prevention is handled by FreeMarker template using ?html directive
-		modelAndView.addObject("error", error);
+    /**
+     * 认证页面
+     * @param modelAndView
+     * @param error 表单登录失败处理回调的错误信息
+     * @return ModelAndView
+     */
+    @GetMapping("/token/login")
+    public ModelAndView require(ModelAndView modelAndView, @RequestParam(required = false) String error,
+            HttpServletRequest request, HttpServletResponse response) {
+        modelAndView.setViewName("ftl/login");
+        // Note: XSS prevention is handled by FreeMarker template using ?html directive
+        modelAndView.addObject("error", error);
 
-		String authClientId = StrUtil.blankToDefault(
-				authCaptchaSupport.resolveAuthorizationClientId(request, response, true), DEFAULT_FORM_CLIENT_ID);
+        String authClientId = StrUtil.blankToDefault(
+                authCaptchaSupport.resolveAuthorizationClientId(request, response, true), DEFAULT_FORM_CLIENT_ID);
 
-		modelAndView.addObject("authClientId", authClientId);
-		modelAndView.addObject("showCaptcha", authCaptchaSupport.isCaptchaEnabled(authClientId));
-		return modelAndView;
-	}
+        modelAndView.addObject("authClientId", authClientId);
+        modelAndView.addObject("showCaptcha", authCaptchaSupport.isCaptchaEnabled(authClientId));
+        return modelAndView;
+    }
 
-	/**
-	 * 授权码模式：确认页面
-	 * @return {@link ModelAndView }
-	 */
-	@GetMapping("/oauth2/confirm_access")
-	public ModelAndView confirm(Principal principal, ModelAndView modelAndView,
-			@RequestParam(OAuth2ParameterNames.CLIENT_ID) String clientId,
-			@RequestParam(OAuth2ParameterNames.SCOPE) String scope,
-			@RequestParam(OAuth2ParameterNames.STATE) String state) {
-		SysOauthClientDetails clientDetails = clientDetailsLoader.getByClientId(clientId);
-		if (Objects.isNull(clientDetails)) {
-			throw new OAuthClientException(OAuth2ErrorCodes.INVALID_CLIENT,
-					MsgUtils.getMessage(AuthErrorCodes.AUTH_CLIENT_INVALID));
-		}
+    /**
+     * 授权码模式：确认页面
+     * @return {@link ModelAndView }
+     */
+    @GetMapping("/oauth2/confirm_access")
+    public ModelAndView confirm(Principal principal, ModelAndView modelAndView,
+            @RequestParam(OAuth2ParameterNames.CLIENT_ID) String clientId,
+            @RequestParam(OAuth2ParameterNames.SCOPE) String scope,
+            @RequestParam(OAuth2ParameterNames.STATE) String state) {
+        SysOauthClientDetails clientDetails = clientDetailsLoader.getByClientId(clientId);
+        if (Objects.isNull(clientDetails)) {
+            throw new OAuthClientException(OAuth2ErrorCodes.INVALID_CLIENT,
+                    MsgUtils.getMessage(AuthErrorCodes.AUTH_CLIENT_INVALID));
+        }
 
-		Set<String> authorizedScopes = StringUtils.commaDelimitedListToSet(clientDetails.getScope());
-		// Note: XSS prevention is handled by FreeMarker template using ?html directive
-		modelAndView.addObject("clientId", clientId);
-		modelAndView.addObject("state", state);
-		modelAndView.addObject("scopeList", authorizedScopes);
-		modelAndView.addObject("principalName", principal.getName());
-		modelAndView.setViewName("ftl/confirm");
-		return modelAndView;
-	}
+        Set<String> authorizedScopes = StringUtils.commaDelimitedListToSet(clientDetails.getScope());
+        // Note: XSS prevention is handled by FreeMarker template using ?html directive
+        modelAndView.addObject("clientId", clientId);
+        modelAndView.addObject("state", state);
+        modelAndView.addObject("scopeList", authorizedScopes);
+        modelAndView.addObject("principalName", principal.getName());
+        modelAndView.setViewName("ftl/confirm");
+        return modelAndView;
+    }
 
-	/**
-	 * 注销并删除令牌
-	 * @param authHeader auth 标头
-	 * @return {@link R }<{@link Boolean }>
-	 */
-	@DeleteMapping("/token/logout")
-	public R<Boolean> logout(@RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader) {
-		if (StrUtil.isBlank(authHeader)) {
-			return R.ok();
-		}
+    /**
+     * 注销并删除令牌
+     * @param authHeader auth 标头
+     * @return {@link R }<{@link Boolean }>
+     */
+    @DeleteMapping("/token/logout")
+    public R<Boolean> logout(@RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader) {
+        if (StrUtil.isBlank(authHeader)) {
+            return R.ok();
+        }
 
-		String tokenValue = authHeader.replace(OAuth2AccessToken.TokenType.BEARER.getValue(), StrUtil.EMPTY).trim();
-		return tokenService.removeToken(tokenValue);
-	}
+        String tokenValue = authHeader.replace(OAuth2AccessToken.TokenType.BEARER.getValue(), StrUtil.EMPTY).trim();
+        return tokenService.removeToken(tokenValue);
+    }
 
-	/**
-	 * 校验token
-	 * @param token 令牌
-	 * @return
-	 */
-	@SneakyThrows
-	@GetMapping("/token/check_token")
-	public R<OAuth2AccessToken> checkToken(String token, HttpServletResponse response, HttpServletRequest request) {
-		ServletServerHttpResponse httpResponse = new ServletServerHttpResponse(response);
+    /**
+     * 校验token
+     * @param token 令牌
+     * @return
+     */
+    @SneakyThrows
+    @GetMapping("/token/check_token")
+    public R<OAuth2AccessToken> checkToken(String token, HttpServletResponse response, HttpServletRequest request) {
+        ServletServerHttpResponse httpResponse = new ServletServerHttpResponse(response);
 
-		if (StrUtil.isBlank(token)) {
-			httpResponse.setStatusCode(HttpStatus.UNAUTHORIZED);
-			return R.failed(OAuth2ErrorCodesExpand.TOKEN_MISSING);
-		}
-		OAuth2Authorization authorization = authorizationService.findByToken(token, OAuth2TokenType.ACCESS_TOKEN);
+        if (StrUtil.isBlank(token)) {
+            httpResponse.setStatusCode(HttpStatus.UNAUTHORIZED);
+            return R.failed(OAuth2ErrorCodesExpand.TOKEN_MISSING);
+        }
+        OAuth2Authorization authorization = authorizationService.findByToken(token, OAuth2TokenType.ACCESS_TOKEN);
 
-		// 如果令牌不存在 返回401
-		if (authorization == null || authorization.getAccessToken() == null) {
-			httpResponse.setStatusCode(HttpStatus.UNAUTHORIZED);
-			return R.failed(OAuth2ErrorCodesExpand.INVALID_BEARER_TOKEN);
-		}
+        // 如果令牌不存在 返回401
+        if (authorization == null || authorization.getAccessToken() == null) {
+            httpResponse.setStatusCode(HttpStatus.UNAUTHORIZED);
+            return R.failed(OAuth2ErrorCodesExpand.INVALID_BEARER_TOKEN);
+        }
 
-		// 获取令牌
-		return R.ok(Objects.requireNonNull(authorization).getAccessToken().getToken());
-	}
+        // 获取令牌
+        return R.ok(Objects.requireNonNull(authorization).getAccessToken().getToken());
+    }
 
 }

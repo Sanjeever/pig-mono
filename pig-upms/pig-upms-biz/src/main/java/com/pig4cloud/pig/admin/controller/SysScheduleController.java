@@ -49,84 +49,84 @@ import java.util.List;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class SysScheduleController {
 
-	private final SysScheduleService sysScheduleService;
+    private final SysScheduleService sysScheduleService;
 
-	/**
-	 * 分页查询
-	 * @param page 分页对象
-	 * @param sysSchedule 日程
-	 * @return
-	 */
-	@Operation(summary = "分页查询", description = "分页查询")
-	@GetMapping("/page")
-	public R getSchedulePage(@ParameterObject Page page, @ParameterObject SysScheduleEntity sysSchedule) {
-		return R.ok(sysScheduleService.getScheduleByScope(page, sysSchedule));
-	}
+    /**
+     * 分页查询
+     * @param page 分页对象
+     * @param sysSchedule 日程
+     * @return
+     */
+    @Operation(summary = "分页查询", description = "分页查询")
+    @GetMapping("/page")
+    public R getSchedulePage(@ParameterObject Page page, @ParameterObject SysScheduleEntity sysSchedule) {
+        return R.ok(sysScheduleService.getScheduleByScope(page, sysSchedule));
+    }
 
-	/**
-	 * 通过id查询日程
-	 * @param id id
-	 * @return R
-	 */
-	@Operation(summary = "通过id查询", description = "通过id查询")
-	@GetMapping("/{id}")
-	public R getById(@PathVariable("id") Long id) {
-		return R.ok(sysScheduleService.getById(id));
-	}
+    /**
+     * 通过id查询日程
+     * @param id id
+     * @return R
+     */
+    @Operation(summary = "通过id查询", description = "通过id查询")
+    @GetMapping("/{id}")
+    public R getById(@PathVariable("id") Long id) {
+        return R.ok(sysScheduleService.getById(id));
+    }
 
-	/**
-	 * 新增日程
-	 * @param sysSchedule 日程
-	 * @return R
-	 */
-	@Operation(summary = "新增日程", description = "新增日程")
-	@SysLog("新增日程")
-	@PostMapping
-	public R save(@RequestBody SysScheduleEntity sysSchedule) {
-		return R.ok(sysScheduleService.save(sysSchedule));
-	}
+    /**
+     * 新增日程
+     * @param sysSchedule 日程
+     * @return R
+     */
+    @Operation(summary = "新增日程", description = "新增日程")
+    @SysLog("新增日程")
+    @PostMapping
+    public R save(@RequestBody SysScheduleEntity sysSchedule) {
+        return R.ok(sysScheduleService.save(sysSchedule));
+    }
 
-	/**
-	 * 修改日程
-	 * @param sysSchedule 日程
-	 * @return R
-	 */
-	@Operation(summary = "修改日程", description = "修改日程")
-	@SysLog("修改日程")
-	@PutMapping
-	public R updateById(@RequestBody SysScheduleEntity sysSchedule) {
-		return R.ok(sysScheduleService.updateById(sysSchedule));
-	}
+    /**
+     * 修改日程
+     * @param sysSchedule 日程
+     * @return R
+     */
+    @Operation(summary = "修改日程", description = "修改日程")
+    @SysLog("修改日程")
+    @PutMapping
+    public R updateById(@RequestBody SysScheduleEntity sysSchedule) {
+        return R.ok(sysScheduleService.updateById(sysSchedule));
+    }
 
-	/**
-	 * 通过id删除日程
-	 * @param ids id列表
-	 * @return R
-	 */
-	@Operation(summary = "通过id删除日程", description = "通过id删除日程")
-	@SysLog("通过id删除日程")
-	@DeleteMapping
-	public R removeById(@RequestBody Long[] ids) {
-		return R.ok(sysScheduleService.removeBatchByIds(CollUtil.toList(ids)));
-	}
+    /**
+     * 通过id删除日程
+     * @param ids id列表
+     * @return R
+     */
+    @Operation(summary = "通过id删除日程", description = "通过id删除日程")
+    @SysLog("通过id删除日程")
+    @DeleteMapping
+    public R removeById(@RequestBody Long[] ids) {
+        return R.ok(sysScheduleService.removeBatchByIds(CollUtil.toList(ids)));
+    }
 
-	/**
-	 * 导出excel 表格
-	 * @param sysSchedule 查询条件
-	 * @return excel 文件流
-	 */
-	@ResponseExcel
-	@GetMapping("/export")
-	public List<SysScheduleEntity> export(SysScheduleEntity sysSchedule) {
-		return sysScheduleService.list(Wrappers.query(sysSchedule));
-	}
+    /**
+     * 导出excel 表格
+     * @param sysSchedule 查询条件
+     * @return excel 文件流
+     */
+    @ResponseExcel
+    @GetMapping("/export")
+    public List<SysScheduleEntity> export(SysScheduleEntity sysSchedule) {
+        return sysScheduleService.list(Wrappers.query(sysSchedule));
+    }
 
-	@Operation(summary = "列表查询", description = "列表查询")
-	@GetMapping("/list")
-	public R list(@RequestParam(required = false) LocalDate startDate,
-			@RequestParam(required = false) LocalDate endDate) {
-		List<SysScheduleEntity> list = sysScheduleService.selectListByScope(startDate, endDate);
-		return R.ok(list);
-	}
+    @Operation(summary = "列表查询", description = "列表查询")
+    @GetMapping("/list")
+    public R list(@RequestParam(required = false) LocalDate startDate,
+            @RequestParam(required = false) LocalDate endDate) {
+        List<SysScheduleEntity> list = sysScheduleService.selectListByScope(startDate, endDate);
+        return R.ok(list);
+    }
 
 }

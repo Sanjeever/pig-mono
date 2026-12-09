@@ -24,60 +24,60 @@ import lombok.SneakyThrows;
  */
 public class JacksonSensitiveFieldUtil {
 
-	@Getter
-	private static volatile ObjectMapper objectMapper = JsonMapper.builder()
-		.addMixIn(Object.class, PropertyFilterMixIn.class)
-		.build();
+    @Getter
+    private static volatile ObjectMapper objectMapper = JsonMapper.builder()
+        .addMixIn(Object.class, PropertyFilterMixIn.class)
+        .build();
 
-	public static synchronized void configureSensitiveFields(String[] ignorableFieldNames) {
-		FilterProvider filters = new SimpleFilterProvider().addFilter("filter properties by name",
-				SimpleBeanPropertyFilter.serializeAllExcept(ignorableFieldNames));
-		ObjectMapper mapper = objectMapper.copy();
-		mapper.setFilterProvider(filters);
-		objectMapper = mapper;
-	}
+    public static synchronized void configureSensitiveFields(String[] ignorableFieldNames) {
+        FilterProvider filters = new SimpleFilterProvider().addFilter("filter properties by name",
+                SimpleBeanPropertyFilter.serializeAllExcept(ignorableFieldNames));
+        ObjectMapper mapper = objectMapper.copy();
+        mapper.setFilterProvider(filters);
+        objectMapper = mapper;
+    }
 
-	public static synchronized void registerCustomModule(Module module) {
-		ObjectMapper mapper = objectMapper.copy();
-		mapper.registerModule(module);
-		objectMapper = mapper;
-	}
+    public static synchronized void registerCustomModule(Module module) {
+        ObjectMapper mapper = objectMapper.copy();
+        mapper.registerModule(module);
+        objectMapper = mapper;
+    }
 
-	/**
-	 * string -> object
-	 * @param content 内容
-	 * @param valueType 值类型
-	 * @return {@link T }
-	 */
-	@SneakyThrows
-	public static <T> T readValue(String content, Class<T> valueType) {
-		return objectMapper.readValue(content, valueType);
-	}
+    /**
+     * string -> object
+     * @param content 内容
+     * @param valueType 值类型
+     * @return {@link T }
+     */
+    @SneakyThrows
+    public static <T> T readValue(String content, Class<T> valueType) {
+        return objectMapper.readValue(content, valueType);
+    }
 
-	/**
-	 * string -> string
-	 * @param content 内容
-	 * @return {@link String }
-	 */
-	@SneakyThrows
-	public static String readStr(String content) {
-		Object o = objectMapper.readValue(content, Object.class);
-		return objectMapper.writeValueAsString(o);
-	}
+    /**
+     * string -> string
+     * @param content 内容
+     * @return {@link String }
+     */
+    @SneakyThrows
+    public static String readStr(String content) {
+        Object o = objectMapper.readValue(content, Object.class);
+        return objectMapper.writeValueAsString(o);
+    }
 
-	/**
-	 * 将值写入字符串
-	 * @param value 价值
-	 * @return {@link String }
-	 */
-	@SneakyThrows
-	public static String writeValueAsString(Object value) {
-		return objectMapper.writeValueAsString(value);
-	}
+    /**
+     * 将值写入字符串
+     * @param value 价值
+     * @return {@link String }
+     */
+    @SneakyThrows
+    public static String writeValueAsString(Object value) {
+        return objectMapper.writeValueAsString(value);
+    }
 
-	@JsonFilter("filter properties by name")
-	private static class PropertyFilterMixIn {
+    @JsonFilter("filter properties by name")
+    private static class PropertyFilterMixIn {
 
-	}
+    }
 
 }

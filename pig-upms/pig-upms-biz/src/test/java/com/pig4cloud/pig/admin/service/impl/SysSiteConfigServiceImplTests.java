@@ -25,76 +25,76 @@ import static org.mockito.Mockito.*;
 
 class SysSiteConfigServiceImplTests {
 
-	@ParameterizedTest
-	@CsvSource({ "clickWord,math", "blockPuzzle,math", "math,math", "none,none" })
-	void mapsStoredCaptchaTypeToSupportedMode(String stored, String expected) {
-		SysPublicParamService params = mock(SysPublicParamService.class);
-		SysPublicParam captcha = new SysPublicParam();
-		captcha.setPublicKey("SITE_CAPTCHA_TYPE");
-		captcha.setPublicValue(stored);
-		when(params.list(any(Wrapper.class))).thenReturn(List.of(captcha));
-		SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class),
-				mock(SysOauthClientDetailsService.class));
+    @ParameterizedTest
+    @CsvSource({ "clickWord,math", "blockPuzzle,math", "math,math", "none,none" })
+    void mapsStoredCaptchaTypeToSupportedMode(String stored, String expected) {
+        SysPublicParamService params = mock(SysPublicParamService.class);
+        SysPublicParam captcha = new SysPublicParam();
+        captcha.setPublicKey("SITE_CAPTCHA_TYPE");
+        captcha.setPublicValue(stored);
+        when(params.list(any(Wrapper.class))).thenReturn(List.of(captcha));
+        SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class),
+                mock(SysOauthClientDetailsService.class));
 
-		assertThat(service.getSiteConfig().getCaptchaType()).isEqualTo(expected);
-	}
+        assertThat(service.getSiteConfig().getCaptchaType()).isEqualTo(expected);
+    }
 
-	@ParameterizedTest
-	@ValueSource(strings = { "clickWord", "blockPuzzle" })
-	void rejectsSavingRetiredCaptchaModes(String retiredMode) {
-		SysPublicParamService params = mock(SysPublicParamService.class);
-		SysOauthClientDetailsService clients = mock(SysOauthClientDetailsService.class);
-		SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class), clients);
-		SiteConfigDTO config = new SiteConfigDTO();
-		config.setCaptchaType(retiredMode);
-		config.setCaptchaClientId("website");
+    @ParameterizedTest
+    @ValueSource(strings = { "clickWord", "blockPuzzle" })
+    void rejectsSavingRetiredCaptchaModes(String retiredMode) {
+        SysPublicParamService params = mock(SysPublicParamService.class);
+        SysOauthClientDetailsService clients = mock(SysOauthClientDetailsService.class);
+        SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class), clients);
+        SiteConfigDTO config = new SiteConfigDTO();
+        config.setCaptchaType(retiredMode);
+        config.setCaptchaClientId("website");
 
-		assertThatThrownBy(() -> service.updateSiteConfig(config)).isInstanceOf(IllegalArgumentException.class);
-		verifyNoInteractions(params, clients);
-	}
+        assertThatThrownBy(() -> service.updateSiteConfig(config)).isInstanceOf(IllegalArgumentException.class);
+        verifyNoInteractions(params, clients);
+    }
 
-	@Test
-	void changesOnlyTheSelectedWebsiteClientAndInvalidatesItsCache() {
-		TableInfoHelper.initTableInfo(new MapperBuilderAssistant(new MybatisConfiguration(), "client"),
-				SysOauthClientDetails.class);
-		TableInfoHelper.initTableInfo(new MapperBuilderAssistant(new MybatisConfiguration(), "param"),
-				SysPublicParam.class);
-		SysPublicParamService params = mock(SysPublicParamService.class);
-		SysOauthClientDetailsService clients = mock(SysOauthClientDetailsService.class);
-		SysOauthClientDetails website = new SysOauthClientDetails();
-		website.setId(1L);
-		website.setClientId("website");
-		website.setAdditionalInformation("{\"captcha_flag\":\"1\",\"enc_flag\":\"1\"}");
-		when(clients.getOne(any())).thenReturn(website);
-		when(clients.updateById(any())).thenReturn(true);
-		SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class), clients);
-		SiteConfigDTO config = new SiteConfigDTO();
-		config.setCaptchaType("none");
-		config.setCaptchaClientId("website");
+    @Test
+    void changesOnlyTheSelectedWebsiteClientAndInvalidatesItsCache() {
+        TableInfoHelper.initTableInfo(new MapperBuilderAssistant(new MybatisConfiguration(), "client"),
+                SysOauthClientDetails.class);
+        TableInfoHelper.initTableInfo(new MapperBuilderAssistant(new MybatisConfiguration(), "param"),
+                SysPublicParam.class);
+        SysPublicParamService params = mock(SysPublicParamService.class);
+        SysOauthClientDetailsService clients = mock(SysOauthClientDetailsService.class);
+        SysOauthClientDetails website = new SysOauthClientDetails();
+        website.setId(1L);
+        website.setClientId("website");
+        website.setAdditionalInformation("{\"captcha_flag\":\"1\",\"enc_flag\":\"1\"}");
+        when(clients.getOne(any())).thenReturn(website);
+        when(clients.updateById(any())).thenReturn(true);
+        SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class), clients);
+        SiteConfigDTO config = new SiteConfigDTO();
+        config.setCaptchaType("none");
+        config.setCaptchaClientId("website");
 
-		service.updateSiteConfig(config);
+        service.updateSiteConfig(config);
 
-		ArgumentCaptor<Wrapper<SysOauthClientDetails>> query = ArgumentCaptor.forClass(Wrapper.class);
-		verify(clients).getOne(query.capture());
-		assertThat(query.getValue().getSqlSegment()).contains("client_id =");
-		ArgumentCaptor<SysOauthClientDetails> update = ArgumentCaptor.forClass(SysOauthClientDetails.class);
-		verify(clients).updateById(update.capture());
-		assertThat(update.getValue().getId()).isEqualTo(1L);
-		assertThat(update.getValue().getAdditionalInformation()).contains("\"captcha_flag\":\"0\"",
-				"\"enc_flag\":\"1\"");
-		verify(clients).syncClientCache();
-		verifyNoMoreInteractions(clients);
-	}
+        ArgumentCaptor<Wrapper<SysOauthClientDetails>> query = ArgumentCaptor.forClass(Wrapper.class);
+        verify(clients).getOne(query.capture());
+        assertThat(query.getValue().getSqlSegment()).contains("client_id =");
+        ArgumentCaptor<SysOauthClientDetails> update = ArgumentCaptor.forClass(SysOauthClientDetails.class);
+        verify(clients).updateById(update.capture());
+        assertThat(update.getValue().getId()).isEqualTo(1L);
+        assertThat(update.getValue().getAdditionalInformation()).contains("\"captcha_flag\":\"0\"",
+                "\"enc_flag\":\"1\"");
+        verify(clients).syncClientCache();
+        verifyNoMoreInteractions(clients);
+    }
 
-	@Test
-	void rejectsMissingWebsiteClientBeforeChangingAnyConfiguration() {
-		SysPublicParamService params = mock(SysPublicParamService.class);
-		SysOauthClientDetailsService clients = mock(SysOauthClientDetailsService.class);
-		SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class), clients);
-		SiteConfigDTO config = new SiteConfigDTO();
-		config.setCaptchaType("none");
-		assertThatThrownBy(() -> service.updateSiteConfig(config)).isInstanceOf(IllegalArgumentException.class);
-		verifyNoInteractions(params, clients);
-	}
+    @Test
+    void rejectsMissingWebsiteClientBeforeChangingAnyConfiguration() {
+        SysPublicParamService params = mock(SysPublicParamService.class);
+        SysOauthClientDetailsService clients = mock(SysOauthClientDetailsService.class);
+        SysSiteConfigServiceImpl service = new SysSiteConfigServiceImpl(params, mock(SysI18nService.class), clients);
+        SiteConfigDTO config = new SiteConfigDTO();
+        config.setCaptchaType("none");
+        assertThatThrownBy(() -> service.updateSiteConfig(config)).isInstanceOf(IllegalArgumentException.class);
+        verifyNoInteractions(params, clients);
+    }
 
 }

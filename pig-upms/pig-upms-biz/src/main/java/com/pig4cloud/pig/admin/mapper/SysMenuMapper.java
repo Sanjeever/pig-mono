@@ -36,11 +36,11 @@ import java.util.List;
 @Mapper
 public interface SysMenuMapper extends MPJBaseMapper<SysMenu> {
 
-	/**
-	 * 通过角色编号查询菜单列表
-	 * @param roleId 角色ID
-	 * @return 菜单列表
-	 */
-	List<SysMenu> listMenusByRoleId(Long roleId);
+    /**
+     * 通过角色编号查询菜单列表
+     * @param roleId 角色ID
+     * @return 菜单列表
+     */
+    List<SysMenu> listMenusByRoleId(Long roleId);
 
 }

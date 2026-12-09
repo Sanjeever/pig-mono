@@ -31,22 +31,22 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class GlobalBizExceptionHandlerTests {
 
-	private final GlobalBizExceptionHandler handler = new GlobalBizExceptionHandler();
+    private final GlobalBizExceptionHandler handler = new GlobalBizExceptionHandler();
 
-	/**
-	 * MyBatis 包装的 DataAccessException 消息携带完整 SQL 与敏感列名，必须返回固定文案而不是回显
-	 */
-	@Test
-	void handleDataAccessExceptionMustNotExposeSql() {
-		String sql = "select u.password, u.salt from sys_user u where u.username = 'admin'";
-		BadSqlGrammarException exception = new BadSqlGrammarException("badSqlGrammar", sql,
-				new SQLException("syntax error"));
+    /**
+     * MyBatis 包装的 DataAccessException 消息携带完整 SQL 与敏感列名，必须返回固定文案而不是回显
+     */
+    @Test
+    void handleDataAccessExceptionMustNotExposeSql() {
+        String sql = "select u.password, u.salt from sys_user u where u.username = 'admin'";
+        BadSqlGrammarException exception = new BadSqlGrammarException("badSqlGrammar", sql,
+                new SQLException("syntax error"));
 
-		var result = handler.handleDataAccessException(exception);
+        var result = handler.handleDataAccessException(exception);
 
-		assertThat(result.getCode()).isEqualTo(CommonConstants.FAIL);
-		assertThat(result.getMsg()).isEqualTo("数据库调用异常，请联系管理员处理");
-		assertThat(result.getMsg()).doesNotContain("select").doesNotContain("password");
-	}
+        assertThat(result.getCode()).isEqualTo(CommonConstants.FAIL);
+        assertThat(result.getMsg()).isEqualTo("数据库调用异常，请联系管理员处理");
+        assertThat(result.getMsg()).doesNotContain("select").doesNotContain("password");
+    }
 
 }

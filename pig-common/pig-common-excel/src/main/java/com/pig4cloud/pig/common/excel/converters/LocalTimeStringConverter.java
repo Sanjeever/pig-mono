@@ -18,45 +18,45 @@ import java.time.format.DateTimeFormatter;
  */
 public enum LocalTimeStringConverter implements Converter<LocalTime> {
 
-	/**
-	 * 实例
-	 */
-	INSTANCE;
+    /**
+     * 实例
+     */
+    INSTANCE;
 
-	@Override
-	public Class supportJavaTypeKey() {
-		return LocalTime.class;
-	}
+    @Override
+    public Class supportJavaTypeKey() {
+        return LocalTime.class;
+    }
 
-	@Override
-	public CellDataTypeEnum supportExcelTypeKey() {
-		return CellDataTypeEnum.STRING;
-	}
+    @Override
+    public CellDataTypeEnum supportExcelTypeKey() {
+        return CellDataTypeEnum.STRING;
+    }
 
-	@Override
-	public LocalTime convertToJavaData(ReadCellData cellData, ExcelContentProperty contentProperty,
-			GlobalConfiguration globalConfiguration) throws ParseException {
-		if (contentProperty == null || contentProperty.getDateTimeFormatProperty() == null) {
-			return LocalTime.parse(cellData.getStringValue());
-		}
-		else {
-			DateTimeFormatter formatter = DateTimeFormatter
-				.ofPattern(contentProperty.getDateTimeFormatProperty().getFormat());
-			return LocalTime.parse(cellData.getStringValue(), formatter);
-		}
-	}
+    @Override
+    public LocalTime convertToJavaData(ReadCellData cellData, ExcelContentProperty contentProperty,
+            GlobalConfiguration globalConfiguration) throws ParseException {
+        if (contentProperty == null || contentProperty.getDateTimeFormatProperty() == null) {
+            return LocalTime.parse(cellData.getStringValue());
+        }
+        else {
+            DateTimeFormatter formatter = DateTimeFormatter
+                .ofPattern(contentProperty.getDateTimeFormatProperty().getFormat());
+            return LocalTime.parse(cellData.getStringValue(), formatter);
+        }
+    }
 
-	@Override
-	public WriteCellData<String> convertToExcelData(LocalTime value, ExcelContentProperty contentProperty,
-			GlobalConfiguration globalConfiguration) {
-		DateTimeFormatter formatter;
-		if (contentProperty == null || contentProperty.getDateTimeFormatProperty() == null) {
-			formatter = DateTimeFormatter.ISO_LOCAL_TIME;
-		}
-		else {
-			formatter = DateTimeFormatter.ofPattern(contentProperty.getDateTimeFormatProperty().getFormat());
-		}
-		return new WriteCellData<>(value.format(formatter));
-	}
+    @Override
+    public WriteCellData<String> convertToExcelData(LocalTime value, ExcelContentProperty contentProperty,
+            GlobalConfiguration globalConfiguration) {
+        DateTimeFormatter formatter;
+        if (contentProperty == null || contentProperty.getDateTimeFormatProperty() == null) {
+            formatter = DateTimeFormatter.ISO_LOCAL_TIME;
+        }
+        else {
+            formatter = DateTimeFormatter.ofPattern(contentProperty.getDateTimeFormatProperty().getFormat());
+        }
+        return new WriteCellData<>(value.format(formatter));
+    }
 
 }

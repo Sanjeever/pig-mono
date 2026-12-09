@@ -33,123 +33,123 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 public class GenTableColumnEntity extends Model<GenDatasourceConf> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * 主键
-	 */
-	@TableId(type = IdType.ASSIGN_ID)
-	private Long id;
+    /**
+     * 主键
+     */
+    @TableId(type = IdType.ASSIGN_ID)
+    private Long id;
 
-	/**
-	 * 数据源名
-	 */
-	private String dsName;
+    /**
+     * 数据源名
+     */
+    private String dsName;
 
-	/**
-	 * 表名称
-	 */
-	private String tableName;
+    /**
+     * 表名称
+     */
+    private String tableName;
 
-	/**
-	 * 字段名称
-	 */
-	private String fieldName;
+    /**
+     * 字段名称
+     */
+    private String fieldName;
 
-	/**
-	 * 排序
-	 */
-	private Integer sort;
+    /**
+     * 排序
+     */
+    private Integer sort;
 
-	/**
-	 * 字段类型
-	 */
-	private String fieldType;
+    /**
+     * 字段类型
+     */
+    private String fieldType;
 
-	/**
-	 * 字段说明
-	 */
-	private String fieldComment;
+    /**
+     * 字段说明
+     */
+    private String fieldComment;
 
-	/**
-	 * 属性名
-	 */
-	private String attrName;
+    /**
+     * 属性名
+     */
+    private String attrName;
 
-	/**
-	 * 属性类型
-	 */
-	private String attrType;
+    /**
+     * 属性类型
+     */
+    private String attrType;
 
-	/**
-	 * 属性包名
-	 */
-	private String packageName;
+    /**
+     * 属性包名
+     */
+    private String packageName;
 
-	/**
-	 * 自动填充
-	 */
-	private String autoFill;
+    /**
+     * 自动填充
+     */
+    private String autoFill;
 
-	/**
-	 * 主键 0：否 1：是
-	 */
-	private String primaryPk;
+    /**
+     * 主键 0：否 1：是
+     */
+    private String primaryPk;
 
-	/**
-	 * 基类字段 0：否 1：是
-	 */
-	private String baseField;
+    /**
+     * 基类字段 0：否 1：是
+     */
+    private String baseField;
 
-	/**
-	 * 表单项 0：否 1：是
-	 */
-	private String formItem;
+    /**
+     * 表单项 0：否 1：是
+     */
+    private String formItem;
 
-	/**
-	 * 表单必填 0：否 1：是
-	 */
-	private String formRequired;
+    /**
+     * 表单必填 0：否 1：是
+     */
+    private String formRequired;
 
-	/**
-	 * 表单类型
-	 */
-	private String formType;
+    /**
+     * 表单类型
+     */
+    private String formType;
 
-	/**
-	 * 表单效验
-	 */
-	private String formValidator;
+    /**
+     * 表单效验
+     */
+    private String formValidator;
 
-	/**
-	 * 列表项 0：否 1：是
-	 */
-	private String gridItem;
+    /**
+     * 列表项 0：否 1：是
+     */
+    private String gridItem;
 
-	/**
-	 * 列表排序 0：否 1：是
-	 */
-	private String gridSort;
+    /**
+     * 列表排序 0：否 1：是
+     */
+    private String gridSort;
 
-	/**
-	 * 查询项 0：否 1：是
-	 */
-	private String queryItem;
+    /**
+     * 查询项 0：否 1：是
+     */
+    private String queryItem;
 
-	/**
-	 * 查询方式
-	 */
-	private String queryType;
+    /**
+     * 查询方式
+     */
+    private String queryType;
 
-	/**
-	 * 查询表单类型
-	 */
-	private String queryFormType;
+    /**
+     * 查询表单类型
+     */
+    private String queryFormType;
 
-	/**
-	 * 字段字典类型
-	 */
-	@TableField(updateStrategy = FieldStrategy.ALWAYS)
-	private String fieldDict;
+    /**
+     * 字段字典类型
+     */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private String fieldDict;
 
 }

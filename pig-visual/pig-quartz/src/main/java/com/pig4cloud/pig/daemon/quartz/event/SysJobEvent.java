@@ -33,10 +33,10 @@ import org.quartz.Trigger;
 @AllArgsConstructor
 public class SysJobEvent {
 
-	private final SysJob sysJob;
+    private final SysJob sysJob;
 
-	private final Trigger trigger;
+    private final Trigger trigger;
 
-	private final QuartzExecutionMetadata executionMetadata;
+    private final QuartzExecutionMetadata executionMetadata;
 
 }

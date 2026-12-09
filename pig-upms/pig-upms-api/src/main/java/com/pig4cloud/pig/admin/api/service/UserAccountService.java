@@ -24,8 +24,8 @@ import com.pig4cloud.pig.common.core.util.R;
 
 public interface UserAccountService {
 
-	R<UserInfo> getUserInfoByUsername(String username);
+    R<UserInfo> getUserInfoByUsername(String username);
 
-	R<Boolean> lockUser(String username);
+    R<Boolean> lockUser(String username);
 
 }

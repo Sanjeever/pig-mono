@@ -48,90 +48,90 @@ import java.util.List;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class GenFieldTypeController {
 
-	private final GenFieldTypeService fieldTypeService;
+    private final GenFieldTypeService fieldTypeService;
 
-	/**
-	 * 分页查询
-	 * @param page 分页对象
-	 * @param fieldType 列属性
-	 * @return
-	 */
-	@Operation(summary = "分页查询", description = "分页查询")
-	@GetMapping("/page")
-	public R getFieldTypePage(Page page, GenFieldType fieldType) {
-		return R.ok(fieldTypeService.page(page,
-				Wrappers.<GenFieldType>lambdaQuery()
-					.like(StrUtil.isNotBlank(fieldType.getColumnType()), GenFieldType::getColumnType,
-							fieldType.getColumnType())));
-	}
+    /**
+     * 分页查询
+     * @param page 分页对象
+     * @param fieldType 列属性
+     * @return
+     */
+    @Operation(summary = "分页查询", description = "分页查询")
+    @GetMapping("/page")
+    public R getFieldTypePage(Page page, GenFieldType fieldType) {
+        return R.ok(fieldTypeService.page(page,
+                Wrappers.<GenFieldType>lambdaQuery()
+                    .like(StrUtil.isNotBlank(fieldType.getColumnType()), GenFieldType::getColumnType,
+                            fieldType.getColumnType())));
+    }
 
-	@Operation(summary = "查询列表", description = "查询列表")
-	@GetMapping("/list")
-	public R list(GenFieldType fieldType) {
-		return R.ok(fieldTypeService.list(Wrappers.query(fieldType)));
-	}
+    @Operation(summary = "查询列表", description = "查询列表")
+    @GetMapping("/list")
+    public R list(GenFieldType fieldType) {
+        return R.ok(fieldTypeService.list(Wrappers.query(fieldType)));
+    }
 
-	/**
-	 * 通过id查询列属性
-	 * @param id id
-	 * @return R
-	 */
-	@Operation(summary = "通过id查询", description = "通过id查询")
-	@GetMapping("/details/{id}")
-	public R getById(@PathVariable("id") Long id) {
-		return R.ok(fieldTypeService.getById(id));
-	}
+    /**
+     * 通过id查询列属性
+     * @param id id
+     * @return R
+     */
+    @Operation(summary = "通过id查询", description = "通过id查询")
+    @GetMapping("/details/{id}")
+    public R getById(@PathVariable("id") Long id) {
+        return R.ok(fieldTypeService.getById(id));
+    }
 
-	@GetMapping("/details")
-	public R getDetails(GenFieldType query) {
-		return R.ok(fieldTypeService.getOne(Wrappers.query(query), false));
-	}
+    @GetMapping("/details")
+    public R getDetails(GenFieldType query) {
+        return R.ok(fieldTypeService.getOne(Wrappers.query(query), false));
+    }
 
-	/**
-	 * 新增列属性
-	 * @param fieldType 列属性
-	 * @return R
-	 */
-	@Operation(summary = "新增列属性", description = "新增列属性")
-	@SysLog("新增列属性")
-	@PostMapping
-	public R save(@RequestBody GenFieldType fieldType) {
-		return R.ok(fieldTypeService.save(fieldType));
-	}
+    /**
+     * 新增列属性
+     * @param fieldType 列属性
+     * @return R
+     */
+    @Operation(summary = "新增列属性", description = "新增列属性")
+    @SysLog("新增列属性")
+    @PostMapping
+    public R save(@RequestBody GenFieldType fieldType) {
+        return R.ok(fieldTypeService.save(fieldType));
+    }
 
-	/**
-	 * 修改列属性
-	 * @param fieldType 列属性
-	 * @return R
-	 */
-	@Operation(summary = "修改列属性", description = "修改列属性")
-	@SysLog("修改列属性")
-	@PutMapping
-	public R updateById(@RequestBody GenFieldType fieldType) {
-		return R.ok(fieldTypeService.updateById(fieldType));
-	}
+    /**
+     * 修改列属性
+     * @param fieldType 列属性
+     * @return R
+     */
+    @Operation(summary = "修改列属性", description = "修改列属性")
+    @SysLog("修改列属性")
+    @PutMapping
+    public R updateById(@RequestBody GenFieldType fieldType) {
+        return R.ok(fieldTypeService.updateById(fieldType));
+    }
 
-	/**
-	 * 通过id删除列属性
-	 * @param ids id
-	 * @return R
-	 */
-	@Operation(summary = "通过id删除列属性", description = "通过id删除列属性")
-	@SysLog("通过id删除列属性")
-	@DeleteMapping
-	public R removeById(@RequestBody Long[] ids) {
-		return R.ok(fieldTypeService.removeBatchByIds(CollUtil.toList(ids)));
-	}
+    /**
+     * 通过id删除列属性
+     * @param ids id
+     * @return R
+     */
+    @Operation(summary = "通过id删除列属性", description = "通过id删除列属性")
+    @SysLog("通过id删除列属性")
+    @DeleteMapping
+    public R removeById(@RequestBody Long[] ids) {
+        return R.ok(fieldTypeService.removeBatchByIds(CollUtil.toList(ids)));
+    }
 
-	/**
-	 * 导出excel 表格
-	 * @param fieldType 查询条件
-	 * @return excel 文件流
-	 */
-	@ResponseExcel
-	@GetMapping("/export")
-	public List<GenFieldType> export(GenFieldType fieldType) {
-		return fieldTypeService.list(Wrappers.query(fieldType));
-	}
+    /**
+     * 导出excel 表格
+     * @param fieldType 查询条件
+     * @return excel 文件流
+     */
+    @ResponseExcel
+    @GetMapping("/export")
+    public List<GenFieldType> export(GenFieldType fieldType) {
+        return fieldTypeService.list(Wrappers.query(fieldType));
+    }
 
 }

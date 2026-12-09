@@ -39,54 +39,54 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class ValidateCodeFilter extends OncePerRequestFilter {
 
-	private final AuthCaptchaSupport authCaptchaSupport;
+    private final AuthCaptchaSupport authCaptchaSupport;
 
-	@Override
-	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-			throws ServletException, IOException {
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
 
-		String requestUrl = request.getServletPath();
+        String requestUrl = request.getServletPath();
 
-		// 不是登录URL 请求直接跳过
-		if (!SecurityConstants.OAUTH_TOKEN_URL.equals(requestUrl)) {
-			filterChain.doFilter(request, response);
-			return;
-		}
+        // 不是登录URL 请求直接跳过
+        if (!SecurityConstants.OAUTH_TOKEN_URL.equals(requestUrl)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
-		// 如果登录URL 但是刷新token的请求，直接向下执行
-		String grantType = request.getParameter(OAuth2ParameterNames.GRANT_TYPE);
-		if (StrUtil.equals(grantType, SecurityConstants.REFRESH_TOKEN)) {
-			filterChain.doFilter(request, response);
-			return;
-		}
+        // 如果登录URL 但是刷新token的请求，直接向下执行
+        String grantType = request.getParameter(OAuth2ParameterNames.GRANT_TYPE);
+        if (StrUtil.equals(grantType, SecurityConstants.REFRESH_TOKEN)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
-		try {
-			if (StrUtil.equals(SecurityConstants.GRANT_MOBILE, grantType)) {
-				String mobile = request.getParameter(SecurityConstants.GRANT_MOBILE);
-				if (StrUtil.isBlank(mobile)) {
-					throw new OAuth2AuthenticationException(SecurityConstants.GRANT_MOBILE);
-				}
-				// 短信是身份凭据，不受客户端图形验证码开关控制。
-				if (authCaptchaSupport.isSmsLogin(mobile)) {
-					authCaptchaSupport.validateSmsCode(request);
-				}
-			}
-			else if (isCheckCaptchaClient()) {
-				authCaptchaSupport.validateCode(request);
-			}
-			filterChain.doFilter(request, response);
-		}
-		catch (ValidateCodeException validateCodeException) {
-			throw new OAuth2AuthenticationException(validateCodeException.getMessage());
-		}
-	}
+        try {
+            if (StrUtil.equals(SecurityConstants.GRANT_MOBILE, grantType)) {
+                String mobile = request.getParameter(SecurityConstants.GRANT_MOBILE);
+                if (StrUtil.isBlank(mobile)) {
+                    throw new OAuth2AuthenticationException(SecurityConstants.GRANT_MOBILE);
+                }
+                // 短信是身份凭据，不受客户端图形验证码开关控制。
+                if (authCaptchaSupport.isSmsLogin(mobile)) {
+                    authCaptchaSupport.validateSmsCode(request);
+                }
+            }
+            else if (isCheckCaptchaClient()) {
+                authCaptchaSupport.validateCode(request);
+            }
+            filterChain.doFilter(request, response);
+        }
+        catch (ValidateCodeException validateCodeException) {
+            throw new OAuth2AuthenticationException(validateCodeException.getMessage());
+        }
+    }
 
-	private boolean isCheckCaptchaClient() {
-		// 使用已认证客户端，兼容 Basic 和 client_secret_post，不信任额外的 client_id 参数。
-		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-		String clientId = authentication instanceof OAuth2ClientAuthenticationToken client && client.isAuthenticated()
-				&& Objects.nonNull(client.getRegisteredClient()) ? client.getRegisteredClient().getClientId() : null;
-		return authCaptchaSupport.isCaptchaEnabled(clientId);
-	}
+    private boolean isCheckCaptchaClient() {
+        // 使用已认证客户端，兼容 Basic 和 client_secret_post，不信任额外的 client_id 参数。
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String clientId = authentication instanceof OAuth2ClientAuthenticationToken client && client.isAuthenticated()
+                && Objects.nonNull(client.getRegisteredClient()) ? client.getRegisteredClient().getClientId() : null;
+        return authCaptchaSupport.isCaptchaEnabled(clientId);
+    }
 
 }

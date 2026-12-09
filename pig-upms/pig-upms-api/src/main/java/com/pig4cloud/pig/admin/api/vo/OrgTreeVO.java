@@ -17,29 +17,29 @@ import java.io.Serializable;
 @AllArgsConstructor
 public class OrgTreeVO implements Serializable {
 
-	/**
-	 * 用户od
-	 */
-	private Long id;
+    /**
+     * 用户od
+     */
+    private Long id;
 
-	/**
-	 * 用户名称
-	 */
-	private String name;
+    /**
+     * 用户名称
+     */
+    private String name;
 
-	/**
-	 * 类型
-	 */
-	private String type;
+    /**
+     * 类型
+     */
+    private String type;
 
-	/**
-	 * 选择
-	 */
-	private Boolean selected;
+    /**
+     * 选择
+     */
+    private Boolean selected;
 
-	/**
-	 * 头像
-	 */
-	private String avatar;
+    /**
+     * 头像
+     */
+    private String avatar;
 
 }

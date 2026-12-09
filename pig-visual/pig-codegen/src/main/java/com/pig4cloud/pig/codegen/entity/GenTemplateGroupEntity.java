@@ -37,18 +37,18 @@ import lombok.experimental.Accessors;
 @Schema(description = "模板分组关联表")
 public class GenTemplateGroupEntity extends Model<GenTemplateGroupEntity> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * 分组id
-	 */
-	@Schema(description = "分组id")
-	private Long groupId;
+    /**
+     * 分组id
+     */
+    @Schema(description = "分组id")
+    private Long groupId;
 
-	/**
-	 * 模板id
-	 */
-	@Schema(description = "模板id")
-	private Long templateId;
+    /**
+     * 模板id
+     */
+    @Schema(description = "模板id")
+    private Long templateId;
 
 }

@@ -33,81 +33,81 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 public class GenDatasourceConf extends Model<GenDatasourceConf> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * 主键
-	 */
-	@TableId(type = IdType.ASSIGN_ID)
-	private Long id;
+    /**
+     * 主键
+     */
+    @TableId(type = IdType.ASSIGN_ID)
+    private Long id;
 
-	/**
-	 * 名称
-	 */
-	private String name;
+    /**
+     * 名称
+     */
+    private String name;
 
-	/**
-	 * 数据库类型
-	 */
-	private String dsType;
+    /**
+     * 数据库类型
+     */
+    private String dsType;
 
-	/**
-	 * 配置类型 （0 主机形式 | 1 url形式）
-	 */
-	private Integer confType;
+    /**
+     * 配置类型 （0 主机形式 | 1 url形式）
+     */
+    private Integer confType;
 
-	/**
-	 * 主机地址
-	 */
-	private String host;
+    /**
+     * 主机地址
+     */
+    private String host;
 
-	/**
-	 * 端口
-	 */
-	private Integer port;
+    /**
+     * 端口
+     */
+    private Integer port;
 
-	/**
-	 * jdbc-url
-	 */
-	private String url;
+    /**
+     * jdbc-url
+     */
+    private String url;
 
-	/**
-	 * 实例
-	 */
-	private String instance;
+    /**
+     * 实例
+     */
+    private String instance;
 
-	/**
-	 * 数据库名称
-	 */
-	private String dsName;
+    /**
+     * 数据库名称
+     */
+    private String dsName;
 
-	/**
-	 * 用户名
-	 */
-	private String username;
+    /**
+     * 用户名
+     */
+    private String username;
 
-	/**
-	 * 密码
-	 */
-	private String password;
+    /**
+     * 密码
+     */
+    private String password;
 
-	/**
-	 * 创建时间
-	 */
-	@TableField(fill = FieldFill.INSERT)
-	private LocalDateTime createTime;
+    /**
+     * 创建时间
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private LocalDateTime createTime;
 
-	/**
-	 * 修改时间
-	 */
-	@TableField(fill = FieldFill.UPDATE)
-	private LocalDateTime updateTime;
+    /**
+     * 修改时间
+     */
+    @TableField(fill = FieldFill.UPDATE)
+    private LocalDateTime updateTime;
 
-	/**
-	 * 0-正常，1-删除
-	 */
-	@TableLogic
-	@TableField(fill = FieldFill.INSERT)
-	private String delFlag;
+    /**
+     * 0-正常，1-删除
+     */
+    @TableLogic
+    @TableField(fill = FieldFill.INSERT)
+    private String delFlag;
 
 }

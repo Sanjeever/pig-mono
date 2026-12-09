@@ -12,15 +12,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum BoolFillEnum {
 
-	/**
-	 * true
-	 */
-	TRUE("1"),
-	/**
-	 * false
-	 */
-	FALSE("0");
+    /**
+     * true
+     */
+    TRUE("1"),
+    /**
+     * false
+     */
+    FALSE("0");
 
-	private final String value;
+    private final String value;
 
 }

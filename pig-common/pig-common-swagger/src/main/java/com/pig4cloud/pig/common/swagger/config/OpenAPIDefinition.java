@@ -37,17 +37,17 @@ import org.springframework.http.HttpHeaders;
 @ConditionalOnProperty(name = "swagger.enabled", matchIfMissing = true)
 public class OpenAPIDefinition {
 
-	@Bean
-	@Primary
-	public OpenAPI pigOpenApi(SwaggerProperties properties) {
-		OAuthFlow password = new OAuthFlow().tokenUrl(properties.getTokenUrl())
-			.scopes(new Scopes().addString(properties.getScope(), properties.getScope()));
-		SecurityScheme oauth = new SecurityScheme().type(SecurityScheme.Type.OAUTH2)
-			.flows(new OAuthFlows().password(password));
+    @Bean
+    @Primary
+    public OpenAPI pigOpenApi(SwaggerProperties properties) {
+        OAuthFlow password = new OAuthFlow().tokenUrl(properties.getTokenUrl())
+            .scopes(new Scopes().addString(properties.getScope(), properties.getScope()));
+        SecurityScheme oauth = new SecurityScheme().type(SecurityScheme.Type.OAUTH2)
+            .flows(new OAuthFlows().password(password));
 
-		SpringDocUtils.getConfig().addSimpleTypesForParameterObject(Class.class);
-		return new OpenAPI().info(new Info().title(properties.getTitle()))
-			.schemaRequirement(HttpHeaders.AUTHORIZATION, oauth);
-	}
+        SpringDocUtils.getConfig().addSimpleTypesForParameterObject(Class.class);
+        return new OpenAPI().info(new Info().title(properties.getTitle()))
+            .schemaRequirement(HttpHeaders.AUTHORIZATION, oauth);
+    }
 
 }

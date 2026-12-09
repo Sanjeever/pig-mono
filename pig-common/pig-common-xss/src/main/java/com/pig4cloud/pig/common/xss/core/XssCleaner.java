@@ -23,11 +23,11 @@ package com.pig4cloud.pig.common.xss.core;
  */
 public interface XssCleaner {
 
-	/**
-	 * 清理 html
-	 * @param html html
-	 * @return 清理后的数据
-	 */
-	String clean(String html);
+    /**
+     * 清理 html
+     * @param html html
+     * @return 清理后的数据
+     */
+    String clean(String html);
 
 }

@@ -26,10 +26,10 @@ import java.util.List;
  */
 public interface UserContext {
 
-	String getUsername();
+    String getUsername();
 
-	Long getDeptId();
+    Long getDeptId();
 
-	List<Long> getRoleIds();
+    List<Long> getRoleIds();
 
 }

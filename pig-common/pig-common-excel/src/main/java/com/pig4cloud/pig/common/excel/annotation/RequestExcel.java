@@ -17,27 +17,27 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface RequestExcel {
 
-	/**
-	 * 前端上传字段名称 file
-	 */
-	String fileName() default "file";
+    /**
+     * 前端上传字段名称 file
+     */
+    String fileName() default "file";
 
-	/**
-	 * 读取的监听器类
-	 * @return readListener
-	 */
-	Class<? extends ListAnalysisEventListener<?>> readListener() default DefaultAnalysisEventListener.class;
+    /**
+     * 读取的监听器类
+     * @return readListener
+     */
+    Class<? extends ListAnalysisEventListener<?>> readListener() default DefaultAnalysisEventListener.class;
 
-	/**
-	 * 是否跳过空行
-	 * @return 默认不跳过
-	 */
-	boolean ignoreEmptyRow() default false;
+    /**
+     * 是否跳过空行
+     * @return 默认不跳过
+     */
+    boolean ignoreEmptyRow() default false;
 
-	/**
-	 * 指定读取的标题行
-	 * @return
-	 */
-	int headRowNumber() default 1;
+    /**
+     * 指定读取的标题行
+     * @return
+     */
+    int headRowNumber() default 1;
 
 }

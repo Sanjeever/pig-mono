@@ -16,34 +16,34 @@ import java.util.Set;
 @ConfigurationProperties(prefix = "pig.quartz.protection")
 public class QuartzProtectionProperties {
 
-	/**
-	 * 是否启用保护
-	 */
-	private boolean enabled = true;
+    /**
+     * 是否启用保护
+     */
+    private boolean enabled = true;
 
-	/**
-	 * 同一触发点去重键有效期
-	 */
-	private long fireDedupTtlSeconds = 24 * 60 * 60L;
+    /**
+     * 同一触发点去重键有效期
+     */
+    private long fireDedupTtlSeconds = 24 * 60 * 60L;
 
-	/**
-	 * 任务运行锁有效期
-	 */
-	private long runningLockTtlSeconds = 10 * 60L;
+    /**
+     * 任务运行锁有效期
+     */
+    private long runningLockTtlSeconds = 10 * 60L;
 
-	/**
-	 * 是否记录跳过日志
-	 */
-	private boolean logSkipped = true;
+    /**
+     * 是否记录跳过日志
+     */
+    private boolean logSkipped = true;
 
-	/**
-	 * REST 任务允许访问的 URL 源白名单。
-	 * <p>
-	 * 白名单项格式为 {@code scheme://host[:port]}，例如
-	 * {@code https://api.example.com}。匹配时仅比较协议、主机和有效端口， 任务地址可以携带具体的路径和查询参数。空白名单默认拒绝所有
-	 * REST 任务请求。
-	 * </p>
-	 */
-	private Set<String> restTaskUrlWhitelist = new HashSet<>();
+    /**
+     * REST 任务允许访问的 URL 源白名单。
+     * <p>
+     * 白名单项格式为 {@code scheme://host[:port]}，例如
+     * {@code https://api.example.com}。匹配时仅比较协议、主机和有效端口， 任务地址可以携带具体的路径和查询参数。空白名单默认拒绝所有
+     * REST 任务请求。
+     * </p>
+     */
+    private Set<String> restTaskUrlWhitelist = new HashSet<>();
 
 }

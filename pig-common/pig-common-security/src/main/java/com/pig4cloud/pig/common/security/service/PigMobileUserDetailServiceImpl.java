@@ -17,30 +17,30 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class PigMobileUserDetailServiceImpl implements PigUserDetailsService {
 
-	private final UserDetailsService pigDefaultUserDetailsServiceImpl;
+    private final UserDetailsService pigDefaultUserDetailsServiceImpl;
 
-	private final SocialUserLookup socialUserLookup;
+    private final SocialUserLookup socialUserLookup;
 
-	@Override
-	@SneakyThrows
-	public UserDetails loadUserByUsername(String phone) {
-		return getUserDetails(Optional.ofNullable(socialUserLookup.getUserInfo(phone)));
-	}
+    @Override
+    @SneakyThrows
+    public UserDetails loadUserByUsername(String phone) {
+        return getUserDetails(Optional.ofNullable(socialUserLookup.getUserInfo(phone)));
+    }
 
-	@Override
-	public UserDetails loadUserByUser(PigUser pigUser) {
-		return pigDefaultUserDetailsServiceImpl.loadUserByUsername(pigUser.getUsername());
-	}
+    @Override
+    public UserDetails loadUserByUser(PigUser pigUser) {
+        return pigDefaultUserDetailsServiceImpl.loadUserByUsername(pigUser.getUsername());
+    }
 
-	/**
-	 * 支持所有的 mobile 类型
-	 * @param clientId 目标客户端
-	 * @param grantType 授权类型
-	 * @return true/false
-	 */
-	@Override
-	public boolean support(String clientId, String grantType) {
-		return SecurityConstants.GRANT_MOBILE.equals(grantType);
-	}
+    /**
+     * 支持所有的 mobile 类型
+     * @param clientId 目标客户端
+     * @param grantType 授权类型
+     * @return true/false
+     */
+    @Override
+    public boolean support(String clientId, String grantType) {
+        return SecurityConstants.GRANT_MOBILE.equals(grantType);
+    }
 
 }

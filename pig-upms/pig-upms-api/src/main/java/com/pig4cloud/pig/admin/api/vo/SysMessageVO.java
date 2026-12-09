@@ -15,14 +15,14 @@ import java.util.List;
 @Data
 public class SysMessageVO extends SysMessageEntity {
 
-	/**
-	 * 是否已读
-	 */
-	private String readFlag;
+    /**
+     * 是否已读
+     */
+    private String readFlag;
 
-	/**
-	 * 发送用户列表
-	 */
-	private List<OrgTreeVO> userList = new ArrayList<>();
+    /**
+     * 发送用户列表
+     */
+    private List<OrgTreeVO> userList = new ArrayList<>();
 
 }

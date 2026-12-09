@@ -34,13 +34,13 @@ import org.springframework.context.annotation.Conditional;
 @AllArgsConstructor
 public class LocalFileAutoConfiguration {
 
-	private final FileProperties properties;
+    private final FileProperties properties;
 
-	@Bean
-	@ConditionalOnMissingBean(LocalFileTemplate.class)
-	@Conditional(LocalFileTypeCondition.class)
-	public FileTemplate localFileTemplate() {
-		return new LocalFileTemplate(properties);
-	}
+    @Bean
+    @ConditionalOnMissingBean(LocalFileTemplate.class)
+    @Conditional(LocalFileTypeCondition.class)
+    public FileTemplate localFileTemplate() {
+        return new LocalFileTemplate(properties);
+    }
 
 }

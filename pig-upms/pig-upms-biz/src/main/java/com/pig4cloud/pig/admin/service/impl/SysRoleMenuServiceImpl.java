@@ -46,36 +46,36 @@ import java.util.List;
 @AllArgsConstructor
 public class SysRoleMenuServiceImpl extends ServiceImpl<SysRoleMenuMapper, SysRoleMenu> implements SysRoleMenuService {
 
-	private final CacheManager cacheManager;
+    private final CacheManager cacheManager;
 
-	/**
-	 * 保存角色与菜单的绑定关系。
-	 * <p>
-	 * 先清空该角色已有的全部菜单授权，再按传入的菜单ID重新写入；同时清理菜单和用户详情缓存。
-	 * @param roleId 角色ID，不允许为空
-	 * @param menuIds 菜单ID集合，以英文逗号分隔；为空白时仅清空该角色的菜单授权
-	 * @return 始终返回 {@code Boolean.TRUE} 表示操作完成
-	 */
-	@Override
-	@Transactional(rollbackFor = Exception.class)
-	@CacheEvict(value = CacheConstants.MENU_DETAILS, key = "#roleId")
-	public Boolean saveRoleMenus(Long roleId, String menuIds) {
-		this.remove(Wrappers.<SysRoleMenu>query().lambda().eq(SysRoleMenu::getRoleId, roleId));
+    /**
+     * 保存角色与菜单的绑定关系。
+     * <p>
+     * 先清空该角色已有的全部菜单授权，再按传入的菜单ID重新写入；同时清理菜单和用户详情缓存。
+     * @param roleId 角色ID，不允许为空
+     * @param menuIds 菜单ID集合，以英文逗号分隔；为空白时仅清空该角色的菜单授权
+     * @return 始终返回 {@code Boolean.TRUE} 表示操作完成
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    @CacheEvict(value = CacheConstants.MENU_DETAILS, key = "#roleId")
+    public Boolean saveRoleMenus(Long roleId, String menuIds) {
+        this.remove(Wrappers.<SysRoleMenu>query().lambda().eq(SysRoleMenu::getRoleId, roleId));
 
-		if (StrUtil.isBlank(menuIds)) {
-			return Boolean.TRUE;
-		}
-		List<SysRoleMenu> roleMenuList = StrUtil.splitTrim(menuIds, StrUtil.COMMA).stream().map(menuId -> {
-			SysRoleMenu roleMenu = new SysRoleMenu();
-			roleMenu.setRoleId(roleId);
-			roleMenu.setMenuId(Long.valueOf(menuId));
-			return roleMenu;
-		}).toList();
+        if (StrUtil.isBlank(menuIds)) {
+            return Boolean.TRUE;
+        }
+        List<SysRoleMenu> roleMenuList = StrUtil.splitTrim(menuIds, StrUtil.COMMA).stream().map(menuId -> {
+            SysRoleMenu roleMenu = new SysRoleMenu();
+            roleMenu.setRoleId(roleId);
+            roleMenu.setMenuId(Long.valueOf(menuId));
+            return roleMenu;
+        }).toList();
 
-		// 清空userinfo
-		cacheManager.getCache(CacheConstants.USER_DETAILS).clear();
-		this.saveBatch(roleMenuList);
-		return Boolean.TRUE;
-	}
+        // 清空userinfo
+        cacheManager.getCache(CacheConstants.USER_DETAILS).clear();
+        this.saveBatch(roleMenuList);
+        return Boolean.TRUE;
+    }
 
 }

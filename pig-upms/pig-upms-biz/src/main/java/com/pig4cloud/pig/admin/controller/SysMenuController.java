@@ -50,113 +50,113 @@ import java.util.Set;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class SysMenuController {
 
-	private final SysMenuService sysMenuService;
+    private final SysMenuService sysMenuService;
 
-	/**
-	 * 返回当前用户的树形菜单集合
-	 * @param type 类型
-	 * @param parentId 父节点ID
-	 * @return 当前用户的树形菜单
-	 */
-	@GetMapping
-	public R getUserMenu(String type, Long parentId) {
-		// 获取符合条件的菜单
-		Set<SysMenu> all = new HashSet<>();
-		SecurityUtils.getRoleIds().forEach(roleId -> all.addAll(sysMenuService.findMenuByRoleId(roleId)));
-		return R.ok(sysMenuService.filterMenu(all, type, parentId));
-	}
+    /**
+     * 返回当前用户的树形菜单集合
+     * @param type 类型
+     * @param parentId 父节点ID
+     * @return 当前用户的树形菜单
+     */
+    @GetMapping
+    public R getUserMenu(String type, Long parentId) {
+        // 获取符合条件的菜单
+        Set<SysMenu> all = new HashSet<>();
+        SecurityUtils.getRoleIds().forEach(roleId -> all.addAll(sysMenuService.findMenuByRoleId(roleId)));
+        return R.ok(sysMenuService.filterMenu(all, type, parentId));
+    }
 
-	/**
-	 * 返回树形菜单集合
-	 * @param parentId 父节点ID
-	 * @param menuName 菜单名称
-	 * @return 树形菜单
-	 */
-	@GetMapping(value = "/tree")
-	public R getTree(Long parentId, String menuName, String type) {
-		return R.ok(sysMenuService.treeMenu(parentId, menuName, type));
-	}
+    /**
+     * 返回树形菜单集合
+     * @param parentId 父节点ID
+     * @param menuName 菜单名称
+     * @return 树形菜单
+     */
+    @GetMapping(value = "/tree")
+    public R getTree(Long parentId, String menuName, String type) {
+        return R.ok(sysMenuService.treeMenu(parentId, menuName, type));
+    }
 
-	/**
-	 * 返回角色的菜单集合
-	 * @param roleId 角色ID
-	 * @return 属性集合
-	 */
-	@GetMapping("/tree/{roleId}")
-	public R getRoleTree(@PathVariable Long roleId) {
-		return R.ok(sysMenuService.findMenuByRoleId(roleId).stream().map(SysMenu::getMenuId).toList());
-	}
+    /**
+     * 返回角色的菜单集合
+     * @param roleId 角色ID
+     * @return 属性集合
+     */
+    @GetMapping("/tree/{roleId}")
+    public R getRoleTree(@PathVariable Long roleId) {
+        return R.ok(sysMenuService.findMenuByRoleId(roleId).stream().map(SysMenu::getMenuId).toList());
+    }
 
-	/**
-	 * 获取详细信息
-	 * @param query 查询条件
-	 * @return {@link R }
-	 */
-	@GetMapping("/details")
-	public R getDetails(@ParameterObject SysMenu query) {
-		return R.ok(sysMenuService.getMenuDetails(query));
-	}
+    /**
+     * 获取详细信息
+     * @param query 查询条件
+     * @return {@link R }
+     */
+    @GetMapping("/details")
+    public R getDetails(@ParameterObject SysMenu query) {
+        return R.ok(sysMenuService.getMenuDetails(query));
+    }
 
-	/**
-	 * 新增菜单
-	 * @param sysMenu 菜单信息
-	 * @return success/false
-	 */
-	@PostMapping
-	public R save(@Valid @RequestBody SysMenu sysMenu) {
-		return sysMenuService.saveMenu(sysMenu);
-	}
+    /**
+     * 新增菜单
+     * @param sysMenu 菜单信息
+     * @return success/false
+     */
+    @PostMapping
+    public R save(@Valid @RequestBody SysMenu sysMenu) {
+        return sysMenuService.saveMenu(sysMenu);
+    }
 
-	/**
-	 * 删除菜单
-	 * @param id 菜单ID
-	 * @return success/false
-	 */
-	@SysLog("删除菜单")
-	@DeleteMapping("/{id}")
-	@HasPermission("sys_menu_del")
-	public R removeById(@PathVariable Long id) {
-		return sysMenuService.removeMenuById(id);
-	}
+    /**
+     * 删除菜单
+     * @param id 菜单ID
+     * @return success/false
+     */
+    @SysLog("删除菜单")
+    @DeleteMapping("/{id}")
+    @HasPermission("sys_menu_del")
+    public R removeById(@PathVariable Long id) {
+        return sysMenuService.removeMenuById(id);
+    }
 
-	/**
-	 * 更新菜单
-	 * @param sysMenu
-	 * @return
-	 */
-	@SysLog("更新菜单")
-	@PutMapping
-	@HasPermission("sys_menu_edit")
-	public R update(@Valid @RequestBody SysMenu sysMenu) {
-		return R.ok(sysMenuService.updateMenuById(sysMenu));
-	}
+    /**
+     * 更新菜单
+     * @param sysMenu
+     * @return
+     */
+    @SysLog("更新菜单")
+    @PutMapping
+    @HasPermission("sys_menu_edit")
+    public R update(@Valid @RequestBody SysMenu sysMenu) {
+        return R.ok(sysMenuService.updateMenuById(sysMenu));
+    }
 
-	/**
-	 * 更新菜单同级排序
-	 * @param sortDTO 菜单排序信息
-	 * @return success/false
-	 */
-	@SysLog("更新菜单排序")
-	@PutMapping("/sort")
-	@HasPermission("sys_menu_edit")
-	public R sort(@Valid @RequestBody SysMenuSortDTO sortDTO) {
-		return sysMenuService.updateMenuSort(sortDTO);
-	}
+    /**
+     * 更新菜单同级排序
+     * @param sortDTO 菜单排序信息
+     * @return success/false
+     */
+    @SysLog("更新菜单排序")
+    @PutMapping("/sort")
+    @HasPermission("sys_menu_edit")
+    public R sort(@Valid @RequestBody SysMenuSortDTO sortDTO) {
+        return sysMenuService.updateMenuSort(sortDTO);
+    }
 
-	/**
-	 * 刷新指定角色的菜单权限缓存
-	 * <p>
-	 * menu_details 缓存 key = roleId，精确清除该角色的菜单缓存， 与 SysRoleMenuServiceImpl.saveRoleMenus
-	 * 的 @CacheEvict(key = "#roleId") 逻辑保持一致。
-	 * @param roleId 角色ID
-	 * @return success/fail
-	 */
-	@SysLog("刷新角色菜单缓存")
-	@DeleteMapping("/cache/{roleId}")
-	@HasPermission("sys_role_edit")
-	@CacheEvict(value = CacheConstants.MENU_DETAILS, key = "#roleId")
-	public R clearMenuCache(@PathVariable Long roleId) {
-		return R.ok();
-	}
+    /**
+     * 刷新指定角色的菜单权限缓存
+     * <p>
+     * menu_details 缓存 key = roleId，精确清除该角色的菜单缓存， 与 SysRoleMenuServiceImpl.saveRoleMenus
+     * 的 @CacheEvict(key = "#roleId") 逻辑保持一致。
+     * @param roleId 角色ID
+     * @return success/fail
+     */
+    @SysLog("刷新角色菜单缓存")
+    @DeleteMapping("/cache/{roleId}")
+    @HasPermission("sys_role_edit")
+    @CacheEvict(value = CacheConstants.MENU_DETAILS, key = "#roleId")
+    public R clearMenuCache(@PathVariable Long roleId) {
+        return R.ok();
+    }
 
 }

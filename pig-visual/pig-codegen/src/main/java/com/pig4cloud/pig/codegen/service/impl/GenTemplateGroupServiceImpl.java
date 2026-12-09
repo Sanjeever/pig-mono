@@ -30,6 +30,6 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class GenTemplateGroupServiceImpl extends ServiceImpl<GenTemplateGroupMapper, GenTemplateGroupEntity>
-		implements GenTemplateGroupService {
+        implements GenTemplateGroupService {
 
 }

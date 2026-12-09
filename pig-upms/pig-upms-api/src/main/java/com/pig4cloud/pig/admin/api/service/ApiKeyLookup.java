@@ -23,8 +23,8 @@ import com.pig4cloud.pig.admin.api.entity.SysApiKey;
 
 public interface ApiKeyLookup {
 
-	SysApiKey getByHash(String hash);
+    SysApiKey getByHash(String hash);
 
-	boolean updateLastUsed(Long id);
+    boolean updateLastUsed(Long id);
 
 }

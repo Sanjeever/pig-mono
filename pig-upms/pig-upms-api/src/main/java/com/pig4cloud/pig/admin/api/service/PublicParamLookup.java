@@ -4,8 +4,8 @@ import java.util.Map;
 
 public interface PublicParamLookup {
 
-	String getSysPublicParamKeyToValue(String key);
+    String getSysPublicParamKeyToValue(String key);
 
-	Map<String, Object> getSysPublicParamsKeyToValue(String[] keys);
+    Map<String, Object> getSysPublicParamsKeyToValue(String[] keys);
 
 }

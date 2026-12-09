@@ -18,10 +18,10 @@ import java.lang.annotation.Target;
 @PreAuthorize("@pms.hasPermission('{value}'.split(','))")
 public @interface HasPermission {
 
-	/**
-	 * 权限字符串
-	 * @return {@link String[] }
-	 */
-	String[] value();
+    /**
+     * 权限字符串
+     * @return {@link String[] }
+     */
+    String[] value();
 
 }

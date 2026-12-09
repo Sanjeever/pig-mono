@@ -30,58 +30,58 @@ import lombok.Data;
 @Schema(description = "站点配置")
 public class SiteConfigDTO {
 
-	@Schema(description = "Clarity 统计ID")
-	private String clarityId;
+    @Schema(description = "Clarity 统计ID")
+    private String clarityId;
 
-	@Schema(description = "验证码类型：math=数学验证码，none=关闭")
-	private String captchaType;
+    @Schema(description = "验证码类型：math=数学验证码，none=关闭")
+    private String captchaType;
 
-	@Schema(description = "保存验证码配置时指定网站密码登录客户端 ID，不持久化为站点参数")
-	private String captchaClientId;
+    @Schema(description = "保存验证码配置时指定网站密码登录客户端 ID，不持久化为站点参数")
+    private String captchaClientId;
 
-	@Schema(description = "密码规则预设：letterNumber=英文+数字，letterNumberSymbol=英文+数字+符号，upperLowerNumberSymbol=大小写+数字+符号")
-	private String passwordRule;
+    @Schema(description = "密码规则预设：letterNumber=英文+数字，letterNumberSymbol=英文+数字+符号，upperLowerNumberSymbol=大小写+数字+符号")
+    private String passwordRule;
 
-	@Schema(description = "是否强制重置密码")
-	private Boolean forceResetPwd;
+    @Schema(description = "是否强制重置密码")
+    private Boolean forceResetPwd;
 
-	@Schema(description = "是否强制下线")
-	private Boolean forceLogout;
+    @Schema(description = "是否强制下线")
+    private Boolean forceLogout;
 
-	@Schema(description = "是否开启短信登录")
-	private Boolean smsLoginEnable;
+    @Schema(description = "是否开启短信登录")
+    private Boolean smsLoginEnable;
 
-	@Schema(description = "是否开启社交登录")
-	private Boolean socialLoginEnable;
+    @Schema(description = "是否开启社交登录")
+    private Boolean socialLoginEnable;
 
-	@Schema(description = "是否开启注册")
-	private Boolean registerEnable;
+    @Schema(description = "是否开启注册")
+    private Boolean registerEnable;
 
-	@Schema(description = "是否开启找回/重置密码")
-	private Boolean resetPassword;
+    @Schema(description = "是否开启找回/重置密码")
+    private Boolean resetPassword;
 
-	@Schema(description = "是否开启国际化")
-	private Boolean i18nEnable;
+    @Schema(description = "是否开启国际化")
+    private Boolean i18nEnable;
 
-	@Schema(description = "是否开启暗黑模式")
-	private Boolean darkModeEnable;
+    @Schema(description = "是否开启暗黑模式")
+    private Boolean darkModeEnable;
 
-	@Schema(description = "是否开启反调试保护")
-	private Boolean antiDebugEnable;
+    @Schema(description = "是否开启反调试保护")
+    private Boolean antiDebugEnable;
 
-	@Schema(description = "反调试绕过密钥")
-	private String antiDebugKey;
+    @Schema(description = "反调试绕过密钥")
+    private String antiDebugKey;
 
-	@Schema(description = "站点标题")
-	private String title;
+    @Schema(description = "站点标题")
+    private String title;
 
-	@Schema(description = "页脚信息")
-	private String footer;
+    @Schema(description = "页脚信息")
+    private String footer;
 
-	@Schema(description = "隐私提示")
-	private String privacyTip;
+    @Schema(description = "隐私提示")
+    private String privacyTip;
 
-	@Schema(description = "网站 Logo 图片路径")
-	private String logo;
+    @Schema(description = "网站 Logo 图片路径")
+    private String logo;
 
 }

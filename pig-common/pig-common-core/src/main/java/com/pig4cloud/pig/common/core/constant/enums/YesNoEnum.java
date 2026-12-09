@@ -13,25 +13,25 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum YesNoEnum {
 
-	YES("1", "是"), NO("0", "否");
+    YES("1", "是"), NO("0", "否");
 
-	/**
-	 * 编码
-	 */
-	private final String code;
+    /**
+     * 编码
+     */
+    private final String code;
 
-	/**
-	 * 描述
-	 */
-	private final String desc;
+    /**
+     * 描述
+     */
+    private final String desc;
 
-	/**
-	 * 通过布尔值获取代码
-	 * @param bool 布尔
-	 * @return {@link String }
-	 */
-	public static String getCode(Boolean bool) {
-		return bool ? YES.getCode() : NO.getCode();
-	}
+    /**
+     * 通过布尔值获取代码
+     * @param bool 布尔
+     * @return {@link String }
+     */
+    public static String getCode(Boolean bool) {
+        return bool ? YES.getCode() : NO.getCode();
+    }
 
 }

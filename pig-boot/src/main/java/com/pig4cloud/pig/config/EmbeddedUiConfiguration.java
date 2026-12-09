@@ -33,33 +33,33 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @ConditionalOnProperty(name = "pig.ui.embedded", havingValue = "true", matchIfMissing = true)
 public class EmbeddedUiConfiguration implements WebMvcConfigurer {
 
-	private static final String[] ROOT_FILES = { "/index.html", "/favicon.ico", "/LICENSE", "/NOTICE",
-			"/THIRD-PARTY-LICENSES.md" };
+    private static final String[] ROOT_FILES = { "/index.html", "/favicon.ico", "/LICENSE", "/NOTICE",
+            "/THIRD-PARTY-LICENSES.md" };
 
-	@Override
-	public void addViewControllers(ViewControllerRegistry registry) {
-		registry.addViewController("/").setViewName("forward:/index.html");
-	}
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addViewController("/").setViewName("forward:/index.html");
+    }
 
-	@Override
-	public void addResourceHandlers(ResourceHandlerRegistry registry) {
-		registry.addResourceHandler(ROOT_FILES).addResourceLocations("classpath:/pig-ui/");
-		registry.addResourceHandler("/assets/**").addResourceLocations("classpath:/pig-ui/assets/");
-	}
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler(ROOT_FILES).addResourceLocations("classpath:/pig-ui/");
+        registry.addResourceHandler("/assets/**").addResourceLocations("classpath:/pig-ui/assets/");
+    }
 
-	@Bean
-	@Order(Ordered.HIGHEST_PRECEDENCE)
-	SecurityFilterChain embeddedUiSecurityFilterChain(HttpSecurity http) throws Exception {
-		var paths = PathPatternRequestMatcher.withDefaults();
-		http.securityMatchers(matchers -> {
-			for (HttpMethod method : new HttpMethod[] { HttpMethod.GET, HttpMethod.HEAD }) {
-				matchers.requestMatchers(paths.matcher(method, "/"), paths.matcher(method, "/assets/**"));
-				for (String path : ROOT_FILES) {
-					matchers.requestMatchers(paths.matcher(method, path));
-				}
-			}
-		});
-		return http.authorizeHttpRequests(requests -> requests.anyRequest().permitAll()).build();
-	}
+    @Bean
+    @Order(Ordered.HIGHEST_PRECEDENCE)
+    SecurityFilterChain embeddedUiSecurityFilterChain(HttpSecurity http) throws Exception {
+        var paths = PathPatternRequestMatcher.withDefaults();
+        http.securityMatchers(matchers -> {
+            for (HttpMethod method : new HttpMethod[] { HttpMethod.GET, HttpMethod.HEAD }) {
+                matchers.requestMatchers(paths.matcher(method, "/"), paths.matcher(method, "/assets/**"));
+                for (String path : ROOT_FILES) {
+                    matchers.requestMatchers(paths.matcher(method, path));
+                }
+            }
+        });
+        return http.authorizeHttpRequests(requests -> requests.anyRequest().permitAll()).build();
+    }
 
 }

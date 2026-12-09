@@ -32,21 +32,21 @@ import org.springframework.boot.context.properties.DeprecatedConfigurationProper
 @ConfigurationProperties(prefix = "local")
 public class LocalFileProperties {
 
-	/**
-	 * 是否开启
-	 */
-	@Deprecated
-	private boolean enable;
+    /**
+     * 是否开启
+     */
+    @Deprecated
+    private boolean enable;
 
-	/**
-	 * 默认路径
-	 */
-	private String basePath;
+    /**
+     * 默认路径
+     */
+    private String basePath;
 
-	@Deprecated
-	@DeprecatedConfigurationProperty(reason = "使用 file.type=local 替代 file.local.enable", replacement = "file.type")
-	public boolean isEnable() {
-		return enable;
-	}
+    @Deprecated
+    @DeprecatedConfigurationProperty(reason = "使用 file.type=local 替代 file.local.enable", replacement = "file.type")
+    public boolean isEnable() {
+        return enable;
+    }
 
 }

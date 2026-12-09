@@ -28,61 +28,61 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum LoginTypeEnum {
 
-	/**
-	 * 账号密码登录
-	 */
-	PWD("PWD", "账号密码登录"),
+    /**
+     * 账号密码登录
+     */
+    PWD("PWD", "账号密码登录"),
 
-	/**
-	 * 验证码登录
-	 */
-	SMS("SMS", "验证码登录"),
+    /**
+     * 验证码登录
+     */
+    SMS("SMS", "验证码登录"),
 
-	APPSMS("APP-SMS", "APP验证码登录"),
+    APPSMS("APP-SMS", "APP验证码登录"),
 
-	/**
-	 * QQ登录
-	 */
-	QQ("QQ", "QQ登录"),
+    /**
+     * QQ登录
+     */
+    QQ("QQ", "QQ登录"),
 
-	/**
-	 * 微信登录
-	 */
-	WECHAT("WX", "微信登录"),
+    /**
+     * 微信登录
+     */
+    WECHAT("WX", "微信登录"),
 
-	/**
-	 * 钉钉登录
-	 */
-	DINGTALK("DINGTALK", "钉钉登录"),
+    /**
+     * 钉钉登录
+     */
+    DINGTALK("DINGTALK", "钉钉登录"),
 
-	/**
-	 * 企业微信登录
-	 */
-	WEIXIN_CP("WEIXIN_CP", "企业微信登录"),
+    /**
+     * 企业微信登录
+     */
+    WEIXIN_CP("WEIXIN_CP", "企业微信登录"),
 
-	/**
-	 * 微信小程序
-	 */
-	MINI_APP("MINI", "微信小程序"),
+    /**
+     * 微信小程序
+     */
+    MINI_APP("MINI", "微信小程序"),
 
-	/**
-	 * 码云登录
-	 */
-	GITEE("GITEE", "码云登录"),
+    /**
+     * 码云登录
+     */
+    GITEE("GITEE", "码云登录"),
 
-	/**
-	 * 开源中国登录
-	 */
-	OSC("OSC", "开源中国登录");
+    /**
+     * 开源中国登录
+     */
+    OSC("OSC", "开源中国登录");
 
-	/**
-	 * 类型
-	 */
-	private final String type;
+    /**
+     * 类型
+     */
+    private final String type;
 
-	/**
-	 * 描述
-	 */
-	private final String description;
+    /**
+     * 描述
+     */
+    private final String description;
 
 }

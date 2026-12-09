@@ -36,18 +36,18 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class SysJobLogListener {
 
-	private final SysJobLogService sysJobLogService;
+    private final SysJobLogService sysJobLogService;
 
-	@Async
-	@Order
-	@EventListener(SysJobLogEvent.class)
-	public void saveSysJobLog(SysJobLogEvent event) {
-		SysJobLog sysJobLog = event.getSysJobLog();
-		// 只保存发布状态的任务日志
-		if (Objects.nonNull(sysJobLog.getJobId())) {
-			sysJobLogService.save(sysJobLog);
-		}
-		log.info("执行定时任务日志");
-	}
+    @Async
+    @Order
+    @EventListener(SysJobLogEvent.class)
+    public void saveSysJobLog(SysJobLogEvent event) {
+        SysJobLog sysJobLog = event.getSysJobLog();
+        // 只保存发布状态的任务日志
+        if (Objects.nonNull(sysJobLog.getJobId())) {
+            sysJobLogService.save(sysJobLog);
+        }
+        log.info("执行定时任务日志");
+    }
 
 }

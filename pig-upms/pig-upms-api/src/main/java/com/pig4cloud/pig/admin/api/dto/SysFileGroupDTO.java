@@ -11,14 +11,14 @@ import lombok.Data;
 @Data
 public class SysFileGroupDTO {
 
-	/**
-	 * 文件组
-	 */
-	private Long groupId;
+    /**
+     * 文件组
+     */
+    private Long groupId;
 
-	/**
-	 * 文件id
-	 */
-	private Long[] ids;
+    /**
+     * 文件id
+     */
+    private Long[] ids;
 
 }

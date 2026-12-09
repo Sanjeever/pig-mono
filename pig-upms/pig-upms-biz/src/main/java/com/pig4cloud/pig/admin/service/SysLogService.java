@@ -39,25 +39,25 @@ import java.util.Map;
  */
 public interface SysLogService extends IService<SysLog>, AuditLogWriter {
 
-	/**
-	 * 批量插入前端错误日志
-	 * @param preLogVoList 日志信息
-	 * @return true/false
-	 */
-	Boolean saveBatchLogs(List<PreLogVO> preLogVoList);
+    /**
+     * 批量插入前端错误日志
+     * @param preLogVoList 日志信息
+     * @return true/false
+     */
+    Boolean saveBatchLogs(List<PreLogVO> preLogVoList);
 
-	/**
-	 * 分页查询日志
-	 * @param page
-	 * @param sysLog
-	 * @return
-	 */
-	Page getLogByPage(Page page, SysLogDTO sysLog);
+    /**
+     * 分页查询日志
+     * @param page
+     * @param sysLog
+     * @return
+     */
+    Page getLogByPage(Page page, SysLogDTO sysLog);
 
-	/**
-	 * sum 函数计算三十天内的数据
-	 * @return list map
-	 */
-	List<Map<String, Object>> getLogSum();
+    /**
+     * sum 函数计算三十天内的数据
+     * @return list map
+     */
+    List<Map<String, Object>> getLogSum();
 
 }

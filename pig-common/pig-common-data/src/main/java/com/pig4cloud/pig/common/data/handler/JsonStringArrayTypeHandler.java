@@ -26,37 +26,37 @@ import java.sql.SQLException;
 @MappedJdbcTypes(value = JdbcType.VARCHAR)
 public class JsonStringArrayTypeHandler extends BaseTypeHandler<String[]> {
 
-	@Override
-	public void setNonNullParameter(PreparedStatement ps, int i, String[] parameter, JdbcType jdbcType)
-			throws SQLException {
-		ps.setString(i, ArrayUtil.join(parameter, StrUtil.COMMA));
-	}
+    @Override
+    public void setNonNullParameter(PreparedStatement ps, int i, String[] parameter, JdbcType jdbcType)
+            throws SQLException {
+        ps.setString(i, ArrayUtil.join(parameter, StrUtil.COMMA));
+    }
 
-	@Override
-	@SneakyThrows
-	public String[] getNullableResult(ResultSet rs, String columnName) {
-		String reString = rs.getString(columnName);
-		if (StrUtil.isBlank(reString))
-			return new String[] {};
-		return Convert.toStrArray(reString);
-	}
+    @Override
+    @SneakyThrows
+    public String[] getNullableResult(ResultSet rs, String columnName) {
+        String reString = rs.getString(columnName);
+        if (StrUtil.isBlank(reString))
+            return new String[] {};
+        return Convert.toStrArray(reString);
+    }
 
-	@Override
-	@SneakyThrows
-	public String[] getNullableResult(ResultSet rs, int columnIndex) {
-		String reString = rs.getString(columnIndex);
-		if (StrUtil.isBlank(reString))
-			return new String[] {};
-		return Convert.toStrArray(reString);
-	}
+    @Override
+    @SneakyThrows
+    public String[] getNullableResult(ResultSet rs, int columnIndex) {
+        String reString = rs.getString(columnIndex);
+        if (StrUtil.isBlank(reString))
+            return new String[] {};
+        return Convert.toStrArray(reString);
+    }
 
-	@Override
-	@SneakyThrows
-	public String[] getNullableResult(CallableStatement cs, int columnIndex) {
-		String reString = cs.getString(columnIndex);
-		if (StrUtil.isBlank(reString))
-			return new String[] {};
-		return Convert.toStrArray(reString);
-	}
+    @Override
+    @SneakyThrows
+    public String[] getNullableResult(CallableStatement cs, int columnIndex) {
+        String reString = cs.getString(columnIndex);
+        if (StrUtil.isBlank(reString))
+            return new String[] {};
+        return Convert.toStrArray(reString);
+    }
 
 }

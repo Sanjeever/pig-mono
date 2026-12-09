@@ -16,14 +16,14 @@ import java.util.List;
 @ConfigurationProperties("pig.mybatis")
 public class PigMybatisProperties {
 
-	/**
-	 * 是否记录 MyBatis SQL 语句
-	 */
-	private boolean showSql = true;
+    /**
+     * 是否记录 MyBatis SQL 语句
+     */
+    private boolean showSql = true;
 
-	/**
-	 * 跳过表
-	 */
-	private List<String> skipTable = new ArrayList<>();
+    /**
+     * 跳过表
+     */
+    private List<String> skipTable = new ArrayList<>();
 
 }

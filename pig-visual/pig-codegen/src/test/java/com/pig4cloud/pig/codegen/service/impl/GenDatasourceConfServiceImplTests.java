@@ -36,78 +36,78 @@ import static org.mockito.Mockito.verifyNoInteractions;
  */
 class GenDatasourceConfServiceImplTests {
 
-	@ParameterizedTest
-	@ValueSource(strings = { "allowLoadLocalInfile=true", "allowUrlInLocalInfile=true", "allowLoadLocalInfileInPath=/",
-			"ALLOWLOADLOCALINFILE=true", "allow%4CoadLocalInfile=true" })
-	void saveDsByEncShouldRejectUnsafeMysqlParametersBeforeConnecting(String query) {
-		GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
-				mock(DefaultDataSourceCreator.class));
-		GenDatasourceConf conf = new GenDatasourceConf();
-		conf.setName("unsafe");
-		conf.setDsType("mysql");
-		conf.setConfType(1);
-		conf.setUrl("jdbc:mysql://127.0.0.1:1/test?" + query);
-		conf.setUsername("test");
-		conf.setPassword("test");
+    @ParameterizedTest
+    @ValueSource(strings = { "allowLoadLocalInfile=true", "allowUrlInLocalInfile=true", "allowLoadLocalInfileInPath=/",
+            "ALLOWLOADLOCALINFILE=true", "allow%4CoadLocalInfile=true" })
+    void saveDsByEncShouldRejectUnsafeMysqlParametersBeforeConnecting(String query) {
+        GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
+                mock(DefaultDataSourceCreator.class));
+        GenDatasourceConf conf = new GenDatasourceConf();
+        conf.setName("unsafe");
+        conf.setDsType("mysql");
+        conf.setConfType(1);
+        conf.setUrl("jdbc:mysql://127.0.0.1:1/test?" + query);
+        conf.setUsername("test");
+        conf.setPassword("test");
 
-		assertThatThrownBy(() -> service.saveDsByEnc(conf)).isInstanceOf(CheckedException.class)
-			.hasMessage("JDBC URL 包含不安全参数");
-	}
+        assertThatThrownBy(() -> service.saveDsByEnc(conf)).isInstanceOf(CheckedException.class)
+            .hasMessage("JDBC URL 包含不安全参数");
+    }
 
-	@ParameterizedTest
-	@ValueSource(strings = { "allowLoadLocalInfile=true", "allowUrlInLocalInfile=true", "allowLoadLocalInfileInPath=/",
-			"ALLOWLOADLOCALINFILE=true", "allow%4CoadLocalInfile=true" })
-	void addDynamicDataSourceShouldRejectUnsafeUrlBeforeCreatingDataSource(String query) {
-		DefaultDataSourceCreator dataSourceCreator = mock(DefaultDataSourceCreator.class);
-		GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
-				dataSourceCreator);
-		GenDatasourceConf conf = new GenDatasourceConf();
-		conf.setDsType("mysql");
-		conf.setUrl("jdbc:mysql://127.0.0.1:3306/test?" + query);
+    @ParameterizedTest
+    @ValueSource(strings = { "allowLoadLocalInfile=true", "allowUrlInLocalInfile=true", "allowLoadLocalInfileInPath=/",
+            "ALLOWLOADLOCALINFILE=true", "allow%4CoadLocalInfile=true" })
+    void addDynamicDataSourceShouldRejectUnsafeUrlBeforeCreatingDataSource(String query) {
+        DefaultDataSourceCreator dataSourceCreator = mock(DefaultDataSourceCreator.class);
+        GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
+                dataSourceCreator);
+        GenDatasourceConf conf = new GenDatasourceConf();
+        conf.setDsType("mysql");
+        conf.setUrl("jdbc:mysql://127.0.0.1:3306/test?" + query);
 
-		assertThatThrownBy(() -> service.addDynamicDataSource(conf)).isInstanceOf(CheckedException.class)
-			.hasMessage("JDBC URL 包含不安全参数");
-		verifyNoInteractions(dataSourceCreator);
-	}
+        assertThatThrownBy(() -> service.addDynamicDataSource(conf)).isInstanceOf(CheckedException.class)
+            .hasMessage("JDBC URL 包含不安全参数");
+        verifyNoInteractions(dataSourceCreator);
+    }
 
-	@ParameterizedTest
-	@ValueSource(strings = { "jdbc:mysql://127.0.0.1:3306/test?allowLoadLocalInfile=true",
-			"jdbc:mysql://127.0.0.1:3306/test?allowUrlInLocalInfile=true",
-			"jdbc:mysql://127.0.0.1:3306/test?allowLoadLocalInfileInPath=/",
-			"jdbc:mysql://127.0.0.1:3306/test?propertiesTransform=example.UnsafeTransform",
-			"jdbc:mysql://127.0.0.1:3306/test?serverRSAPublicKeyFile=/tmp/server-key.pem",
-			"jdbc:mysql://address=(host=127.0.0.1)(allowLoadLocalInfile=true)/test",
-			"jdbc:mysql://(host=127.0.0.1,allowUrlInLocalInfile=true)/test" })
-	void validateJdbcUrlShouldRejectUnsafeParameters(String url) {
-		assertThatThrownBy(() -> JdbcUrlSecurityValidator.validate(url)).isInstanceOf(CheckedException.class)
-			.hasMessage("JDBC URL 包含不安全参数");
-	}
+    @ParameterizedTest
+    @ValueSource(strings = { "jdbc:mysql://127.0.0.1:3306/test?allowLoadLocalInfile=true",
+            "jdbc:mysql://127.0.0.1:3306/test?allowUrlInLocalInfile=true",
+            "jdbc:mysql://127.0.0.1:3306/test?allowLoadLocalInfileInPath=/",
+            "jdbc:mysql://127.0.0.1:3306/test?propertiesTransform=example.UnsafeTransform",
+            "jdbc:mysql://127.0.0.1:3306/test?serverRSAPublicKeyFile=/tmp/server-key.pem",
+            "jdbc:mysql://address=(host=127.0.0.1)(allowLoadLocalInfile=true)/test",
+            "jdbc:mysql://(host=127.0.0.1,allowUrlInLocalInfile=true)/test" })
+    void validateJdbcUrlShouldRejectUnsafeParameters(String url) {
+        assertThatThrownBy(() -> JdbcUrlSecurityValidator.validate(url)).isInstanceOf(CheckedException.class)
+            .hasMessage("JDBC URL 包含不安全参数");
+    }
 
-	@ParameterizedTest
-	@ValueSource(strings = { "jdbc:mysql://127.0.0.1:3306/test?characterEncoding=utf8&allowMultiQueries=true",
-			"jdbc:mysql:loadbalance://127.0.0.1:3306,127.0.0.1:3307/test",
-			"jdbc:mysql://127.0.0.1:3306/test?note=allowLoadLocalInfile%3Dtrue" })
-	void validateJdbcUrlShouldAllowSafeParameters(String url) {
-		assertThatCode(() -> JdbcUrlSecurityValidator.validate(url)).doesNotThrowAnyException();
-	}
+    @ParameterizedTest
+    @ValueSource(strings = { "jdbc:mysql://127.0.0.1:3306/test?characterEncoding=utf8&allowMultiQueries=true",
+            "jdbc:mysql:loadbalance://127.0.0.1:3306,127.0.0.1:3307/test",
+            "jdbc:mysql://127.0.0.1:3306/test?note=allowLoadLocalInfile%3Dtrue" })
+    void validateJdbcUrlShouldAllowSafeParameters(String url) {
+        assertThatCode(() -> JdbcUrlSecurityValidator.validate(url)).doesNotThrowAnyException();
+    }
 
-	@ParameterizedTest
-	@ValueSource(strings = { "jdbc:postgresql://127.0.0.1:5432/test", "jdbc:highgo://127.0.0.1:5866/test",
-			"jdbc:sqlserver://127.0.0.1:1433;databaseName=test", "jdbc:oracle:thin:@127.0.0.1:1521:test",
-			"jdbc:db2://127.0.0.1:50000/test", "jdbc:dm://127.0.0.1:5236/test",
-			"jdbc:kingbase8://127.0.0.1:54321/test", "jdbc:mysqlOther://127.0.0.1:3306/test", "" })
-	void saveDsByEncShouldRejectUnsupportedUrlBeforeConnecting(String url) {
-		DefaultDataSourceCreator dataSourceCreator = mock(DefaultDataSourceCreator.class);
-		GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
-				dataSourceCreator);
-		GenDatasourceConf conf = new GenDatasourceConf();
-		conf.setDsType("mysql");
-		conf.setConfType(1);
-		conf.setUrl(url);
+    @ParameterizedTest
+    @ValueSource(strings = { "jdbc:postgresql://127.0.0.1:5432/test", "jdbc:highgo://127.0.0.1:5866/test",
+            "jdbc:sqlserver://127.0.0.1:1433;databaseName=test", "jdbc:oracle:thin:@127.0.0.1:1521:test",
+            "jdbc:db2://127.0.0.1:50000/test", "jdbc:dm://127.0.0.1:5236/test", "jdbc:kingbase8://127.0.0.1:54321/test",
+            "jdbc:mysqlOther://127.0.0.1:3306/test", "" })
+    void saveDsByEncShouldRejectUnsupportedUrlBeforeConnecting(String url) {
+        DefaultDataSourceCreator dataSourceCreator = mock(DefaultDataSourceCreator.class);
+        GenDatasourceConfServiceImpl service = new GenDatasourceConfServiceImpl(mock(StringEncryptor.class),
+                dataSourceCreator);
+        GenDatasourceConf conf = new GenDatasourceConf();
+        conf.setDsType("mysql");
+        conf.setConfType(1);
+        conf.setUrl(url);
 
-		assertThatThrownBy(() -> service.saveDsByEnc(conf)).isInstanceOf(CheckedException.class)
-			.hasMessage("仅支持 MySQL JDBC URL");
-		verifyNoInteractions(dataSourceCreator);
-	}
+        assertThatThrownBy(() -> service.saveDsByEnc(conf)).isInstanceOf(CheckedException.class)
+            .hasMessage("仅支持 MySQL JDBC URL");
+        verifyNoInteractions(dataSourceCreator);
+    }
 
 }

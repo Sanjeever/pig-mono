@@ -32,6 +32,6 @@ import java.util.List;
 @Mapper
 public interface GenDynamicMapper {
 
-	List<LinkedHashMap<String, Object>> dynamicQuerySql(@Param("value") String sq);
+    List<LinkedHashMap<String, Object>> dynamicQuerySql(@Param("value") String sq);
 
 }

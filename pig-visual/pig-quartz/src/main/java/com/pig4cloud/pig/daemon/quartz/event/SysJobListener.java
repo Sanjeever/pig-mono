@@ -38,19 +38,19 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SysJobListener {
 
-	private final TaskInvokUtil taskInvokUtil;
+    private final TaskInvokUtil taskInvokUtil;
 
-	/**
-	 * 处理 Quartz 发布的任务执行事件。
-	 * @param event 当前任务执行事件，包含任务配置、触发器和执行元数据
-	 */
-	@Async
-	@Order
-	@EventListener(SysJobEvent.class)
-	public void comSysJob(SysJobEvent event) {
-		SysJob sysJob = event.getSysJob();
-		Trigger trigger = event.getTrigger();
-		taskInvokUtil.invokMethod(sysJob, trigger, event.getExecutionMetadata());
-	}
+    /**
+     * 处理 Quartz 发布的任务执行事件。
+     * @param event 当前任务执行事件，包含任务配置、触发器和执行元数据
+     */
+    @Async
+    @Order
+    @EventListener(SysJobEvent.class)
+    public void comSysJob(SysJobEvent event) {
+        SysJob sysJob = event.getSysJob();
+        Trigger trigger = event.getTrigger();
+        taskInvokUtil.invokMethod(sysJob, trigger, event.getExecutionMetadata());
+    }
 
 }

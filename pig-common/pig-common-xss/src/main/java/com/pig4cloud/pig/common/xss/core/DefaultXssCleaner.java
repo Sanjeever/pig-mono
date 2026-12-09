@@ -35,38 +35,38 @@ import org.springframework.web.util.HtmlUtils;
 @RequiredArgsConstructor
 public class DefaultXssCleaner implements XssCleaner {
 
-	private final PigXssProperties properties;
+    private final PigXssProperties properties;
 
-	@Override
-	public String clean(String bodyHtml) {
-		// 1. 为空直接返回
-		if (StringUtil.isBlank(bodyHtml)) {
-			return bodyHtml;
-		}
-		PigXssProperties.Mode mode = properties.getMode();
-		if (PigXssProperties.Mode.escape == mode) {
-			// html 转义
-			return HtmlUtils.htmlEscape(bodyHtml, CharsetUtil.UTF_8);
-		}
-		else {
-			// jsoup html 清理
-			Document.OutputSettings outputSettings = new Document.OutputSettings()
-				// 2. 转义，没找到关闭的方法，目前这个规则最少
-				.escapeMode(Entities.EscapeMode.xhtml)
-				// 3. 保留换行
-				.prettyPrint(properties.isPrettyPrint());
-			Document dirty = Jsoup.parseBodyFragment(bodyHtml, "");
-			Cleaner cleaner = new Cleaner(XssUtil.WHITE_LIST);
-			Document clean = cleaner.clean(dirty);
-			clean.outputSettings(outputSettings);
-			// 4. 清理后的 html
-			String escapedHtml = clean.body().html();
-			if (properties.isEnableEscape()) {
-				return escapedHtml;
-			}
-			// 5. 反转义
-			return Entities.unescape(escapedHtml);
-		}
-	}
+    @Override
+    public String clean(String bodyHtml) {
+        // 1. 为空直接返回
+        if (StringUtil.isBlank(bodyHtml)) {
+            return bodyHtml;
+        }
+        PigXssProperties.Mode mode = properties.getMode();
+        if (PigXssProperties.Mode.escape == mode) {
+            // html 转义
+            return HtmlUtils.htmlEscape(bodyHtml, CharsetUtil.UTF_8);
+        }
+        else {
+            // jsoup html 清理
+            Document.OutputSettings outputSettings = new Document.OutputSettings()
+                // 2. 转义，没找到关闭的方法，目前这个规则最少
+                .escapeMode(Entities.EscapeMode.xhtml)
+                // 3. 保留换行
+                .prettyPrint(properties.isPrettyPrint());
+            Document dirty = Jsoup.parseBodyFragment(bodyHtml, "");
+            Cleaner cleaner = new Cleaner(XssUtil.WHITE_LIST);
+            Document clean = cleaner.clean(dirty);
+            clean.outputSettings(outputSettings);
+            // 4. 清理后的 html
+            String escapedHtml = clean.body().html();
+            if (properties.isEnableEscape()) {
+                return escapedHtml;
+            }
+            // 5. 反转义
+            return Entities.unescape(escapedHtml);
+        }
+    }
 
 }

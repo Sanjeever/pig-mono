@@ -8,31 +8,31 @@ package com.pig4cloud.pig.admin.api.constant;
  */
 public enum OrgTypeEnum {
 
-	USER("user", "用户"), ROLE("role", "角色"), DEPT("dept", "部门"), POST("post", "岗位");
+    USER("user", "用户"), ROLE("role", "角色"), DEPT("dept", "部门"), POST("post", "岗位");
 
-	private String type;
+    private String type;
 
-	private String desc;
+    private String desc;
 
-	OrgTypeEnum(String type, String desc) {
-		this.type = type;
-		this.desc = desc;
-	}
+    OrgTypeEnum(String type, String desc) {
+        this.type = type;
+        this.desc = desc;
+    }
 
-	public String getType() {
-		return type;
-	}
+    public String getType() {
+        return type;
+    }
 
-	public void setType(String type) {
-		this.type = type;
-	}
+    public void setType(String type) {
+        this.type = type;
+    }
 
-	public String getDesc() {
-		return desc;
-	}
+    public String getDesc() {
+        return desc;
+    }
 
-	public void setDesc(String desc) {
-		this.desc = desc;
-	}
+    public void setDesc(String desc) {
+        this.desc = desc;
+    }
 
 }

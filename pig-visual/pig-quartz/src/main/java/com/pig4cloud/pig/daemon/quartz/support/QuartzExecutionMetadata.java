@@ -12,20 +12,20 @@ import java.util.Date;
  * </p>
  */
 public record QuartzExecutionMetadata(Date scheduledFireTime, String fireInstanceId, String triggerType,
-		String dedupSource) {
+        String dedupSource) {
 
-	/**
-	 * 根据 Quartz 原生触发器构建执行元数据。
-	 * @param scheduledFireTime Quartz 计划触发时间，为空时由调用方提前兜底
-	 * @param fireInstanceId Quartz 触发实例ID，可为空
-	 * @param trigger 当前触发器实例，可为空
-	 * @param dedupSource 去重来源标识，用于后续日志排查
-	 * @return 封装后的 Quartz 执行元数据
-	 */
-	public static QuartzExecutionMetadata of(Date scheduledFireTime, String fireInstanceId, Trigger trigger,
-			String dedupSource) {
-		String resolvedTriggerType = trigger == null ? "UNKNOWN" : trigger.getClass().getSimpleName();
-		return new QuartzExecutionMetadata(scheduledFireTime, fireInstanceId, resolvedTriggerType, dedupSource);
-	}
+    /**
+     * 根据 Quartz 原生触发器构建执行元数据。
+     * @param scheduledFireTime Quartz 计划触发时间，为空时由调用方提前兜底
+     * @param fireInstanceId Quartz 触发实例ID，可为空
+     * @param trigger 当前触发器实例，可为空
+     * @param dedupSource 去重来源标识，用于后续日志排查
+     * @return 封装后的 Quartz 执行元数据
+     */
+    public static QuartzExecutionMetadata of(Date scheduledFireTime, String fireInstanceId, Trigger trigger,
+            String dedupSource) {
+        String resolvedTriggerType = trigger == null ? "UNKNOWN" : trigger.getClass().getSimpleName();
+        return new QuartzExecutionMetadata(scheduledFireTime, fireInstanceId, resolvedTriggerType, dedupSource);
+    }
 
 }

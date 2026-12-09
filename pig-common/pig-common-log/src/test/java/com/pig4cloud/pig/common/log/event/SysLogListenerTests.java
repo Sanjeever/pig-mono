@@ -25,72 +25,72 @@ import static org.mockito.Mockito.when;
  */
 class SysLogListenerTests {
 
-	/**
-	 * MultipartFile 参数必须在序列化前被剔除，且日志仍正常保存
-	 */
-	@Test
-	void filtersMultipartFileBeforeSerializingRequestParams() {
-		AuditLogWriter auditLogWriter = mock(AuditLogWriter.class);
-		when(auditLogWriter.saveLog(any(SysLogDTO.class))).thenReturn(Boolean.TRUE);
+    /**
+     * MultipartFile 参数必须在序列化前被剔除，且日志仍正常保存
+     */
+    @Test
+    void filtersMultipartFileBeforeSerializingRequestParams() {
+        AuditLogWriter auditLogWriter = mock(AuditLogWriter.class);
+        when(auditLogWriter.saveLog(any(SysLogDTO.class))).thenReturn(Boolean.TRUE);
 
-		PigLogProperties logProperties = new PigLogProperties();
-		logProperties.setExcludeFields(List.of());
-		SysLogListener listener = new SysLogListener(auditLogWriter, logProperties);
-		listener.afterPropertiesSet();
+        PigLogProperties logProperties = new PigLogProperties();
+        logProperties.setExcludeFields(List.of());
+        SysLogListener listener = new SysLogListener(auditLogWriter, logProperties);
+        listener.afterPropertiesSet();
 
-		SysLogDTO sysLog = new SysLogDTO();
-		sysLog.setBody(new Object[] { new ThrowingMultipartFile() });
+        SysLogDTO sysLog = new SysLogDTO();
+        sysLog.setBody(new Object[] { new ThrowingMultipartFile() });
 
-		listener.saveSysLog(new SysLogEvent(sysLog));
+        listener.saveSysLog(new SysLogEvent(sysLog));
 
-		ArgumentCaptor<SysLogDTO> captor = ArgumentCaptor.forClass(SysLogDTO.class);
-		verify(auditLogWriter).saveLog(captor.capture());
-		assertThat(captor.getValue().getParams()).isEqualTo("[]");
-		assertThat(captor.getValue().getBody()).isNull();
-	}
+        ArgumentCaptor<SysLogDTO> captor = ArgumentCaptor.forClass(SysLogDTO.class);
+        verify(auditLogWriter).saveLog(captor.capture());
+        assertThat(captor.getValue().getParams()).isEqualTo("[]");
+        assertThat(captor.getValue().getBody()).isNull();
+    }
 
-	private static class ThrowingMultipartFile implements MultipartFile {
+    private static class ThrowingMultipartFile implements MultipartFile {
 
-		@Override
-		public String getName() {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public String getName() {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-		@Override
-		public String getOriginalFilename() {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public String getOriginalFilename() {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-		@Override
-		public String getContentType() {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public String getContentType() {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-		@Override
-		public boolean isEmpty() {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public boolean isEmpty() {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-		@Override
-		public long getSize() {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public long getSize() {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-		@Override
-		public byte[] getBytes() throws IOException {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public byte[] getBytes() throws IOException {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-		@Override
-		public InputStream getInputStream() throws IOException {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public InputStream getInputStream() throws IOException {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-		@Override
-		public void transferTo(File dest) throws IOException, IllegalStateException {
-			throw new AssertionError("MultipartFile should be filtered before serialization");
-		}
+        @Override
+        public void transferTo(File dest) throws IOException, IllegalStateException {
+            throw new AssertionError("MultipartFile should be filtered before serialization");
+        }
 
-	}
+    }
 
 }

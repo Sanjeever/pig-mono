@@ -28,6 +28,6 @@ import lombok.Getter;
 @AllArgsConstructor
 public class SysJobLogEvent {
 
-	private final SysJobLog sysJobLog;
+    private final SysJobLog sysJobLog;
 
 }

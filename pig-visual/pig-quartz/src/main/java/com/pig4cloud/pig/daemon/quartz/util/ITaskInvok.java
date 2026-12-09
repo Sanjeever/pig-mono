@@ -27,11 +27,11 @@ import com.pig4cloud.pig.daemon.quartz.exception.TaskException;
  */
 public interface ITaskInvok {
 
-	/**
-	 * 执行反射方法
-	 * @param sysJob 配置类
-	 * @throws TaskException
-	 */
-	void invokMethod(SysJob sysJob) throws TaskException;
+    /**
+     * 执行反射方法
+     * @param sysJob 配置类
+     * @throws TaskException
+     */
+    void invokMethod(SysJob sysJob) throws TaskException;
 
 }

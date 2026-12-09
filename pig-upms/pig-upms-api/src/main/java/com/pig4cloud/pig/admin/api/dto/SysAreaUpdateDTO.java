@@ -17,17 +17,17 @@ import lombok.Data;
 @Schema(description = "行政区划可编辑字段")
 public class SysAreaUpdateDTO {
 
-	@NotNull(message = "行政区划ID不能为空")
-	private Long id;
+    @NotNull(message = "行政区划ID不能为空")
+    private Long id;
 
-	@NotBlank(message = "行政区划名称不能为空")
-	@Size(max = 255, message = "行政区划名称长度不能超过255个字符")
-	private String name;
+    @NotBlank(message = "行政区划名称不能为空")
+    @Size(max = 255, message = "行政区划名称长度不能超过255个字符")
+    private String name;
 
-	@Pattern(regexp = "[01]", message = "行政区划状态不正确")
-	private String areaStatus;
+    @Pattern(regexp = "[01]", message = "行政区划状态不正确")
+    private String areaStatus;
 
-	@Pattern(regexp = "[01]", message = "热门状态不正确")
-	private String hot;
+    @Pattern(regexp = "[01]", message = "热门状态不正确")
+    private String hot;
 
 }

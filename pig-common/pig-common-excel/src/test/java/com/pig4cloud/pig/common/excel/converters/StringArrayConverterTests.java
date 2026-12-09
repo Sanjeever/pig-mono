@@ -14,32 +14,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class StringArrayConverterTests {
 
-	@Test
-	void exportsArrayWithoutExplicitCellType() throws Exception {
-		ByteArrayOutputStream output = new ByteArrayOutputStream();
-		ExcelWriterBuilder writer = FesodSheet.write(output).head(ArrayRow.class);
-		BuiltinConverters.registerTo(writer);
-		ArrayRow row = new ArrayRow();
-		row.setNames(new String[] { "研发", "运营" });
-		writer.sheet().doWrite(List.of(row));
-		try (var workbook = WorkbookFactory.create(new ByteArrayInputStream(output.toByteArray()))) {
-			assertThat(workbook.getSheetAt(0).getRow(1).getCell(0).getStringCellValue()).isEqualTo("研发,运营");
-		}
-	}
+    @Test
+    void exportsArrayWithoutExplicitCellType() throws Exception {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        ExcelWriterBuilder writer = FesodSheet.write(output).head(ArrayRow.class);
+        BuiltinConverters.registerTo(writer);
+        ArrayRow row = new ArrayRow();
+        row.setNames(new String[] { "研发", "运营" });
+        writer.sheet().doWrite(List.of(row));
+        try (var workbook = WorkbookFactory.create(new ByteArrayInputStream(output.toByteArray()))) {
+            assertThat(workbook.getSheetAt(0).getRow(1).getCell(0).getStringCellValue()).isEqualTo("研发,运营");
+        }
+    }
 
-	public static class ArrayRow {
+    public static class ArrayRow {
 
-		@ExcelProperty("名称")
-		private String[] names;
+        @ExcelProperty("名称")
+        private String[] names;
 
-		public String[] getNames() {
-			return names;
-		}
+        public String[] getNames() {
+            return names;
+        }
 
-		public void setNames(String[] names) {
-			this.names = names;
-		}
+        public void setNames(String[] names) {
+            this.names = names;
+        }
 
-	}
+    }
 
 }

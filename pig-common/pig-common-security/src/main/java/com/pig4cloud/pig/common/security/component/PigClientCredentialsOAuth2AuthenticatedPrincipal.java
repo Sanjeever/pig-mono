@@ -16,25 +16,25 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class PigClientCredentialsOAuth2AuthenticatedPrincipal implements OAuth2AuthenticatedPrincipal {
 
-	private final Map<String, Object> attributes;
+    private final Map<String, Object> attributes;
 
-	private final Collection<GrantedAuthority> authorities;
+    private final Collection<GrantedAuthority> authorities;
 
-	private final String name;
+    private final String name;
 
-	@Override
-	public Map<String, Object> getAttributes() {
-		return this.attributes;
-	}
+    @Override
+    public Map<String, Object> getAttributes() {
+        return this.attributes;
+    }
 
-	@Override
-	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return this.authorities;
-	}
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return this.authorities;
+    }
 
-	@Override
-	public String getName() {
-		return this.name;
-	}
+    @Override
+    public String getName() {
+        return this.name;
+    }
 
 }

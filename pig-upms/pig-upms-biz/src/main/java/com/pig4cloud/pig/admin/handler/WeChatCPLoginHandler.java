@@ -44,53 +44,53 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class WeChatCPLoginHandler extends AbstractLoginHandler {
 
-	private final SysUserService sysUserService;
+    private final SysUserService sysUserService;
 
-	private final SysSocialDetailsMapper sysSocialDetailsMapper;
+    private final SysSocialDetailsMapper sysSocialDetailsMapper;
 
-	@Override
-	public String identify(String code) {
-		SysSocialDetails condition = new SysSocialDetails();
-		condition.setType(LoginTypeEnum.WEIXIN_CP.getType());
-		SysSocialDetails socialDetails = sysSocialDetailsMapper.selectOne(new QueryWrapper<>(condition));
+    @Override
+    public String identify(String code) {
+        SysSocialDetails condition = new SysSocialDetails();
+        condition.setType(LoginTypeEnum.WEIXIN_CP.getType());
+        SysSocialDetails socialDetails = sysSocialDetailsMapper.selectOne(new QueryWrapper<>(condition));
 
-		String getAccessTokenUrl = "https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=%s&corpsecret=%s";
-		String accessTokenResult = HttpUtil
-			.get(String.format(getAccessTokenUrl, socialDetails.getAppId(), socialDetails.getAppSecret()));
-		log.debug("获取企业微信Token响应报文：{}", accessTokenResult);
+        String getAccessTokenUrl = "https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=%s&corpsecret=%s";
+        String accessTokenResult = HttpUtil
+            .get(String.format(getAccessTokenUrl, socialDetails.getAppId(), socialDetails.getAppSecret()));
+        log.debug("获取企业微信Token响应报文：{}", accessTokenResult);
 
-		String accessToken = JSONUtil.parseObj(accessTokenResult).getStr("access_token");
-		String getUserIdUrl = "https://qyapi.weixin.qq.com/cgi-bin/auth/getuserinfo?access_token=%s&code=%s";
-		String userResult = HttpUtil.get(String.format(getUserIdUrl, accessToken, code));
-		log.debug("获取企业微信UserId响应报文:{}", userResult);
+        String accessToken = JSONUtil.parseObj(accessTokenResult).getStr("access_token");
+        String getUserIdUrl = "https://qyapi.weixin.qq.com/cgi-bin/auth/getuserinfo?access_token=%s&code=%s";
+        String userResult = HttpUtil.get(String.format(getUserIdUrl, accessToken, code));
+        log.debug("获取企业微信UserId响应报文:{}", userResult);
 
-		return JSONUtil.parseObj(userResult).getStr("userid");
-	}
+        return JSONUtil.parseObj(userResult).getStr("userid");
+    }
 
-	@Override
-	public UserInfo info(String openId) {
-		if (StrUtil.isBlank(openId)) {
-			log.warn("企业微信userid为空，无法获取用户信息");
-			return null;
-		}
+    @Override
+    public UserInfo info(String openId) {
+        if (StrUtil.isBlank(openId)) {
+            log.warn("企业微信userid为空，无法获取用户信息");
+            return null;
+        }
 
-		UserDTO userDTO = new UserDTO();
-		userDTO.setWxCpUserid(openId);
+        UserDTO userDTO = new UserDTO();
+        userDTO.setWxCpUserid(openId);
 
-		R<UserInfo> userInfoR = sysUserService.getUserInfo(userDTO);
-		if (userInfoR.getData() == null) {
-			log.info("企业微信不存在用户:{}", openId);
-			return null;
-		}
+        R<UserInfo> userInfoR = sysUserService.getUserInfo(userDTO);
+        if (userInfoR.getData() == null) {
+            log.info("企业微信不存在用户:{}", openId);
+            return null;
+        }
 
-		return userInfoR.getData();
-	}
+        return userInfoR.getData();
+    }
 
-	@Override
-	public Boolean bind(SysUser user, String identify) {
-		user.setWxCpUserid(identify);
-		sysUserService.updateById(user);
-		return true;
-	}
+    @Override
+    public Boolean bind(SysUser user, String identify) {
+        user.setWxCpUserid(identify);
+        sysUserService.updateById(user);
+        return true;
+    }
 
 }

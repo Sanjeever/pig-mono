@@ -35,10 +35,10 @@ import java.util.List;
 @ConditionalOnMissingBean(CacheManagerCustomizers.class)
 public class RedisCacheManagerConfiguration {
 
-	@Bean
-	public CacheManagerCustomizers cacheManagerCustomizers(
-			ObjectProvider<List<CacheManagerCustomizer<?>>> customizers) {
-		return new CacheManagerCustomizers(customizers.getIfAvailable());
-	}
+    @Bean
+    public CacheManagerCustomizers cacheManagerCustomizers(
+            ObjectProvider<List<CacheManagerCustomizer<?>>> customizers) {
+        return new CacheManagerCustomizers(customizers.getIfAvailable());
+    }
 
 }

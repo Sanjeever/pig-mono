@@ -12,19 +12,19 @@ import lombok.Data;
 @Data
 public class SysMessageReadVO extends SysMessageRelationEntity {
 
-	/**
-	 * 文章标题
-	 */
-	private String title;
+    /**
+     * 文章标题
+     */
+    private String title;
 
-	/**
-	 * 用户名
-	 */
-	private String username;
+    /**
+     * 用户名
+     */
+    private String username;
 
-	/**
-	 * 姓名
-	 */
-	private String name;
+    /**
+     * 姓名
+     */
+    private String name;
 
 }

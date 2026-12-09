@@ -24,6 +24,6 @@ import jakarta.validation.Valid;
 
 public interface AuditLogWriter {
 
-	Boolean saveLog(@Valid SysLogDTO log);
+    Boolean saveLog(@Valid SysLogDTO log);
 
 }

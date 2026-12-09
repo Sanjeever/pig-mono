@@ -29,27 +29,27 @@ import java.util.Map;
  */
 public interface SysSiteConfigService {
 
-	/**
-	 * 获取聚合配置（i18n + 站点配置）
-	 * @return Map
-	 */
-	Map<String, Object> getAggregatedConfig();
+    /**
+     * 获取聚合配置（i18n + 站点配置）
+     * @return Map
+     */
+    Map<String, Object> getAggregatedConfig();
 
-	/**
-	 * 获取站点配置
-	 * @return SiteConfigDTO
-	 */
-	SiteConfigDTO getSiteConfig();
+    /**
+     * 获取站点配置
+     * @return SiteConfigDTO
+     */
+    SiteConfigDTO getSiteConfig();
 
-	/**
-	 * 更新站点配置
-	 * @param dto 站点配置DTO
-	 */
-	void updateSiteConfig(SiteConfigDTO dto);
+    /**
+     * 更新站点配置
+     * @param dto 站点配置DTO
+     */
+    void updateSiteConfig(SiteConfigDTO dto);
 
-	/**
-	 * 刷新站点配置缓存（清空 Redis 中的 site_config_details）
-	 */
-	void refreshCache();
+    /**
+     * 刷新站点配置缓存（清空 Redis 中的 site_config_details）
+     */
+    void refreshCache();
 
 }

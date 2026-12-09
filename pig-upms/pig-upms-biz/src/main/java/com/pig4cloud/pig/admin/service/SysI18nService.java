@@ -8,12 +8,12 @@ import java.util.Map;
 
 public interface SysI18nService extends IService<SysI18nEntity> {
 
-	Map listMap();
+    Map listMap();
 
-	/**
-	 * 同步数据
-	 * @return R
-	 */
-	R syncI18nCache();
+    /**
+     * 同步数据
+     * @return R
+     */
+    R syncI18nCache();
 
 }

@@ -39,11 +39,11 @@ import java.util.Map;
 @Mapper
 public interface SysLogMapper extends MPJBaseMapper<SysLog> {
 
-	/**
-	 * 按日期和日志类型聚合日志数量
-	 * @param startTime 开始时间
-	 * @return 聚合结果
-	 */
-	List<Map<String, Object>> selectLogSum(@Param("startTime") LocalDateTime startTime);
+    /**
+     * 按日期和日志类型聚合日志数量
+     * @param startTime 开始时间
+     * @return 聚合结果
+     */
+    List<Map<String, Object>> selectLogSum(@Param("startTime") LocalDateTime startTime);
 
 }

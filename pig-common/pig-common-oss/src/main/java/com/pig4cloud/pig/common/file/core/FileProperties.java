@@ -34,26 +34,26 @@ import org.springframework.boot.context.properties.NestedConfigurationProperty;
 @ConfigurationProperties(prefix = "file")
 public class FileProperties {
 
-	/**
-	 * 默认的存储桶名称
-	 */
-	private String bucketName = "local";
+    /**
+     * 默认的存储桶名称
+     */
+    private String bucketName = "local";
 
-	/**
-	 * 文件存储类型
-	 */
-	private FileType type = FileType.LOCAL;
+    /**
+     * 文件存储类型
+     */
+    private FileType type = FileType.LOCAL;
 
-	/**
-	 * 本地文件配置信息
-	 */
-	@NestedConfigurationProperty
-	private LocalFileProperties local = new LocalFileProperties();
+    /**
+     * 本地文件配置信息
+     */
+    @NestedConfigurationProperty
+    private LocalFileProperties local = new LocalFileProperties();
 
-	/**
-	 * oss 文件配置信息
-	 */
-	@NestedConfigurationProperty
-	private OssProperties oss = new OssProperties();
+    /**
+     * oss 文件配置信息
+     */
+    @NestedConfigurationProperty
+    private OssProperties oss = new OssProperties();
 
 }

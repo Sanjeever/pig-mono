@@ -37,66 +37,66 @@ import java.time.LocalDateTime;
 @Schema(description = "系统表-国际化")
 public class SysI18nEntity extends Model<SysI18nEntity> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * id
-	 */
-	@TableId(type = IdType.ASSIGN_ID)
-	@Schema(description = "id")
-	private Long id;
+    /**
+     * id
+     */
+    @TableId(type = IdType.ASSIGN_ID)
+    @Schema(description = "id")
+    private Long id;
 
-	/**
-	 * key
-	 */
-	@Schema(description = "name")
-	private String name;
+    /**
+     * key
+     */
+    @Schema(description = "name")
+    private String name;
 
-	/**
-	 * 中文
-	 */
-	@Schema(description = "中文")
-	private String zhCn;
+    /**
+     * 中文
+     */
+    @Schema(description = "中文")
+    private String zhCn;
 
-	/**
-	 * 英文
-	 */
-	@Schema(description = "英文")
-	private String en;
+    /**
+     * 英文
+     */
+    @Schema(description = "英文")
+    private String en;
 
-	/**
-	 * 创建人
-	 */
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "创建人")
-	private String createBy;
+    /**
+     * 创建人
+     */
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "创建人")
+    private String createBy;
 
-	/**
-	 * 创建时间
-	 */
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "创建时间")
-	private LocalDateTime createTime;
+    /**
+     * 创建时间
+     */
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "创建时间")
+    private LocalDateTime createTime;
 
-	/**
-	 * 修改人
-	 */
-	@TableField(fill = FieldFill.INSERT_UPDATE)
-	@Schema(description = "修改人")
-	private String updateBy;
+    /**
+     * 修改人
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    @Schema(description = "修改人")
+    private String updateBy;
 
-	/**
-	 * 更新时间
-	 */
-	@TableField(fill = FieldFill.INSERT_UPDATE)
-	@Schema(description = "更新时间")
-	private LocalDateTime updateTime;
+    /**
+     * 更新时间
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    @Schema(description = "更新时间")
+    private LocalDateTime updateTime;
 
-	/**
-	 * 删除标记
-	 */
-	@TableLogic
-	@Schema(description = "删除标记")
-	private String delFlag;
+    /**
+     * 删除标记
+     */
+    @TableLogic
+    @Schema(description = "删除标记")
+    private String delFlag;
 
 }

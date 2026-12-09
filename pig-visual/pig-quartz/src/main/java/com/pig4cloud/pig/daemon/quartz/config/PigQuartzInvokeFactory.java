@@ -40,17 +40,17 @@ import org.springframework.stereotype.Service;
 @AllArgsConstructor
 public class PigQuartzInvokeFactory {
 
-	private final ApplicationEventPublisher publisher;
+    private final ApplicationEventPublisher publisher;
 
-	/**
-	 * 发布任务执行事件。
-	 * @param sysJob 当前任务配置
-	 * @param trigger 当前 Quartz 触发器
-	 * @param executionMetadata 当前触发对应的执行元数据
-	 */
-	@SneakyThrows
-	void init(SysJob sysJob, Trigger trigger, QuartzExecutionMetadata executionMetadata) {
-		publisher.publishEvent(new SysJobEvent(sysJob, trigger, executionMetadata));
-	}
+    /**
+     * 发布任务执行事件。
+     * @param sysJob 当前任务配置
+     * @param trigger 当前 Quartz 触发器
+     * @param executionMetadata 当前触发对应的执行元数据
+     */
+    @SneakyThrows
+    void init(SysJob sysJob, Trigger trigger, QuartzExecutionMetadata executionMetadata) {
+        publisher.publishEvent(new SysJobEvent(sysJob, trigger, executionMetadata));
+    }
 
 }

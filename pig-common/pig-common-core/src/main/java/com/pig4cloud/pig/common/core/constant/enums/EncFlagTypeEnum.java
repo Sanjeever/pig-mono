@@ -13,24 +13,24 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum EncFlagTypeEnum {
 
-	/**
-	 * 是
-	 */
-	YES("1", "是"),
+    /**
+     * 是
+     */
+    YES("1", "是"),
 
-	/**
-	 * 否
-	 */
-	NO("0", "否");
+    /**
+     * 否
+     */
+    NO("0", "否");
 
-	/**
-	 * 类型
-	 */
-	private final String type;
+    /**
+     * 类型
+     */
+    private final String type;
 
-	/**
-	 * 描述
-	 */
-	private final String description;
+    /**
+     * 描述
+     */
+    private final String description;
 
 }

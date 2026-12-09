@@ -12,19 +12,19 @@ import lombok.Data;
 @Data
 public class SysOauthClientDetailsDTO extends SysOauthClientDetails {
 
-	/**
-	 * 验证码开关
-	 */
-	private String captchaFlag;
+    /**
+     * 验证码开关
+     */
+    private String captchaFlag;
 
-	/**
-	 * 前端密码传输是否加密
-	 */
-	private String encFlag;
+    /**
+     * 前端密码传输是否加密
+     */
+    private String encFlag;
 
-	/**
-	 * 客户端允许同时在线数量
-	 */
-	private String onlineQuantity;
+    /**
+     * 客户端允许同时在线数量
+     */
+    private String onlineQuantity;
 
 }

@@ -10,29 +10,29 @@ import lombok.Getter;
  */
 public enum ScheduleStateEnum {
 
-	/**
-	 * 计划中
-	 */
-	SCHEDULE("0", "计划中"),
+    /**
+     * 计划中
+     */
+    SCHEDULE("0", "计划中"),
 
-	/**
-	 * 未开始
-	 */
-	NOT_START("1", "未开始"),
+    /**
+     * 未开始
+     */
+    NOT_START("1", "未开始"),
 
-	/**
-	 * 结束
-	 */
-	END("3", "结束");
+    /**
+     * 结束
+     */
+    END("3", "结束");
 
-	@Getter
-	private String code;
+    @Getter
+    private String code;
 
-	private String desc;
+    private String desc;
 
-	ScheduleStateEnum(String code, String desc) {
-		this.code = code;
-		this.desc = desc;
-	}
+    ScheduleStateEnum(String code, String desc) {
+        this.code = code;
+        this.desc = desc;
+    }
 
 }

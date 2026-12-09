@@ -8,14 +8,14 @@ package com.pig4cloud.pig.common.core.constant;
  */
 public interface PaginationConstants {
 
-	/**
-	 * 当前页
-	 */
-	String CURRENT = "current";
+    /**
+     * 当前页
+     */
+    String CURRENT = "current";
 
-	/**
-	 * 每页大小
-	 */
-	String SIZE = "size";
+    /**
+     * 每页大小
+     */
+    String SIZE = "size";
 
 }

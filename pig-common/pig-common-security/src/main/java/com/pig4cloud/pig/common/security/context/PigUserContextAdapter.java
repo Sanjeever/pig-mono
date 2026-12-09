@@ -34,31 +34,31 @@ import java.util.Objects;
  */
 public class PigUserContextAdapter implements UserContext {
 
-	private final PigUser delegate;
+    private final PigUser delegate;
 
-	public PigUserContextAdapter(PigUser delegate) {
-		this.delegate = delegate;
-	}
+    public PigUserContextAdapter(PigUser delegate) {
+        this.delegate = delegate;
+    }
 
-	@Override
-	public String getUsername() {
-		return delegate.getUsername();
-	}
+    @Override
+    public String getUsername() {
+        return delegate.getUsername();
+    }
 
-	@Override
-	public Long getDeptId() {
-		return delegate.getDeptId();
-	}
+    @Override
+    public Long getDeptId() {
+        return delegate.getDeptId();
+    }
 
-	@Override
-	public List<Long> getRoleIds() {
-		return delegate.getAuthorities()
-			.stream()
-			.map(GrantedAuthority::getAuthority)
-			.filter(authority -> StrUtil.startWith(authority, SecurityConstants.ROLE))
-			.map(authority -> Long
-				.parseLong(Objects.requireNonNull(StrUtil.removePrefix(authority, SecurityConstants.ROLE))))
-			.toList();
-	}
+    @Override
+    public List<Long> getRoleIds() {
+        return delegate.getAuthorities()
+            .stream()
+            .map(GrantedAuthority::getAuthority)
+            .filter(authority -> StrUtil.startWith(authority, SecurityConstants.ROLE))
+            .map(authority -> Long
+                .parseLong(Objects.requireNonNull(StrUtil.removePrefix(authority, SecurityConstants.ROLE))))
+            .toList();
+    }
 
 }

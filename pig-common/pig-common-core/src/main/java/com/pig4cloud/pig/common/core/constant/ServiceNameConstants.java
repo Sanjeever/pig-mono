@@ -25,19 +25,19 @@ package com.pig4cloud.pig.common.core.constant;
  */
 public interface ServiceNameConstants {
 
-	/**
-	 * 认证中心
-	 */
-	String AUTH_SERVICE = "pig-auth";
+    /**
+     * 认证中心
+     */
+    String AUTH_SERVICE = "pig-auth";
 
-	/**
-	 * UMPS模块
-	 */
-	String UPMS_SERVICE = "pig-upms-biz";
+    /**
+     * UMPS模块
+     */
+    String UPMS_SERVICE = "pig-upms-biz";
 
-	/**
-	 * 代码生成模块
-	 */
-	String CODEGEN_SERVICE = "pig-codegen";
+    /**
+     * 代码生成模块
+     */
+    String CODEGEN_SERVICE = "pig-codegen";
 
 }

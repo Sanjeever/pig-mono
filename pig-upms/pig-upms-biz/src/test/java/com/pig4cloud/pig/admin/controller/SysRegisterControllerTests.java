@@ -13,60 +13,60 @@ import static org.mockito.Mockito.*;
 
 class SysRegisterControllerTests {
 
-	private void configureSwitch(String value) {
-		PublicParamLookup parameters = mock(PublicParamLookup.class);
-		when(parameters.getSysPublicParamKeyToValue("SITE_RESET_PASSWORD")).thenReturn(value);
-		when(parameters.getSysPublicParamKeyToValue("SITE_REGISTER_ENABLE")).thenReturn(value);
-		DefaultListableBeanFactory factory = new DefaultListableBeanFactory();
-		factory.registerSingleton("publicParamLookup", parameters);
-		new SpringContextHolder().postProcessBeanFactory(factory);
-	}
+    private void configureSwitch(String value) {
+        PublicParamLookup parameters = mock(PublicParamLookup.class);
+        when(parameters.getSysPublicParamKeyToValue("SITE_RESET_PASSWORD")).thenReturn(value);
+        when(parameters.getSysPublicParamKeyToValue("SITE_REGISTER_ENABLE")).thenReturn(value);
+        DefaultListableBeanFactory factory = new DefaultListableBeanFactory();
+        factory.registerSingleton("publicParamLookup", parameters);
+        new SpringContextHolder().postProcessBeanFactory(factory);
+    }
 
-	@AfterEach
-	void cleanup() {
-		new SpringContextHolder().postProcessBeanFactory(null);
-		SpringContextHolder.clearHolder();
-	}
+    @AfterEach
+    void cleanup() {
+        new SpringContextHolder().postProcessBeanFactory(null);
+        SpringContextHolder.clearHolder();
+    }
 
-	@Test
-	void closedResetSwitchRejectsBeforeCallingService() {
-		SysUserService service = mock(SysUserService.class);
-		configureSwitch("0");
-		assertThat(new SysRegisterController(service).forgetUserPassword(new RegisterUserDTO(), "1234").isOk())
-			.isFalse();
-		verifyNoInteractions(service);
-	}
+    @Test
+    void closedResetSwitchRejectsBeforeCallingService() {
+        SysUserService service = mock(SysUserService.class);
+        configureSwitch("0");
+        assertThat(new SysRegisterController(service).forgetUserPassword(new RegisterUserDTO(), "1234").isOk())
+            .isFalse();
+        verifyNoInteractions(service);
+    }
 
-	@Test
-	void openResetSwitchDelegatesToService() {
-		SysUserService service = mock(SysUserService.class);
-		RegisterUserDTO dto = new RegisterUserDTO();
-		when(service.forgetUserPassword(dto, "1234")).thenReturn(R.ok());
-		configureSwitch("1");
-		assertThat(new SysRegisterController(service).forgetUserPassword(dto, "1234").isOk()).isTrue();
-		verify(service).forgetUserPassword(dto, "1234");
-	}
+    @Test
+    void openResetSwitchDelegatesToService() {
+        SysUserService service = mock(SysUserService.class);
+        RegisterUserDTO dto = new RegisterUserDTO();
+        when(service.forgetUserPassword(dto, "1234")).thenReturn(R.ok());
+        configureSwitch("1");
+        assertThat(new SysRegisterController(service).forgetUserPassword(dto, "1234").isOk()).isTrue();
+        verify(service).forgetUserPassword(dto, "1234");
+    }
 
-	@Test
-	void closedSwitchesRejectRegisterAndPasswordReset() {
-		SysUserService service = mock(SysUserService.class);
-		configureSwitch("0");
-		SysRegisterController controller = new SysRegisterController(service);
-		assertThat(controller.registerUser(new RegisterUserDTO()).isOk()).isFalse();
-		assertThat(controller.resetUserPassword(new RegisterUserDTO()).isOk()).isFalse();
-		verifyNoInteractions(service);
-	}
+    @Test
+    void closedSwitchesRejectRegisterAndPasswordReset() {
+        SysUserService service = mock(SysUserService.class);
+        configureSwitch("0");
+        SysRegisterController controller = new SysRegisterController(service);
+        assertThat(controller.registerUser(new RegisterUserDTO()).isOk()).isFalse();
+        assertThat(controller.resetUserPassword(new RegisterUserDTO()).isOk()).isFalse();
+        verifyNoInteractions(service);
+    }
 
-	@Test
-	void openSwitchesDelegateRegisterAndPasswordReset() {
-		SysUserService service = mock(SysUserService.class);
-		RegisterUserDTO dto = new RegisterUserDTO();
-		when(service.registerUser(dto)).thenReturn(R.ok());
-		when(service.resetUserPassword(dto)).thenReturn(R.ok());
-		configureSwitch("1");
-		SysRegisterController controller = new SysRegisterController(service);
-		assertThat(controller.registerUser(dto).isOk()).isTrue();
-		assertThat(controller.resetUserPassword(dto).isOk()).isTrue();
-	}
+    @Test
+    void openSwitchesDelegateRegisterAndPasswordReset() {
+        SysUserService service = mock(SysUserService.class);
+        RegisterUserDTO dto = new RegisterUserDTO();
+        when(service.registerUser(dto)).thenReturn(R.ok());
+        when(service.resetUserPassword(dto)).thenReturn(R.ok());
+        configureSwitch("1");
+        SysRegisterController controller = new SysRegisterController(service);
+        assertThat(controller.registerUser(dto).isOk()).isTrue();
+        assertThat(controller.resetUserPassword(dto).isOk()).isTrue();
+    }
 
 }

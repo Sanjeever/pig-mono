@@ -30,25 +30,25 @@ import com.pig4cloud.pig.common.core.util.R;
  */
 public interface SysDictItemService extends IService<SysDictItem>, DictLookup {
 
-	/**
-	 * 删除字典项
-	 * @param id 字典项ID
-	 * @return
-	 */
-	R removeDictItem(Long id);
+    /**
+     * 删除字典项
+     * @param id 字典项ID
+     * @return
+     */
+    R removeDictItem(Long id);
 
-	/**
-	 * 更新字典项
-	 * @param item 字典项
-	 * @return
-	 */
-	R updateDictItem(SysDictItem item);
+    /**
+     * 更新字典项
+     * @param item 字典项
+     * @return
+     */
+    R updateDictItem(SysDictItem item);
 
-	/**
-	 * 更新字典项排序
-	 * @param sortDTO 字典项排序信息（包含字典 ID 和按目标顺序排列的字典项 ID 列表）
-	 * @return 成功 / 失败
-	 */
-	R updateDictItemSort(SysDictItemSortDTO sortDTO);
+    /**
+     * 更新字典项排序
+     * @param sortDTO 字典项排序信息（包含字典 ID 和按目标顺序排列的字典项 ID 列表）
+     * @return 成功 / 失败
+     */
+    R updateDictItemSort(SysDictItemSortDTO sortDTO);
 
 }

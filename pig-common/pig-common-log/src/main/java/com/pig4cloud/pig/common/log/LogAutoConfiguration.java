@@ -44,14 +44,14 @@ import org.springframework.scheduling.annotation.EnableAsync;
 @ConditionalOnProperty(value = "pig.log.enabled", matchIfMissing = true)
 public class LogAutoConfiguration {
 
-	@Bean
-	public SysLogListener sysLogListener(PigLogProperties logProperties, AuditLogWriter auditLogWriter) {
-		return new SysLogListener(auditLogWriter, logProperties);
-	}
+    @Bean
+    public SysLogListener sysLogListener(PigLogProperties logProperties, AuditLogWriter auditLogWriter) {
+        return new SysLogListener(auditLogWriter, logProperties);
+    }
 
-	@Bean
-	public SysLogAspect sysLogAspect() {
-		return new SysLogAspect();
-	}
+    @Bean
+    public SysLogAspect sysLogAspect() {
+        return new SysLogAspect();
+    }
 
 }

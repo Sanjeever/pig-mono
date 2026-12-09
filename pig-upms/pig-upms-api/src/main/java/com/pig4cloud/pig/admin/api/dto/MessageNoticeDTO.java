@@ -17,37 +17,37 @@ import java.util.List;
 @FieldNameConstants
 public class MessageNoticeDTO {
 
-	/**
-	 * 分类 0-公告 1-站内信
-	 */
-	@NotBlank
-	private String category;
+    /**
+     * 分类 0-公告 1-站内信
+     */
+    @NotBlank
+    private String category;
 
-	/**
-	 * 标题
-	 */
-	@NotBlank
-	private String title;
+    /**
+     * 标题
+     */
+    @NotBlank
+    private String title;
 
-	/**
-	 * 内容
-	 */
-	@NotBlank
-	private String content;
+    /**
+     * 内容
+     */
+    @NotBlank
+    private String content;
 
-	/**
-	 * 通知全体 0-否 1-是
-	 */
-	private String allFlag = "0";
+    /**
+     * 通知全体 0-否 1-是
+     */
+    private String allFlag = "0";
 
-	/**
-	 * 接收用户ID列表（allFlag=0时必填）
-	 */
-	private List<Long> userIds = new ArrayList<>();
+    /**
+     * 接收用户ID列表（allFlag=0时必填）
+     */
+    private List<Long> userIds = new ArrayList<>();
 
-	/**
-	 * 排序（越大越在前）
-	 */
-	private Integer sort = 0;
+    /**
+     * 排序（越大越在前）
+     */
+    private Integer sort = 0;
 
 }

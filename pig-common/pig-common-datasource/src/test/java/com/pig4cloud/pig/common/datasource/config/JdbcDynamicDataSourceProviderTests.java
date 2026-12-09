@@ -23,61 +23,61 @@ import static org.mockito.Mockito.when;
  */
 class JdbcDynamicDataSourceProviderTests {
 
-	@Test
-	void enablesJdbcTableLoadingByDefault() {
-		DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
-		JdbcDynamicDataSourceProvider provider = newProvider(properties);
+    @Test
+    void enablesJdbcTableLoadingByDefault() {
+        DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
+        JdbcDynamicDataSourceProvider provider = newProvider(properties);
 
-		assertThat(provider.isQueryDsEnabled()).isTrue();
-	}
+        assertThat(provider.isQueryDsEnabled()).isTrue();
+    }
 
-	@Test
-	void skipsJdbcTableLoadingWhenDisabledExplicitly() {
-		DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
-		properties.setQueryDsEnabled(false);
+    @Test
+    void skipsJdbcTableLoadingWhenDisabledExplicitly() {
+        DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
+        properties.setQueryDsEnabled(false);
 
-		JdbcDynamicDataSourceProvider provider = newProvider(properties);
+        JdbcDynamicDataSourceProvider provider = newProvider(properties);
 
-		assertThat(provider.loadDataSources()).isEmpty();
-		assertThat(provider.isQueryDsEnabled()).isFalse();
-	}
+        assertThat(provider.loadDataSources()).isEmpty();
+        assertThat(provider.isQueryDsEnabled()).isFalse();
+    }
 
-	@Test
-	void skipsLegacyDatasourceAndLoadsFollowingMysqlDatasource() throws Exception {
-		DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
-		Statement statement = mock(Statement.class);
-		Connection connection = mock(Connection.class);
-		PreparedStatement query = mock(PreparedStatement.class);
-		ResultSet rows = mock(ResultSet.class);
-		when(statement.getConnection()).thenReturn(connection);
-		when(connection.prepareStatement(properties.getQueryDsSql())).thenReturn(query);
-		when(query.executeQuery()).thenReturn(rows);
-		when(rows.next()).thenReturn(true, true, false);
-		when(rows.getString(DataSourceConstants.NAME)).thenReturn("legacy_pg", "codegen_mysql");
-		when(rows.getString(DataSourceConstants.DS_TYPE)).thenReturn("pg", "mysql");
-		when(rows.getInt(DataSourceConstants.DS_CONFIG_TYPE)).thenReturn(1);
-		when(rows.getString(DataSourceConstants.DS_JDBC_URL)).thenReturn("jdbc:mysql://localhost:3306/codegen");
+    @Test
+    void skipsLegacyDatasourceAndLoadsFollowingMysqlDatasource() throws Exception {
+        DynamicDataSourceQueryProperties properties = new DynamicDataSourceQueryProperties();
+        Statement statement = mock(Statement.class);
+        Connection connection = mock(Connection.class);
+        PreparedStatement query = mock(PreparedStatement.class);
+        ResultSet rows = mock(ResultSet.class);
+        when(statement.getConnection()).thenReturn(connection);
+        when(connection.prepareStatement(properties.getQueryDsSql())).thenReturn(query);
+        when(query.executeQuery()).thenReturn(rows);
+        when(rows.next()).thenReturn(true, true, false);
+        when(rows.getString(DataSourceConstants.NAME)).thenReturn("legacy_pg", "codegen_mysql");
+        when(rows.getString(DataSourceConstants.DS_TYPE)).thenReturn("pg", "mysql");
+        when(rows.getInt(DataSourceConstants.DS_CONFIG_TYPE)).thenReturn(1);
+        when(rows.getString(DataSourceConstants.DS_JDBC_URL)).thenReturn("jdbc:mysql://localhost:3306/codegen");
 
-		var sources = newProvider(properties).executeStmt(statement);
+        var sources = newProvider(properties).executeStmt(statement);
 
-		assertThat(sources).containsOnlyKeys("codegen_mysql");
-		assertThat(sources.get("codegen_mysql").getUrl()).isEqualTo("jdbc:mysql://localhost:3306/codegen");
-	}
+        assertThat(sources).containsOnlyKeys("codegen_mysql");
+        assertThat(sources.get("codegen_mysql").getUrl()).isEqualTo("jdbc:mysql://localhost:3306/codegen");
+    }
 
-	private static JdbcDynamicDataSourceProvider newProvider(DynamicDataSourceQueryProperties queryProperties) {
-		StringEncryptor stringEncryptor = new StringEncryptor() {
-			@Override
-			public String encrypt(String message) {
-				return message;
-			}
+    private static JdbcDynamicDataSourceProvider newProvider(DynamicDataSourceQueryProperties queryProperties) {
+        StringEncryptor stringEncryptor = new StringEncryptor() {
+            @Override
+            public String encrypt(String message) {
+                return message;
+            }
 
-			@Override
-			public String decrypt(String encryptedMessage) {
-				return encryptedMessage;
-			}
-		};
-		return new JdbcDynamicDataSourceProvider(new DefaultDataSourceCreator(), stringEncryptor, new DataSourceProperties(),
-				queryProperties);
-	}
+            @Override
+            public String decrypt(String encryptedMessage) {
+                return encryptedMessage;
+            }
+        };
+        return new JdbcDynamicDataSourceProvider(new DefaultDataSourceCreator(), stringEncryptor,
+                new DataSourceProperties(), queryProperties);
+    }
 
 }

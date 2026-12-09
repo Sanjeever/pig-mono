@@ -23,6 +23,6 @@ import com.pig4cloud.pig.admin.api.entity.SysOauthClientDetails;
 
 public interface OauthClientLookup {
 
-	SysOauthClientDetails getClientDetailsById(String clientId);
+    SysOauthClientDetails getClientDetailsById(String clientId);
 
 }

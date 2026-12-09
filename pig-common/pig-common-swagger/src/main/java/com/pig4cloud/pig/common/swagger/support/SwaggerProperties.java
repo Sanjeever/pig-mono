@@ -31,24 +31,24 @@ import java.util.List;
 @ConfigurationProperties("swagger")
 public class SwaggerProperties {
 
-	/**
-	 * 是否开启swagger
-	 */
-	private Boolean enabled = true;
+    /**
+     * 是否开启swagger
+     */
+    private Boolean enabled = true;
 
-	/**
-	 * 标题
-	 **/
-	private String title = "";
+    /**
+     * 标题
+     **/
+    private String title = "";
 
-	/**
-	 * 获取token
-	 */
-	private String tokenUrl;
+    /**
+     * 获取token
+     */
+    private String tokenUrl;
 
-	/**
-	 * 作用域
-	 */
-	private String scope;
+    /**
+     * 作用域
+     */
+    private String scope;
 
 }

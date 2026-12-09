@@ -60,95 +60,95 @@ import java.util.TreeMap;
 @Validated
 public class SysLogServiceImpl extends ServiceImpl<SysLogMapper, SysLog> implements SysLogService {
 
-	/**
-	 * 批量插入前端错误日志
-	 * @param preLogVoList 日志信息
-	 * @return true/false
-	 */
-	@Override
-	public Boolean saveBatchLogs(List<PreLogVO> preLogVoList) {
-		List<SysLog> sysLogs = preLogVoList.stream().map(pre -> {
-			SysLog log = new SysLog();
-			log.setLogType(LogTypeEnum.ERROR.getType());
-			log.setTitle(pre.getInfo());
-			log.setException(pre.getStack());
-			log.setParams(pre.getMessage());
-			log.setCreateTime(LocalDateTime.now());
-			log.setRequestUri(pre.getUrl());
-			log.setCreateBy(pre.getUser());
-			return log;
-		}).toList();
-		return this.saveBatch(sysLogs);
-	}
+    /**
+     * 批量插入前端错误日志
+     * @param preLogVoList 日志信息
+     * @return true/false
+     */
+    @Override
+    public Boolean saveBatchLogs(List<PreLogVO> preLogVoList) {
+        List<SysLog> sysLogs = preLogVoList.stream().map(pre -> {
+            SysLog log = new SysLog();
+            log.setLogType(LogTypeEnum.ERROR.getType());
+            log.setTitle(pre.getInfo());
+            log.setException(pre.getStack());
+            log.setParams(pre.getMessage());
+            log.setCreateTime(LocalDateTime.now());
+            log.setRequestUri(pre.getUrl());
+            log.setCreateBy(pre.getUser());
+            return log;
+        }).toList();
+        return this.saveBatch(sysLogs);
+    }
 
-	@Override
-	public Page getLogByPage(Page page, SysLogDTO sysLog) {
+    @Override
+    public Page getLogByPage(Page page, SysLogDTO sysLog) {
 
-		LambdaQueryWrapper<SysLog> wrapper = Wrappers.lambdaQuery();
-		if (StrUtil.isNotBlank(sysLog.getLogType())) {
-			wrapper.eq(SysLog::getLogType, sysLog.getLogType());
-		}
+        LambdaQueryWrapper<SysLog> wrapper = Wrappers.lambdaQuery();
+        if (StrUtil.isNotBlank(sysLog.getLogType())) {
+            wrapper.eq(SysLog::getLogType, sysLog.getLogType());
+        }
 
-		if (ArrayUtil.isNotEmpty(sysLog.getCreateTime())) {
-			wrapper.ge(SysLog::getCreateTime, sysLog.getCreateTime()[0])
-				.le(SysLog::getCreateTime, sysLog.getCreateTime()[1]);
-		}
+        if (ArrayUtil.isNotEmpty(sysLog.getCreateTime())) {
+            wrapper.ge(SysLog::getCreateTime, sysLog.getCreateTime()[0])
+                .le(SysLog::getCreateTime, sysLog.getCreateTime()[1]);
+        }
 
-		if (StrUtil.isNotBlank(sysLog.getTitle())) {
-			wrapper.like(SysLog::getTitle, sysLog.getTitle());
-		}
+        if (StrUtil.isNotBlank(sysLog.getTitle())) {
+            wrapper.like(SysLog::getTitle, sysLog.getTitle());
+        }
 
-		wrapper.eq(StrUtil.isNotBlank(sysLog.getServiceId()), SysLog::getServiceId, sysLog.getServiceId());
-		return baseMapper.selectPage(page, wrapper);
-	}
+        wrapper.eq(StrUtil.isNotBlank(sysLog.getServiceId()), SysLog::getServiceId, sysLog.getServiceId());
+        return baseMapper.selectPage(page, wrapper);
+    }
 
-	/**
-	 * 插入日志
-	 * @param sysLog 日志对象
-	 * @return true/false
-	 */
-	@Override
-	@Transactional(rollbackFor = Exception.class)
-	public Boolean saveLog(SysLogDTO sysLog) {
-		SysLog log = new SysLog();
-		BeanUtils.copyProperties(sysLog, log, "createTime");
-		baseMapper.insert(log);
-		return Boolean.TRUE;
-	}
+    /**
+     * 插入日志
+     * @param sysLog 日志对象
+     * @return true/false
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean saveLog(SysLogDTO sysLog) {
+        SysLog log = new SysLog();
+        BeanUtils.copyProperties(sysLog, log, "createTime");
+        baseMapper.insert(log);
+        return Boolean.TRUE;
+    }
 
-	/**
-	 * sum 函数计算三十天内的数据
-	 * @return list map
-	 */
-	@Override
-	public List<Map<String, Object>> getLogSum() {
-		List<Map<String, Object>> logSumList = baseMapper.selectLogSum(LocalDateTime.now().minusDays(30));
-		Map<String, Map<String, Object>> resultMap = new TreeMap<>();
+    /**
+     * sum 函数计算三十天内的数据
+     * @return list map
+     */
+    @Override
+    public List<Map<String, Object>> getLogSum() {
+        List<Map<String, Object>> logSumList = baseMapper.selectLogSum(LocalDateTime.now().minusDays(30));
+        Map<String, Map<String, Object>> resultMap = new TreeMap<>();
 
-		for (Map<String, Object> row : logSumList) {
-			String createTime = formatCreateTime(row.get(SysLog.Fields.createTime));
-			Map<String, Object> logSum = resultMap.computeIfAbsent(createTime, key -> {
-				Map<String, Object> item = new LinkedHashMap<>();
-				item.put(SysLog.Fields.createTime, key);
-				return item;
-			});
-			logSum.put(row.get(SysLog.Fields.logType).toString(), ((Number) row.get("logCount")).intValue());
-		}
+        for (Map<String, Object> row : logSumList) {
+            String createTime = formatCreateTime(row.get(SysLog.Fields.createTime));
+            Map<String, Object> logSum = resultMap.computeIfAbsent(createTime, key -> {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put(SysLog.Fields.createTime, key);
+                return item;
+            });
+            logSum.put(row.get(SysLog.Fields.logType).toString(), ((Number) row.get("logCount")).intValue());
+        }
 
-		return new ArrayList<>(resultMap.values());
-	}
+        return new ArrayList<>(resultMap.values());
+    }
 
-	private String formatCreateTime(Object createTime) {
-		if (createTime == null) {
-			return StrUtil.EMPTY;
-		}
-		if (createTime instanceof Date date) {
-			return DateUtil.format(date, DatePattern.NORM_DATE_PATTERN);
-		}
-		if (createTime instanceof TemporalAccessor temporalAccessor) {
-			return TemporalAccessorUtil.format(temporalAccessor, DatePattern.NORM_DATE_PATTERN);
-		}
-		return createTime.toString();
-	}
+    private String formatCreateTime(Object createTime) {
+        if (createTime == null) {
+            return StrUtil.EMPTY;
+        }
+        if (createTime instanceof Date date) {
+            return DateUtil.format(date, DatePattern.NORM_DATE_PATTERN);
+        }
+        if (createTime instanceof TemporalAccessor temporalAccessor) {
+            return TemporalAccessorUtil.format(temporalAccessor, DatePattern.NORM_DATE_PATTERN);
+        }
+        return createTime.toString();
+    }
 
 }

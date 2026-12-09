@@ -43,44 +43,44 @@ import java.util.Map;
 @Slf4j
 public class RedisAutoCacheManager extends RedisCacheManager {
 
-	private static final String SPLIT_FLAG = "#";
+    private static final String SPLIT_FLAG = "#";
 
-	private static final int CACHE_LENGTH = 2;
+    private static final int CACHE_LENGTH = 2;
 
-	public RedisAutoCacheManager(RedisCacheWriter cacheWriter, RedisCacheConfiguration defaultCacheConfiguration,
-			boolean allowInFlightCacheCreation, Map<String, RedisCacheConfiguration> initialCacheConfigurations) {
-		super(cacheWriter, defaultCacheConfiguration, allowInFlightCacheCreation, initialCacheConfigurations);
-	}
+    public RedisAutoCacheManager(RedisCacheWriter cacheWriter, RedisCacheConfiguration defaultCacheConfiguration,
+            boolean allowInFlightCacheCreation, Map<String, RedisCacheConfiguration> initialCacheConfigurations) {
+        super(cacheWriter, defaultCacheConfiguration, allowInFlightCacheCreation, initialCacheConfigurations);
+    }
 
-	@Override
-	protected RedisCache createRedisCache(String name, @Nullable RedisCacheConfiguration cacheConfig) {
-		if (StrUtil.isBlank(name) || !name.contains(SPLIT_FLAG)) {
-			return super.createRedisCache(name, cacheConfig);
-		}
+    @Override
+    protected RedisCache createRedisCache(String name, @Nullable RedisCacheConfiguration cacheConfig) {
+        if (StrUtil.isBlank(name) || !name.contains(SPLIT_FLAG)) {
+            return super.createRedisCache(name, cacheConfig);
+        }
 
-		String[] cacheArray = name.split(SPLIT_FLAG);
-		if (cacheArray.length < CACHE_LENGTH) {
-			return super.createRedisCache(name, cacheConfig);
-		}
+        String[] cacheArray = name.split(SPLIT_FLAG);
+        if (cacheArray.length < CACHE_LENGTH) {
+            return super.createRedisCache(name, cacheConfig);
+        }
 
-		if (cacheConfig != null) {
-			Duration duration = DurationStyle.detectAndParse(cacheArray[1], ChronoUnit.SECONDS);
-			cacheConfig = cacheConfig.entryTtl(duration);
-		}
-		return super.createRedisCache(cacheArray[0], cacheConfig);
-	}
+        if (cacheConfig != null) {
+            Duration duration = DurationStyle.detectAndParse(cacheArray[1], ChronoUnit.SECONDS);
+            cacheConfig = cacheConfig.entryTtl(duration);
+        }
+        return super.createRedisCache(cacheArray[0], cacheConfig);
+    }
 
-	/**
-	 * 支持全局缓存与 cache name 自动 TTL 配置。
-	 * @param name
-	 * @return
-	 */
-	@Override
-	public Cache getCache(String name) {
-		if (name.startsWith(CacheConstants.GLOBALLY)) {
-			return super.getCache(name);
-		}
-		return super.getCache(name);
-	}
+    /**
+     * 支持全局缓存与 cache name 自动 TTL 配置。
+     * @param name
+     * @return
+     */
+    @Override
+    public Cache getCache(String name) {
+        if (name.startsWith(CacheConstants.GLOBALLY)) {
+            return super.getCache(name);
+        }
+        return super.getCache(name);
+    }
 
 }

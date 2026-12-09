@@ -38,27 +38,27 @@ import static com.pig4cloud.pig.common.datasource.support.DataSourceConstants.DS
  */
 public class MasterDataSourceProvider implements DynamicDataSourceProvider {
 
-	private final DataSourceProperties properties;
+    private final DataSourceProperties properties;
 
-	private final Environment environment;
+    private final Environment environment;
 
-	public MasterDataSourceProvider(DataSourceProperties properties, Environment environment) {
-		this.properties = properties;
-		this.environment = environment;
-	}
+    public MasterDataSourceProvider(DataSourceProperties properties, Environment environment) {
+        this.properties = properties;
+        this.environment = environment;
+    }
 
-	/**
-	 * 加载所有数据源
-	 * @return 所有数据源，key为数据源名称
-	 */
-	@Override
-	public Map<String, DataSource> loadDataSources() {
-		HikariDataSource dataSource = properties.initializeDataSourceBuilder().type(HikariDataSource.class).build();
-		if (StringUtils.hasText(properties.getName())) {
-			dataSource.setPoolName(properties.getName());
-		}
-		Binder.get(environment).bind("spring.datasource.hikari", Bindable.ofInstance(dataSource));
-		return Map.of(DS_MASTER, dataSource);
-	}
+    /**
+     * 加载所有数据源
+     * @return 所有数据源，key为数据源名称
+     */
+    @Override
+    public Map<String, DataSource> loadDataSources() {
+        HikariDataSource dataSource = properties.initializeDataSourceBuilder().type(HikariDataSource.class).build();
+        if (StringUtils.hasText(properties.getName())) {
+            dataSource.setPoolName(properties.getName());
+        }
+        Binder.get(environment).bind("spring.datasource.hikari", Bindable.ofInstance(dataSource));
+        return Map.of(DS_MASTER, dataSource);
+    }
 
 }

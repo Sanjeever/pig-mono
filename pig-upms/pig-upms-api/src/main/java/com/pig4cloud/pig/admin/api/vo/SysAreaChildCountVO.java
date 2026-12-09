@@ -11,8 +11,8 @@ import lombok.Data;
 @Data
 public class SysAreaChildCountVO {
 
-	private Long pid;
+    private Long pid;
 
-	private Long childCount;
+    private Long childCount;
 
 }

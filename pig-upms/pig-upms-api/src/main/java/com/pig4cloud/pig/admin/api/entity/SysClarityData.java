@@ -37,73 +37,73 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 public class SysClarityData extends Model<SysClarityData> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@TableId(type = IdType.ASSIGN_ID)
-	@Schema(description = "主键")
-	private Long id;
+    @TableId(type = IdType.ASSIGN_ID)
+    @Schema(description = "主键")
+    private Long id;
 
-	@Schema(description = "数据日期")
-	private LocalDate dataDate;
+    @Schema(description = "数据日期")
+    private LocalDate dataDate;
 
-	@Schema(description = "总会话数（Traffic.totalSessionCount）")
-	private Integer totalSessions;
+    @Schema(description = "总会话数（Traffic.totalSessionCount）")
+    private Integer totalSessions;
 
-	@Schema(description = "独立访客数 UV（Traffic.distinctUserCount）")
-	private Integer distinctUsers;
+    @Schema(description = "独立访客数 UV（Traffic.distinctUserCount）")
+    private Integer distinctUsers;
 
-	@Schema(description = "每会话页面数（Traffic.pagesPerSessionPercentage）")
-	private BigDecimal pagesPerSession;
+    @Schema(description = "每会话页面数（Traffic.pagesPerSessionPercentage）")
+    private BigDecimal pagesPerSession;
 
-	@Schema(description = "平均滚动深度 %（ScrollDepth.averageScrollDepth）")
-	private BigDecimal scrollDepth;
+    @Schema(description = "平均滚动深度 %（ScrollDepth.averageScrollDepth）")
+    private BigDecimal scrollDepth;
 
-	@Schema(description = "死点击率 %（DeadClickCount.sessionsWithMetricPercentage）")
-	private BigDecimal deadClickRate;
+    @Schema(description = "死点击率 %（DeadClickCount.sessionsWithMetricPercentage）")
+    private BigDecimal deadClickRate;
 
-	@Schema(description = "激怒点击率 %（RageClickCount.sessionsWithMetricPercentage）")
-	private BigDecimal rageClickRate;
+    @Schema(description = "激怒点击率 %（RageClickCount.sessionsWithMetricPercentage）")
+    private BigDecimal rageClickRate;
 
-	@Schema(description = "设备分布 JSON 文本，格式：[{name,value}]")
-	private String deviceData;
+    @Schema(description = "设备分布 JSON 文本，格式：[{name,value}]")
+    private String deviceData;
 
-	@Schema(description = "热门页面 Top10 JSON 文本，格式：[{name,value}]")
-	private String topUrls;
+    @Schema(description = "热门页面 Top10 JSON 文本，格式：[{name,value}]")
+    private String topUrls;
 
-	@Schema(description = "来源页面 Top5 JSON，格式：[{name,value}]")
-	private String referrerUrlData;
+    @Schema(description = "来源页面 Top5 JSON，格式：[{name,value}]")
+    private String referrerUrlData;
 
-	@Schema(description = "页面标题 Top5 JSON，格式：[{name,value}]")
-	private String pageTitleData;
+    @Schema(description = "页面标题 Top5 JSON，格式：[{name,value}]")
+    private String pageTitleData;
 
-	@Schema(description = "浏览器分布 JSON，格式：[{name,value}]")
-	private String browserData;
+    @Schema(description = "浏览器分布 JSON，格式：[{name,value}]")
+    private String browserData;
 
-	@Schema(description = "Clarity API numOfDays 参数：1=24h, 2=48h, 3=72h")
-	private Integer numOfDays;
+    @Schema(description = "Clarity API numOfDays 参数：1=24h, 2=48h, 3=72h")
+    private Integer numOfDays;
 
-	@Schema(description = "数据拉取状态：pending=占位中, success=成功, failed=失败")
-	private ClarityFetchStatus fetchStatus;
+    @Schema(description = "数据拉取状态：pending=占位中, success=成功, failed=失败")
+    private ClarityFetchStatus fetchStatus;
 
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "创建人")
-	private String createBy;
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "创建人")
+    private String createBy;
 
-	@TableField(fill = FieldFill.UPDATE)
-	@Schema(description = "修改人")
-	private String updateBy;
+    @TableField(fill = FieldFill.UPDATE)
+    @Schema(description = "修改人")
+    private String updateBy;
 
-	@TableLogic
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "删除标记，1:已删除，0:正常")
-	private String delFlag;
+    @TableLogic
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "删除标记，1:已删除，0:正常")
+    private String delFlag;
 
-	@TableField(fill = FieldFill.INSERT)
-	@Schema(description = "创建时间")
-	private LocalDateTime createTime;
+    @TableField(fill = FieldFill.INSERT)
+    @Schema(description = "创建时间")
+    private LocalDateTime createTime;
 
-	@TableField(fill = FieldFill.UPDATE)
-	@Schema(description = "更新时间")
-	private LocalDateTime updateTime;
+    @TableField(fill = FieldFill.UPDATE)
+    @Schema(description = "更新时间")
+    private LocalDateTime updateTime;
 
 }

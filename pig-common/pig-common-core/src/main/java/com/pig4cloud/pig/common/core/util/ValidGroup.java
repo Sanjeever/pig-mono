@@ -8,24 +8,24 @@ package com.pig4cloud.pig.common.core.util;
  */
 public class ValidGroup {
 
-	/**
-	 * 插入组
-	 *
-	 * @author lengleng
-	 * @date 2022/4/26
-	 */
-	public static interface Insert {
+    /**
+     * 插入组
+     *
+     * @author lengleng
+     * @date 2022/4/26
+     */
+    public static interface Insert {
 
-	}
+    }
 
-	/**
-	 * 编辑组
-	 *
-	 * @author lengleng
-	 * @date 2022/4/26
-	 */
-	public static interface Update {
+    /**
+     * 编辑组
+     *
+     * @author lengleng
+     * @date 2022/4/26
+     */
+    public static interface Update {
 
-	}
+    }
 
 }

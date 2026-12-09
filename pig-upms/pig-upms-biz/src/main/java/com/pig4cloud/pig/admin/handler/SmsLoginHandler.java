@@ -36,54 +36,54 @@ import org.springframework.stereotype.Component;
 @AllArgsConstructor
 public class SmsLoginHandler extends AbstractLoginHandler {
 
-	private final SysUserService sysUserService;
+    private final SysUserService sysUserService;
 
-	/**
-	 * 验证码登录传入为手机号 不用不处理
-	 * @param mobile
-	 * @return
-	 */
-	@Override
-	public String identify(String mobile) {
-		return mobile;
-	}
+    /**
+     * 验证码登录传入为手机号 不用不处理
+     * @param mobile
+     * @return
+     */
+    @Override
+    public String identify(String mobile) {
+        return mobile;
+    }
 
-	/**
-	 * 通过手机号获取用户信息
-	 * @param identify 手机号标识
-	 * @return 用户信息，未找到时返回null
-	 */
-	@Override
-	public UserInfo info(String identify) {
-		if (StrUtil.isBlank(identify)) {
-			log.warn("手机号为空，无法获取用户信息");
-			return null;
-		}
+    /**
+     * 通过手机号获取用户信息
+     * @param identify 手机号标识
+     * @return 用户信息，未找到时返回null
+     */
+    @Override
+    public UserInfo info(String identify) {
+        if (StrUtil.isBlank(identify)) {
+            log.warn("手机号为空，无法获取用户信息");
+            return null;
+        }
 
-		UserDTO userDTO = new UserDTO();
-		userDTO.setPhone(identify);
+        UserDTO userDTO = new UserDTO();
+        userDTO.setPhone(identify);
 
-		R<UserInfo> userInfoR = sysUserService.getUserInfo(userDTO);
+        R<UserInfo> userInfoR = sysUserService.getUserInfo(userDTO);
 
-		if (userInfoR.getData() == null) {
-			log.info("手机号 不存在用户:{}", identify);
-			return null;
-		}
+        if (userInfoR.getData() == null) {
+            log.info("手机号 不存在用户:{}", identify);
+            return null;
+        }
 
-		return userInfoR.getData();
-	}
+        return userInfoR.getData();
+    }
 
-	/**
-	 * 绑定逻辑
-	 * @param user 用户实体
-	 * @param identify 渠道返回唯一标识
-	 * @return
-	 */
-	@Override
-	public Boolean bind(SysUser user, String identify) {
-		user.setPhone(identify);
-		sysUserService.updateById(user);
-		return true;
-	}
+    /**
+     * 绑定逻辑
+     * @param user 用户实体
+     * @param identify 渠道返回唯一标识
+     * @return
+     */
+    @Override
+    public Boolean bind(SysUser user, String identify) {
+        user.setPhone(identify);
+        sysUserService.updateById(user);
+        return true;
+    }
 
 }

@@ -33,18 +33,18 @@ import java.util.List;
  */
 public interface SysScheduleService extends IService<SysScheduleEntity> {
 
-	/**
-	 * 根据分页信息和日程实体获取指定范围的日程列表
-	 * @param page 分页信息
-	 * @param sysSchedule 日程实体
-	 * @return 日程列表
-	 */
-	IPage<SysScheduleEntity> getScheduleByScope(Page page, SysScheduleEntity sysSchedule);
+    /**
+     * 根据分页信息和日程实体获取指定范围的日程列表
+     * @param page 分页信息
+     * @param sysSchedule 日程实体
+     * @return 日程列表
+     */
+    IPage<SysScheduleEntity> getScheduleByScope(Page page, SysScheduleEntity sysSchedule);
 
-	/**
-	 * 根据月份查询日程列表
-	 * @return 日程列表
-	 */
-	List<SysScheduleEntity> selectListByScope(LocalDate startDate, LocalDate endDate);
+    /**
+     * 根据月份查询日程列表
+     * @return 日程列表
+     */
+    List<SysScheduleEntity> selectListByScope(LocalDate startDate, LocalDate endDate);
 
 }

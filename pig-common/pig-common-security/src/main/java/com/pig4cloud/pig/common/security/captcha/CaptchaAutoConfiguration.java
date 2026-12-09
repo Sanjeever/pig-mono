@@ -18,10 +18,10 @@ import org.springframework.data.redis.core.RedisTemplate;
 @Configuration(proxyBeanMethods = false)
 public class CaptchaAutoConfiguration {
 
-	@Bean
-	@ConditionalOnMissingBean
-	CaptchaValidator captchaValidator(RedisTemplate<String, Object> redisTemplate) {
-		return new CaptchaValidator(redisTemplate);
-	}
+    @Bean
+    @ConditionalOnMissingBean
+    CaptchaValidator captchaValidator(RedisTemplate<String, Object> redisTemplate) {
+        return new CaptchaValidator(redisTemplate);
+    }
 
 }

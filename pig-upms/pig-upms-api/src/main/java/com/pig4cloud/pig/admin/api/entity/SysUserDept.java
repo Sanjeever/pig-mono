@@ -31,19 +31,19 @@ import java.io.Serial;
 @EqualsAndHashCode(callSuper = true)
 public class SysUserDept extends Model<SysUserDept> {
 
-	@Serial
-	private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * 用户ID
-	 */
-	@Schema(description = "用户ID")
-	private Long userId;
+    /**
+     * 用户ID
+     */
+    @Schema(description = "用户ID")
+    private Long userId;
 
-	/**
-	 * 部门ID
-	 */
-	@Schema(description = "部门ID")
-	private Long deptId;
+    /**
+     * 部门ID
+     */
+    @Schema(description = "部门ID")
+    private Long deptId;
 
 }

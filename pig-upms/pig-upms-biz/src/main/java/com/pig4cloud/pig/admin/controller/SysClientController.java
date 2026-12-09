@@ -58,115 +58,115 @@ import java.util.List;
 @SecurityRequirement(name = HttpHeaders.AUTHORIZATION)
 public class SysClientController {
 
-	private final SysOauthClientDetailsService clientDetailsService;
+    private final SysOauthClientDetailsService clientDetailsService;
 
-	/**
-	 * 通过ID查询
-	 * @param clientId clientId
-	 * @return SysOauthClientDetails
-	 */
-	@GetMapping("/{clientId}")
-	@HasPermission("sys_client_view")
-	public R getByClientId(@PathVariable String clientId) {
-		SysOauthClientDetails details = clientDetailsService
-			.getOne(Wrappers.<SysOauthClientDetails>lambdaQuery().eq(SysOauthClientDetails::getClientId, clientId));
-		String information = details.getAdditionalInformation();
-		String captchaFlag = JSONUtil.parseObj(information).getStr(CommonConstants.CAPTCHA_FLAG);
-		String encFlag = JSONUtil.parseObj(information).getStr(CommonConstants.ENC_FLAG);
-		String onlineQuantity = JSONUtil.parseObj(information).getStr(CommonConstants.ONLINE_QUANTITY);
-		SysOauthClientDetailsDTO dto = new SysOauthClientDetailsDTO();
-		BeanUtils.copyProperties(details, dto);
-		dto.setCaptchaFlag(captchaFlag);
-		dto.setEncFlag(encFlag);
-		dto.setOnlineQuantity(onlineQuantity);
-		return R.ok(dto);
-	}
+    /**
+     * 通过ID查询
+     * @param clientId clientId
+     * @return SysOauthClientDetails
+     */
+    @GetMapping("/{clientId}")
+    @HasPermission("sys_client_view")
+    public R getByClientId(@PathVariable String clientId) {
+        SysOauthClientDetails details = clientDetailsService
+            .getOne(Wrappers.<SysOauthClientDetails>lambdaQuery().eq(SysOauthClientDetails::getClientId, clientId));
+        String information = details.getAdditionalInformation();
+        String captchaFlag = JSONUtil.parseObj(information).getStr(CommonConstants.CAPTCHA_FLAG);
+        String encFlag = JSONUtil.parseObj(information).getStr(CommonConstants.ENC_FLAG);
+        String onlineQuantity = JSONUtil.parseObj(information).getStr(CommonConstants.ONLINE_QUANTITY);
+        SysOauthClientDetailsDTO dto = new SysOauthClientDetailsDTO();
+        BeanUtils.copyProperties(details, dto);
+        dto.setCaptchaFlag(captchaFlag);
+        dto.setEncFlag(encFlag);
+        dto.setOnlineQuantity(onlineQuantity);
+        return R.ok(dto);
+    }
 
-	/**
-	 * 简单分页查询
-	 * @param page 分页对象
-	 * @param sysOauthClientDetails 系统终端
-	 * @return
-	 */
-	@GetMapping("/page")
-	@HasPermission("sys_client_view")
-	public R getOauthClientDetailsPage(@ParameterObject Page page,
-			@ParameterObject SysOauthClientDetails sysOauthClientDetails) {
-		LambdaQueryWrapper<SysOauthClientDetails> wrapper = Wrappers.<SysOauthClientDetails>lambdaQuery()
-			.like(StrUtil.isNotBlank(sysOauthClientDetails.getClientId()), SysOauthClientDetails::getClientId,
-					sysOauthClientDetails.getClientId())
-			.like(StrUtil.isNotBlank(sysOauthClientDetails.getClientSecret()), SysOauthClientDetails::getClientSecret,
-					sysOauthClientDetails.getClientSecret());
-		return R.ok(clientDetailsService.page(page, wrapper));
-	}
+    /**
+     * 简单分页查询
+     * @param page 分页对象
+     * @param sysOauthClientDetails 系统终端
+     * @return
+     */
+    @GetMapping("/page")
+    @HasPermission("sys_client_view")
+    public R getOauthClientDetailsPage(@ParameterObject Page page,
+            @ParameterObject SysOauthClientDetails sysOauthClientDetails) {
+        LambdaQueryWrapper<SysOauthClientDetails> wrapper = Wrappers.<SysOauthClientDetails>lambdaQuery()
+            .like(StrUtil.isNotBlank(sysOauthClientDetails.getClientId()), SysOauthClientDetails::getClientId,
+                    sysOauthClientDetails.getClientId())
+            .like(StrUtil.isNotBlank(sysOauthClientDetails.getClientSecret()), SysOauthClientDetails::getClientSecret,
+                    sysOauthClientDetails.getClientSecret());
+        return R.ok(clientDetailsService.page(page, wrapper));
+    }
 
-	/**
-	 * 添加
-	 * @param clientDetailsDTO 实体
-	 * @return success/false
-	 */
-	@SysLog("添加终端")
-	@PostMapping
-	@HasPermission("sys_client_add")
-	public R add(@Valid @RequestBody SysOauthClientDetailsDTO clientDetailsDTO) {
-		return R.ok(clientDetailsService.saveClient(clientDetailsDTO));
-	}
+    /**
+     * 添加
+     * @param clientDetailsDTO 实体
+     * @return success/false
+     */
+    @SysLog("添加终端")
+    @PostMapping
+    @HasPermission("sys_client_add")
+    public R add(@Valid @RequestBody SysOauthClientDetailsDTO clientDetailsDTO) {
+        return R.ok(clientDetailsService.saveClient(clientDetailsDTO));
+    }
 
-	/**
-	 * 删除
-	 * @param ids ID 列表
-	 * @return success/false
-	 */
-	@SysLog("删除终端")
-	@DeleteMapping
-	@HasPermission("sys_client_del")
-	public R removeById(@RequestBody Long[] ids) {
-		return R.ok(clientDetailsService.removeClientByIds(ids));
-	}
+    /**
+     * 删除
+     * @param ids ID 列表
+     * @return success/false
+     */
+    @SysLog("删除终端")
+    @DeleteMapping
+    @HasPermission("sys_client_del")
+    public R removeById(@RequestBody Long[] ids) {
+        return R.ok(clientDetailsService.removeClientByIds(ids));
+    }
 
-	/**
-	 * 编辑
-	 * @param clientDetailsDTO 实体
-	 * @return success/false
-	 */
-	@SysLog("编辑终端")
-	@PutMapping
-	@HasPermission("sys_client_edit")
-	public R update(@Valid @RequestBody SysOauthClientDetailsDTO clientDetailsDTO) {
-		return R.ok(clientDetailsService.updateClientById(clientDetailsDTO));
-	}
+    /**
+     * 编辑
+     * @param clientDetailsDTO 实体
+     * @return success/false
+     */
+    @SysLog("编辑终端")
+    @PutMapping
+    @HasPermission("sys_client_edit")
+    public R update(@Valid @RequestBody SysOauthClientDetailsDTO clientDetailsDTO) {
+        return R.ok(clientDetailsService.updateClientById(clientDetailsDTO));
+    }
 
-	/**
-	 * 通过条件查询详情
-	 * @param clientDetails 查询条件
-	 * @return 基本信息
-	 */
-	@GetMapping("/details")
-	@HasPermission("sys_client_view")
-	public R getDetails(@ParameterObject SysOauthClientDetails clientDetails) {
-		return R.ok(clientDetailsService.getClientDetailsById(clientDetails.getClientId()));
-	}
+    /**
+     * 通过条件查询详情
+     * @param clientDetails 查询条件
+     * @return 基本信息
+     */
+    @GetMapping("/details")
+    @HasPermission("sys_client_view")
+    public R getDetails(@ParameterObject SysOauthClientDetails clientDetails) {
+        return R.ok(clientDetailsService.getClientDetailsById(clientDetails.getClientId()));
+    }
 
-	/**
-	 * 同步缓存字典
-	 * @return R
-	 */
-	@SysLog("同步终端")
-	@PutMapping("/sync")
-	public R sync() {
-		return clientDetailsService.syncClientCache();
-	}
+    /**
+     * 同步缓存字典
+     * @return R
+     */
+    @SysLog("同步终端")
+    @PutMapping("/sync")
+    public R sync() {
+        return clientDetailsService.syncClientCache();
+    }
 
-	/**
-	 * 导出所有客户端
-	 * @return excel
-	 */
-	@ResponseExcel
-	@SysLog("导出excel")
-	@GetMapping("/export")
-	@HasPermission("sys_client_view")
-	public List<SysOauthClientDetails> export(SysOauthClientDetails sysOauthClientDetails) {
-		return clientDetailsService.list(Wrappers.query(sysOauthClientDetails));
-	}
+    /**
+     * 导出所有客户端
+     * @return excel
+     */
+    @ResponseExcel
+    @SysLog("导出excel")
+    @GetMapping("/export")
+    @HasPermission("sys_client_view")
+    public List<SysOauthClientDetails> export(SysOauthClientDetails sysOauthClientDetails) {
+        return clientDetailsService.list(Wrappers.query(sysOauthClientDetails));
+    }
 
 }

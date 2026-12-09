@@ -15,41 +15,41 @@ import org.apache.fesod.sheet.metadata.property.ExcelContentProperty;
  */
 public enum StringArrayConverter implements Converter<String[]> {
 
-	/**
-	 * 实例
-	 */
-	INSTANCE,
+    /**
+     * 实例
+     */
+    INSTANCE,
 
-	/**
-	 * 未指定目标单元格类型时，FESOD 使用 null 作为导出转换器的类型键。
-	 */
-	WRITE_INSTANCE {
-		@Override
-		public CellDataTypeEnum supportExcelTypeKey() {
-			return null;
-		}
-	};
+    /**
+     * 未指定目标单元格类型时，FESOD 使用 null 作为导出转换器的类型键。
+     */
+    WRITE_INSTANCE {
+        @Override
+        public CellDataTypeEnum supportExcelTypeKey() {
+            return null;
+        }
+    };
 
-	@Override
-	public Class<?> supportJavaTypeKey() {
-		return String[].class;
-	}
+    @Override
+    public Class<?> supportJavaTypeKey() {
+        return String[].class;
+    }
 
-	@Override
-	public CellDataTypeEnum supportExcelTypeKey() {
-		return CellDataTypeEnum.STRING;
-	}
+    @Override
+    public CellDataTypeEnum supportExcelTypeKey() {
+        return CellDataTypeEnum.STRING;
+    }
 
-	@Override
-	public String[] convertToJavaData(ReadCellData<?> cellData, ExcelContentProperty contentProperty,
-			GlobalConfiguration globalConfiguration) {
-		return StrUtil.splitToArray(cellData.getStringValue(), StrUtil.COMMA);
-	}
+    @Override
+    public String[] convertToJavaData(ReadCellData<?> cellData, ExcelContentProperty contentProperty,
+            GlobalConfiguration globalConfiguration) {
+        return StrUtil.splitToArray(cellData.getStringValue(), StrUtil.COMMA);
+    }
 
-	@Override
-	public WriteCellData<String> convertToExcelData(String[] value, ExcelContentProperty contentProperty,
-			GlobalConfiguration globalConfiguration) {
-		return new WriteCellData<>(String.join(StrUtil.COMMA, value));
-	}
+    @Override
+    public WriteCellData<String> convertToExcelData(String[] value, ExcelContentProperty contentProperty,
+            GlobalConfiguration globalConfiguration) {
+        return new WriteCellData<>(String.join(StrUtil.COMMA, value));
+    }
 
 }

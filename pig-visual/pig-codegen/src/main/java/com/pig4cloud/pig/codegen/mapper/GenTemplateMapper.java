@@ -32,11 +32,11 @@ import java.util.List;
 @Mapper
 public interface GenTemplateMapper extends MPJBaseMapper<GenTemplateEntity> {
 
-	/**
-	 * 根据groupId查询 模板
-	 * @param groupId
-	 * @return
-	 */
-	List<GenTemplateEntity> listTemplateById(Long groupId);
+    /**
+     * 根据groupId查询 模板
+     * @param groupId
+     * @return
+     */
+    List<GenTemplateEntity> listTemplateById(Long groupId);
 
 }

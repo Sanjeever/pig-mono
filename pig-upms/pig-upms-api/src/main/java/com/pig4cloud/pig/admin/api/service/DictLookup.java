@@ -7,6 +7,6 @@ import java.util.List;
 
 public interface DictLookup {
 
-	R<List<SysDictItem>> getDictByType(String type);
+    R<List<SysDictItem>> getDictByType(String type);
 
 }

@@ -13,9 +13,9 @@ import java.util.Set;
  */
 public class OAuth2ResourceOwnerSmsAuthenticationToken extends OAuth2ResourceOwnerBaseAuthenticationToken {
 
-	public OAuth2ResourceOwnerSmsAuthenticationToken(AuthorizationGrantType authorizationGrantType,
-			Authentication clientPrincipal, Set<String> scopes, Map<String, Object> additionalParameters) {
-		super(authorizationGrantType, clientPrincipal, scopes, additionalParameters);
-	}
+    public OAuth2ResourceOwnerSmsAuthenticationToken(AuthorizationGrantType authorizationGrantType,
+            Authentication clientPrincipal, Set<String> scopes, Map<String, Object> additionalParameters) {
+        super(authorizationGrantType, clientPrincipal, scopes, additionalParameters);
+    }
 
 }

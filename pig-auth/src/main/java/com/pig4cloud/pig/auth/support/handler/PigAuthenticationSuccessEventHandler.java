@@ -61,103 +61,103 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class PigAuthenticationSuccessEventHandler implements AuthenticationSuccessHandler {
 
-	private static final HttpMessageConverter<OAuth2AccessTokenResponse> accessTokenHttpResponseConverter = new OAuth2AccessTokenResponseHttpMessageConverter();
+    private static final HttpMessageConverter<OAuth2AccessTokenResponse> accessTokenHttpResponseConverter = new OAuth2AccessTokenResponseHttpMessageConverter();
 
-	private final ApplicationEventPublisher publisher;
+    private final ApplicationEventPublisher publisher;
 
-	/**
-	 * Called when a user has been successfully authenticated.
-	 * @param request the request which caused the successful authentication
-	 * @param response the response
-	 * @param authentication the <tt>Authentication</tt> object which was created during
-	 * the authentication process.
-	 */
-	@SneakyThrows
-	@Override
-	public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
-			Authentication authentication) {
+    /**
+     * Called when a user has been successfully authenticated.
+     * @param request the request which caused the successful authentication
+     * @param response the response
+     * @param authentication the <tt>Authentication</tt> object which was created during
+     * the authentication process.
+     */
+    @SneakyThrows
+    @Override
+    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
+            Authentication authentication) {
 
-		// 写入登录成功的日志
-		OAuth2AccessTokenAuthenticationToken accessTokenAuthentication = (OAuth2AccessTokenAuthenticationToken) authentication;
-		Map<String, Object> map = accessTokenAuthentication.getAdditionalParameters();
-		if (MapUtil.isNotEmpty(map)) {
-			sendSuccessEventLog(request, accessTokenAuthentication, map);
-		}
+        // 写入登录成功的日志
+        OAuth2AccessTokenAuthenticationToken accessTokenAuthentication = (OAuth2AccessTokenAuthenticationToken) authentication;
+        Map<String, Object> map = accessTokenAuthentication.getAdditionalParameters();
+        if (MapUtil.isNotEmpty(map)) {
+            sendSuccessEventLog(request, accessTokenAuthentication, map);
+        }
 
-		// 清除账号历史锁定次数
-		clearLoginFailureTimes(map);
+        // 清除账号历史锁定次数
+        clearLoginFailureTimes(map);
 
-		// 输出token
-		sendAccessTokenResponse(response, authentication);
-	}
+        // 输出token
+        sendAccessTokenResponse(response, authentication);
+    }
 
-	/**
-	 * 记录登录成功事件
-	 * @param request HttpServletRequest
-	 * @param accessTokenAuthentication Authentication
-	 * @param map 请求参数
-	 */
-	private void sendSuccessEventLog(HttpServletRequest request,
-			OAuth2AccessTokenAuthenticationToken accessTokenAuthentication, Map<String, Object> map) {
-		// 发送异步日志事件
+    /**
+     * 记录登录成功事件
+     * @param request HttpServletRequest
+     * @param accessTokenAuthentication Authentication
+     * @param map 请求参数
+     */
+    private void sendSuccessEventLog(HttpServletRequest request,
+            OAuth2AccessTokenAuthenticationToken accessTokenAuthentication, Map<String, Object> map) {
+        // 发送异步日志事件
 
-		SecurityContext context = SecurityContextHolder.createEmptyContext();
-		context.setAuthentication(accessTokenAuthentication);
-		SecurityContextHolder.setContext(context);
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(accessTokenAuthentication);
+        SecurityContextHolder.setContext(context);
 
-		SysLogDTO logVo = SysLogUtils.getSysLog();
-		logVo.setTitle("登录成功");
-		logVo.setLogType(LogTypeEnum.NORMAL.getType());
-		String startTimeStr = request.getHeader(CommonConstants.REQUEST_START_TIME);
-		if (StrUtil.isNotBlank(startTimeStr)) {
-			Long startTime = Long.parseLong(startTimeStr);
-			Long endTime = System.currentTimeMillis();
-			logVo.setTime(endTime - startTime);
-		}
+        SysLogDTO logVo = SysLogUtils.getSysLog();
+        logVo.setTitle("登录成功");
+        logVo.setLogType(LogTypeEnum.NORMAL.getType());
+        String startTimeStr = request.getHeader(CommonConstants.REQUEST_START_TIME);
+        if (StrUtil.isNotBlank(startTimeStr)) {
+            Long startTime = Long.parseLong(startTimeStr);
+            Long endTime = System.currentTimeMillis();
+            logVo.setTime(endTime - startTime);
+        }
 
-		logVo.setServiceId(accessTokenAuthentication.getRegisteredClient().getClientId());
-		logVo.setCreateBy(MapUtil.getStr(map, SecurityConstants.DETAILS_USERNAME));
+        logVo.setServiceId(accessTokenAuthentication.getRegisteredClient().getClientId());
+        logVo.setCreateBy(MapUtil.getStr(map, SecurityConstants.DETAILS_USERNAME));
 
-		publisher.publishEvent(new SysLogEvent(logVo));
-	}
+        publisher.publishEvent(new SysLogEvent(logVo));
+    }
 
-	/**
-	 * 清空登录失败的记录
-	 * @param map
-	 */
-	private void clearLoginFailureTimes(Map<String, Object> map) {
-		String key = String.format("%s%s:%s", CacheConstants.GLOBALLY, CacheConstants.LOGIN_ERROR_TIMES,
-				MapUtil.getStr(map, SecurityConstants.DETAILS_USERNAME));
-		RedisUtils.delete(key);
-	}
+    /**
+     * 清空登录失败的记录
+     * @param map
+     */
+    private void clearLoginFailureTimes(Map<String, Object> map) {
+        String key = String.format("%s%s:%s", CacheConstants.GLOBALLY, CacheConstants.LOGIN_ERROR_TIMES,
+                MapUtil.getStr(map, SecurityConstants.DETAILS_USERNAME));
+        RedisUtils.delete(key);
+    }
 
-	private void sendAccessTokenResponse(HttpServletResponse response, Authentication authentication)
-			throws IOException {
+    private void sendAccessTokenResponse(HttpServletResponse response, Authentication authentication)
+            throws IOException {
 
-		OAuth2AccessTokenAuthenticationToken accessTokenAuthentication = (OAuth2AccessTokenAuthenticationToken) authentication;
+        OAuth2AccessTokenAuthenticationToken accessTokenAuthentication = (OAuth2AccessTokenAuthenticationToken) authentication;
 
-		OAuth2AccessToken accessToken = accessTokenAuthentication.getAccessToken();
-		OAuth2RefreshToken refreshToken = accessTokenAuthentication.getRefreshToken();
-		Map<String, Object> additionalParameters = accessTokenAuthentication.getAdditionalParameters();
+        OAuth2AccessToken accessToken = accessTokenAuthentication.getAccessToken();
+        OAuth2RefreshToken refreshToken = accessTokenAuthentication.getRefreshToken();
+        Map<String, Object> additionalParameters = accessTokenAuthentication.getAdditionalParameters();
 
-		OAuth2AccessTokenResponse.Builder builder = OAuth2AccessTokenResponse.withToken(accessToken.getTokenValue())
-			.tokenType(accessToken.getTokenType())
-			.scopes(accessToken.getScopes());
-		if (accessToken.getIssuedAt() != null && accessToken.getExpiresAt() != null) {
-			builder.expiresIn(ChronoUnit.SECONDS.between(accessToken.getIssuedAt(), accessToken.getExpiresAt()));
-		}
-		if (refreshToken != null) {
-			builder.refreshToken(refreshToken.getTokenValue());
-		}
-		if (!CollectionUtils.isEmpty(additionalParameters)) {
-			builder.additionalParameters(additionalParameters);
-		}
-		OAuth2AccessTokenResponse accessTokenResponse = builder.build();
-		ServletServerHttpResponse httpResponse = new ServletServerHttpResponse(response);
+        OAuth2AccessTokenResponse.Builder builder = OAuth2AccessTokenResponse.withToken(accessToken.getTokenValue())
+            .tokenType(accessToken.getTokenType())
+            .scopes(accessToken.getScopes());
+        if (accessToken.getIssuedAt() != null && accessToken.getExpiresAt() != null) {
+            builder.expiresIn(ChronoUnit.SECONDS.between(accessToken.getIssuedAt(), accessToken.getExpiresAt()));
+        }
+        if (refreshToken != null) {
+            builder.refreshToken(refreshToken.getTokenValue());
+        }
+        if (!CollectionUtils.isEmpty(additionalParameters)) {
+            builder.additionalParameters(additionalParameters);
+        }
+        OAuth2AccessTokenResponse accessTokenResponse = builder.build();
+        ServletServerHttpResponse httpResponse = new ServletServerHttpResponse(response);
 
-		// 无状态 注意删除 context 上下文的信息
-		SecurityContextHolder.clearContext();
-		this.accessTokenHttpResponseConverter.write(accessTokenResponse, null, httpResponse);
-	}
+        // 无状态 注意删除 context 上下文的信息
+        SecurityContextHolder.clearContext();
+        this.accessTokenHttpResponseConverter.write(accessTokenResponse, null, httpResponse);
+    }
 
 }

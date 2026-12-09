@@ -13,20 +13,20 @@ import org.springframework.core.env.ConfigurableEnvironment;
  */
 public class ApplicationLoggerInitializer implements EnvironmentPostProcessor, Ordered {
 
-	@Override
-	public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
-		String appName = environment.getProperty("spring.application.name");
-		String logBase = environment.getProperty("LOGGING_PATH", "logs");
+    @Override
+    public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
+        String appName = environment.getProperty("spring.application.name");
+        String logBase = environment.getProperty("LOGGING_PATH", "logs");
 
-		System.setProperty("logging.file.name", String.format("%s/%s/debug.log", logBase, appName));
-		// 避免各种依赖的地方组件造成 BeanPostProcessorChecker 警告
-		System.setProperty("logging.level.org.springframework.context.support.PostProcessorRegistrationDelegate",
-				"ERROR");
-	}
+        System.setProperty("logging.file.name", String.format("%s/%s/debug.log", logBase, appName));
+        // 避免各种依赖的地方组件造成 BeanPostProcessorChecker 警告
+        System.setProperty("logging.level.org.springframework.context.support.PostProcessorRegistrationDelegate",
+                "ERROR");
+    }
 
-	@Override
-	public int getOrder() {
-		return Ordered.LOWEST_PRECEDENCE;
-	}
+    @Override
+    public int getOrder() {
+        return Ordered.LOWEST_PRECEDENCE;
+    }
 
 }

@@ -12,11 +12,11 @@ import java.util.List;
 @Mapper
 public interface SysAreaMapper extends MPJBaseMapper<SysAreaEntity> {
 
-	/**
-	 * 按父级行政编码统计直属子级数量
-	 * @param parentCodes 父级行政编码
-	 * @return 子级数量
-	 */
-	List<SysAreaChildCountVO> selectChildCounts(@Param("parentCodes") Collection<Long> parentCodes);
+    /**
+     * 按父级行政编码统计直属子级数量
+     * @param parentCodes 父级行政编码
+     * @return 子级数量
+     */
+    List<SysAreaChildCountVO> selectChildCounts(@Param("parentCodes") Collection<Long> parentCodes);
 
 }

@@ -11,18 +11,18 @@ import lombok.Data;
 @Data
 public class TokenVO {
 
-	private String id;
+    private String id;
 
-	private Long userId;
+    private Long userId;
 
-	private String clientId;
+    private String clientId;
 
-	private String username;
+    private String username;
 
-	private String accessToken;
+    private String accessToken;
 
-	private String issuedAt;
+    private String issuedAt;
 
-	private String expiresAt;
+    private String expiresAt;
 
 }

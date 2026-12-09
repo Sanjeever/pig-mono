@@ -25,8 +25,8 @@ import java.util.Map;
 
 public interface TokenService {
 
-	R<Page<TokenVO>> getTokenPage(Map<String, Object> params);
+    R<Page<TokenVO>> getTokenPage(Map<String, Object> params);
 
-	R<Boolean> removeToken(String token);
+    R<Boolean> removeToken(String token);
 
 }

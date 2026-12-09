@@ -29,10 +29,10 @@ import com.pig4cloud.pig.codegen.util.vo.GenCreateTableVO;
  */
 public interface GenCreateTableService extends IService<GenCreateTable> {
 
-	/**
-	 * 自动创建表
-	 * @param createTableVO 表信息
-	 */
-	Boolean createTable(GenCreateTableVO createTableVO);
+    /**
+     * 自动创建表
+     * @param createTableVO 表信息
+     */
+    Boolean createTable(GenCreateTableVO createTableVO);
 
 }

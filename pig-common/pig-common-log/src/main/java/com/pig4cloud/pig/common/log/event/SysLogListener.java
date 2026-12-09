@@ -54,62 +54,62 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class SysLogListener implements InitializingBean {
 
-	/**
-	 * 忽略序列化的对象类型
-	 */
-	private static final Class<?>[] IGNORE_CLASSES = { ServletRequest.class, ServletResponse.class, BindingResult.class,
-			MultipartFile.class, Part.class, InputStream.class, OutputStream.class, Reader.class, Writer.class,
-			Resource.class, File.class, Path.class };
+    /**
+     * 忽略序列化的对象类型
+     */
+    private static final Class<?>[] IGNORE_CLASSES = { ServletRequest.class, ServletResponse.class, BindingResult.class,
+            MultipartFile.class, Part.class, InputStream.class, OutputStream.class, Reader.class, Writer.class,
+            Resource.class, File.class, Path.class };
 
-	private final AuditLogWriter auditLogWriter;
+    private final AuditLogWriter auditLogWriter;
 
-	private final PigLogProperties logProperties;
+    private final PigLogProperties logProperties;
 
-	@SneakyThrows
-	@Async
-	@Order
-	@EventListener(SysLogEvent.class)
-	public void saveSysLog(SysLogEvent event) {
-		SysLogDTO source = (SysLogDTO) event.getSource();
+    @SneakyThrows
+    @Async
+    @Order
+    @EventListener(SysLogEvent.class)
+    public void saveSysLog(SysLogEvent event) {
+        SysLogDTO source = (SysLogDTO) event.getSource();
 
-		// json 格式刷参数放在异步中处理，提升性能
-		if (Objects.nonNull(source.getBody()) && logProperties.isRequestEnabled()) {
-			Object[] args = (Object[]) source.getBody();
-			List<Object> list = CollUtil.toList(args);
-			// 删除部分无法序列化的参数
-			list.removeIf(this::isIgnoredParameter);
+        // json 格式刷参数放在异步中处理，提升性能
+        if (Objects.nonNull(source.getBody()) && logProperties.isRequestEnabled()) {
+            Object[] args = (Object[]) source.getBody();
+            List<Object> list = CollUtil.toList(args);
+            // 删除部分无法序列化的参数
+            list.removeIf(this::isIgnoredParameter);
 
-			try {
-				// 序列化参数
-				String params = JacksonSensitiveFieldUtil.getObjectMapper().writeValueAsString(list);
-				source.setParams(StrUtil.subPre(params, logProperties.getMaxLength()));
-			}
-			catch (Exception e) {
-				log.error("请求参数序列化异常:{}", e.getMessage());
-			}
-		}
+            try {
+                // 序列化参数
+                String params = JacksonSensitiveFieldUtil.getObjectMapper().writeValueAsString(list);
+                source.setParams(StrUtil.subPre(params, logProperties.getMaxLength()));
+            }
+            catch (Exception e) {
+                log.error("请求参数序列化异常:{}", e.getMessage());
+            }
+        }
 
-		source.setBody(null);
-		auditLogWriter.saveLog(source);
-	}
+        source.setBody(null);
+        auditLogWriter.saveLog(source);
+    }
 
-	/**
-	 * 判断请求参数是否属于不可异步序列化的类型
-	 * <p>
-	 * 请求结束后 Tomcat 会清理 multipart 临时文件，流、文件类参数在异步线程中序列化会触发 NoSuchFileException，需要在序列化前剔除。
-	 * @param obj 请求参数，可能为 null（null 可正常序列化，予以保留）
-	 * @return true 表示需要从序列化列表中剔除
-	 */
-	private boolean isIgnoredParameter(Object obj) {
-		return Objects.nonNull(obj)
-				&& Arrays.stream(IGNORE_CLASSES).anyMatch(clazz -> clazz.isAssignableFrom(obj.getClass()));
-	}
+    /**
+     * 判断请求参数是否属于不可异步序列化的类型
+     * <p>
+     * 请求结束后 Tomcat 会清理 multipart 临时文件，流、文件类参数在异步线程中序列化会触发 NoSuchFileException，需要在序列化前剔除。
+     * @param obj 请求参数，可能为 null（null 可正常序列化，予以保留）
+     * @return true 表示需要从序列化列表中剔除
+     */
+    private boolean isIgnoredParameter(Object obj) {
+        return Objects.nonNull(obj)
+                && Arrays.stream(IGNORE_CLASSES).anyMatch(clazz -> clazz.isAssignableFrom(obj.getClass()));
+    }
 
-	@Override
-	public void afterPropertiesSet() {
-		String[] ignorableFieldNames = logProperties.getExcludeFields().toArray(new String[0]);
-		JacksonSensitiveFieldUtil.configureSensitiveFields(ignorableFieldNames);
-		JacksonSensitiveFieldUtil.registerCustomModule(new PigJavaTimeModule());
-	}
+    @Override
+    public void afterPropertiesSet() {
+        String[] ignorableFieldNames = logProperties.getExcludeFields().toArray(new String[0]);
+        JacksonSensitiveFieldUtil.configureSensitiveFields(ignorableFieldNames);
+        JacksonSensitiveFieldUtil.registerCustomModule(new PigJavaTimeModule());
+    }
 
 }

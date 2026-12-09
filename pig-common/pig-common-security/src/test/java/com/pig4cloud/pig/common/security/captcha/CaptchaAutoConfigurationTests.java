@@ -10,11 +10,11 @@ import static org.mockito.Mockito.mock;
 
 class CaptchaAutoConfigurationTests {
 
-	@Test
-	void registersCaptchaValidatorWithRedisTemplate() {
-		new ApplicationContextRunner().withConfiguration(AutoConfigurations.of(CaptchaAutoConfiguration.class))
-			.withBean(RedisTemplate.class, () -> mock(RedisTemplate.class))
-			.run(context -> assertThat(context).hasSingleBean(CaptchaValidator.class));
-	}
+    @Test
+    void registersCaptchaValidatorWithRedisTemplate() {
+        new ApplicationContextRunner().withConfiguration(AutoConfigurations.of(CaptchaAutoConfiguration.class))
+            .withBean(RedisTemplate.class, () -> mock(RedisTemplate.class))
+            .run(context -> assertThat(context).hasSingleBean(CaptchaValidator.class));
+    }
 
 }

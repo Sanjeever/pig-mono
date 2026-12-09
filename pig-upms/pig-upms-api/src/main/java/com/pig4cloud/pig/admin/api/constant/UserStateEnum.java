@@ -10,23 +10,23 @@ import lombok.Getter;
  */
 public enum UserStateEnum {
 
-	/**
-	 * 正常
-	 */
-	NORMAL("0", "正常"),
-	/**
-	 * 锁定
-	 */
-	LOCK("9", "锁定");
+    /**
+     * 正常
+     */
+    NORMAL("0", "正常"),
+    /**
+     * 锁定
+     */
+    LOCK("9", "锁定");
 
-	@Getter
-	private final String code;
+    @Getter
+    private final String code;
 
-	private final String desc;
+    private final String desc;
 
-	UserStateEnum(String code, String desc) {
-		this.code = code;
-		this.desc = desc;
-	}
+    UserStateEnum(String code, String desc) {
+        this.code = code;
+        this.desc = desc;
+    }
 
 }
