@@ -108,6 +108,10 @@ public interface SecurityConstants {
      */
     String GRANT_MOBILE = "mobile";
 
+    String MOBILE_H5_CLIENT = "pig-mobile-h5";
+
+    String MOBILE_WEIXIN_CLIENT = "pig-mobile-weixin";
+
     /**
      * QQ获取token
      */

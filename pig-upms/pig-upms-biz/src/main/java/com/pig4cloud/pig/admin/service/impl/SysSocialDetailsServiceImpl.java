@@ -25,6 +25,7 @@ import com.pig4cloud.pig.admin.api.entity.SysSocialDetails;
 import com.pig4cloud.pig.admin.api.entity.SysUser;
 import com.pig4cloud.pig.admin.api.vo.SysSocialDetailsVO;
 import com.pig4cloud.pig.admin.handler.LoginHandler;
+import com.pig4cloud.pig.admin.handler.MiniAppLoginHandler;
 import com.pig4cloud.pig.admin.mapper.SysSocialDetailsMapper;
 import com.pig4cloud.pig.admin.mapper.SysUserMapper;
 import com.pig4cloud.pig.admin.service.SysSocialDetailsService;
@@ -50,6 +51,8 @@ public class SysSocialDetailsServiceImpl extends ServiceImpl<SysSocialDetailsMap
         implements SysSocialDetailsService {
 
     private final Map<String, LoginHandler> loginHandlerMap;
+
+    private final MiniAppLoginHandler miniAppLoginHandler;
 
     private final CacheManager cacheManager;
 
@@ -85,6 +88,11 @@ public class SysSocialDetailsServiceImpl extends ServiceImpl<SysSocialDetailsMap
         String type = inStrs[0];
         String loginStr = inStr.substring(type.length() + 1);
         return loginHandlerMap.get(type).handle(loginStr);
+    }
+
+    @Override
+    public UserInfo getExistingMiniAppUser(String code) {
+        return miniAppLoginHandler.getExistingUser(code);
     }
 
     /**

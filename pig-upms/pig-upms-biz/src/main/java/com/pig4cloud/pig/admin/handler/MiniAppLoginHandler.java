@@ -96,13 +96,12 @@ public class MiniAppLoginHandler extends AbstractLoginHandler {
         String accessToken = getMiniAppAccessToken(socialDetails);
         String result = postJson(String.format(SecurityConstants.MINI_APP_PHONE_NUMBER_URL, accessToken),
                 JSONUtil.createObj().set("code", code).toString());
-        log.debug("微信小程序手机号响应报文:{}", result);
         JSONObject resultJsonObj = JSONUtil.parseObj(result);
 
         checkWechatResponse(resultJsonObj, result);
         JSONObject phoneInfo = resultJsonObj.getJSONObject("phone_info");
         if (phoneInfo == null) {
-            log.error("微信小程序手机号响应缺少 phone_info:{}", result);
+            log.error("微信小程序手机号响应缺少 phone_info");
             throw miniAppLoginFailed();
         }
         String purePhoneNumber = phoneInfo.getStr("purePhoneNumber");
@@ -111,7 +110,7 @@ public class MiniAppLoginHandler extends AbstractLoginHandler {
         }
         String phoneNumber = phoneInfo.getStr("phoneNumber");
         if (StrUtil.isBlank(phoneNumber)) {
-            log.error("微信小程序手机号响应缺少手机号:{}", result);
+            log.error("微信小程序手机号响应缺少手机号");
             throw miniAppLoginFailed();
         }
         return phoneNumber;
@@ -131,13 +130,9 @@ public class MiniAppLoginHandler extends AbstractLoginHandler {
             return null;
         }
 
-        UserDTO userDTO = new UserDTO();
-        userDTO.setPhone(phone);
-
-        R<UserInfo> userInfoR = sysUserService.getUserInfo(userDTO);
-
-        if (userInfoR.getData() != null) {
-            return userInfoR.getData();
+        UserInfo existing = findByPhone(phone);
+        if (existing != null) {
+            return existing;
         }
 
         // 用户不存在：注册功能开启时自动注册，开关判断与 SysRegisterController 保持一致
@@ -159,6 +154,16 @@ public class MiniAppLoginHandler extends AbstractLoginHandler {
         }
 
         log.info("小程序自动注册用户成功:{}", phone);
+        return findByPhone(phone);
+    }
+
+    public UserInfo getExistingUser(String code) {
+        return findByPhone(identify(code));
+    }
+
+    private UserInfo findByPhone(String phone) {
+        UserDTO userDTO = new UserDTO();
+        userDTO.setPhone(phone);
         return sysUserService.getUserInfo(userDTO).getData();
     }
 

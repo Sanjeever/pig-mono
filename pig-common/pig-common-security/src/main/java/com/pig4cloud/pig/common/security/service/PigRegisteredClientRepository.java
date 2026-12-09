@@ -10,6 +10,7 @@ import com.pig4cloud.pig.common.core.constant.SecurityConstants;
 import com.pig4cloud.pig.common.core.util.MsgUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
@@ -53,6 +54,8 @@ public class PigRegisteredClientRepository implements RegisteredClientRepository
 
     private final CacheManager cacheManager;
 
+    private final ObjectProvider<RegisteredClient> configuredClients;
+
     /**
      * Saves the registered client.
      *
@@ -91,6 +94,13 @@ public class PigRegisteredClientRepository implements RegisteredClientRepository
     @Override
     @SneakyThrows
     public RegisteredClient findByClientId(String clientId) {
+        RegisteredClient configured = configuredClients.stream()
+            .filter(client -> client.getClientId().equals(clientId))
+            .findFirst()
+            .orElse(null);
+        if (configured != null) {
+            return configured;
+        }
 
         Cache cache = cacheManager.getCache(CacheConstants.CLIENT_DETAILS_KEY);
         SysOauthClientDetails clientDetails = null;

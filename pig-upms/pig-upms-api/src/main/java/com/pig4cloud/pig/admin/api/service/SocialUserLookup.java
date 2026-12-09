@@ -6,4 +6,6 @@ public interface SocialUserLookup {
 
     UserInfo getUserInfo(String login);
 
+    UserInfo getExistingMiniAppUser(String code);
+
 }

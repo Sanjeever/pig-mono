@@ -57,7 +57,8 @@ public class PigResourceServerConfiguration {
 
     @Bean
     @Order(Ordered.HIGHEST_PRECEDENCE + 1)
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, PigBearerTokenExtractor tokenExtractor)
+            throws Exception {
         PathPatternRequestMatcher[] permitMatchers = permitAllUrl.getIgnoreUrls()
             .stream()
             .map(url -> PathPatternRequestMatcher.withDefaults().matcher(url))
@@ -70,6 +71,7 @@ public class PigResourceServerConfiguration {
             .authenticated())
             .oauth2ResourceServer(
                     oauth2 -> oauth2.opaqueToken(token -> token.introspector(customOpaqueTokenIntrospector))
+                        .bearerTokenResolver(tokenExtractor)
                         .authenticationEntryPoint(resourceAuthExceptionEntryPoint))
             .headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable))
             .csrf(AbstractHttpConfigurer::disable);

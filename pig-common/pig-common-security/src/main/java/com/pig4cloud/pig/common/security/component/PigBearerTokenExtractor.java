@@ -44,8 +44,11 @@ public class PigBearerTokenExtractor implements BearerTokenResolver {
 
     private final PermitAllUrlProperties urlProperties;
 
-    public PigBearerTokenExtractor(PermitAllUrlProperties urlProperties) {
+    private final BearerTokenResolver browserSessionResolver;
+
+    public PigBearerTokenExtractor(PermitAllUrlProperties urlProperties, BearerTokenResolver browserSessionResolver) {
         this.urlProperties = urlProperties;
+        this.browserSessionResolver = browserSessionResolver;
     }
 
     /**
@@ -74,7 +77,8 @@ public class PigBearerTokenExtractor implements BearerTokenResolver {
             return authorizationHeaderToken;
         }
 
-        return resolveFromRequestParameters(request);
+        String parameterToken = resolveFromRequestParameters(request);
+        return parameterToken != null ? parameterToken : browserSessionResolver.resolve(request);
     }
 
     /**

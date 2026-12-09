@@ -20,12 +20,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pig4cloud.pig.common.core.context.UserContextHolder;
 import com.pig4cloud.pig.common.security.context.PigSecurityUserContextHolder;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
 import org.springframework.security.oauth2.server.resource.introspection.OpaqueTokenIntrospector;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 
 /**
  * @author lengleng
@@ -50,8 +53,10 @@ public class PigResourceServerAutoConfiguration {
      * @return BearerTokenExtractor
      */
     @Bean
-    public PigBearerTokenExtractor pigBearerTokenExtractor(PermitAllUrlProperties urlProperties) {
-        return new PigBearerTokenExtractor(urlProperties);
+    public PigBearerTokenExtractor pigBearerTokenExtractor(PermitAllUrlProperties urlProperties,
+            @Qualifier("pigH5SessionTokenResolver") ObjectProvider<BearerTokenResolver> browserSessionResolver) {
+        return new PigBearerTokenExtractor(urlProperties,
+                request -> browserSessionResolver.getIfAvailable(() -> ignored -> null).resolve(request));
     }
 
     /**
