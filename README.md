@@ -25,7 +25,9 @@ java -jar pig-boot/target/pig-boot.jar --spring.flyway.enabled=true
 
 ## 文档导航
 
-完整阅读路线与上游参考资料见[文档总览](docs/README.md)。
+在线阅读请访问 [VitePress 文档站](https://sanjeever.github.io/pig-mono/)。仓库内也可查看[文档总览](docs/README.md)。
+
+本地预览时，在 `docs/` 下运行 `pnpm install --frozen-lockfile` 和 `pnpm dev`。
 
 ### 入门
 
