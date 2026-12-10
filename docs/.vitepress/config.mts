@@ -4,13 +4,15 @@ import { defineConfig } from 'vitepress';
 import { withMermaid } from 'vitepress-plugin-mermaid';
 
 const repository = 'https://github.com/Sanjeever/pig-mono';
+const base = '/pig-mono/';
 
 export default withMermaid(
   defineConfig({
-    base: '/pig-mono/',
+    base,
     lang: 'zh-CN',
     title: 'PIG 模块化单体',
     description: 'PIG 模块化单体的入门、二次开发和部署文档',
+    head: [['link', { rel: 'icon', href: `${base}favicon.ico` }]],
     srcExclude: ['plans/**'],
     rewrites: { 'README.md': 'index.md' },
     mermaid: { securityLevel: 'strict' },
