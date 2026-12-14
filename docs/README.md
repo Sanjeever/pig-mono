@@ -43,7 +43,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | 单体后端 | [pig-boot](../pig-boot/) | Java 17、Spring Boot 4.2、MyBatis-Plus 3.5、Flyway | `9999`，前缀 `/admin` |
 | 管理端 | [pig-ui](../pig-ui/) | Vue 3、TypeScript、Element Plus、Vite | 开发 `8888`，内嵌 `/admin/` |
-| 移动端 | [pig-uniapp](../pig-uniapp/) | uni-app、Vue 3、Wot UI、UnoCSS | H5 `9000`，路径 `/mobile/` |
+| 移动端 | [pig-uniapp](../pig-uniapp/) | uni-app、Vue 3、uView Pro、UnoCSS | H5 `9000`，路径 `/mobile/` |
 
 ## 上游参考资料
 

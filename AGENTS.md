@@ -40,7 +40,13 @@ Java 源码每级缩进使用四个空格。`mvn spring-javaformat:apply` 会格
 
 开发站点默认端口为 `8888`，可通过 `VITE_PORT` 修改。使用 `.env.development.local` 覆盖本地配置。代理地址由 `VITE_BACKEND_URL` 指定，灰度请求头由 `VITE_GRAY_VERSION` 配置。
 
-`pig-uniapp` 的通用控件优先使用 Wot UI（`@wot-ui/ui`），通过 `pages.config.ts` 的 `easycom` 引入。布局使用 uni-app 基础组件和 UnoCSS。浏览器原生导航和键盘操作需要保留原生语义。提交前运行 `pnpm lint`、`pnpm fmt:check`、`pnpm type-check`，组件改动用 `pnpm build:h5` 和 `pnpm build:mp` 验证两端。
+## 移动端开发约定
+
+- 开发 `pig-uniapp` 页面前，使用项目级 [uview-pro 技能](.agents/skills/uview-pro/SKILL.md)，先查对应组件的 API 卡片。与安装版本有差异时，以项目实装源码为准。
+- 优先复用 uView Pro 的组件、[工具函数](https://uviewpro.cn/zh/tools/intro.html)和组合式函数，避免重复实现或引入同类依赖。`u-*` 组件通过 `pages.config.ts` 的 `easycom` 自动引入，工具函数优先使用 `import { $u } from 'uview-pro'`。
+- 布局使用 uni-app 基础组件和 UnoCSS，颜色使用 uView Pro 主题变量。H5 保留原生链接和按钮的键盘操作语义。
+- 接口请求统一通过 `src/api/request.ts` 发起，保留 H5 与微信小程序各自的鉴权和令牌处理逻辑。
+- 在 `pig-uniapp` 运行 `pnpm lint`（含官方组件用法校验）、`pnpm fmt:check` 和 `pnpm type-check`。组件改动还需运行 `pnpm build:h5` 和 `pnpm build:mp`。
 
 ## 改动和提交
 

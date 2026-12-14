@@ -93,9 +93,10 @@ items.stream().map(item -> item.getAssetName()).toList();
 
 ## 移动端（`pig-uniapp`）约定
 
-- 通用控件优先使用 Wot UI（`@wot-ui/ui`），通过 [pages.config.ts](../../pig-uniapp/pages.config.ts) 的 `easycom` 自动引入。
-- 布局使用 uni-app 基础组件与 UnoCSS；H5 端保留原生导航与键盘操作语义。
-- 接口请求统一通过 [request.ts](../../pig-uniapp/src/api/request.ts) 发起。
+- 优先复用 [uView Pro](https://uviewpro.cn/) 的组件、[工具函数](https://uviewpro.cn/zh/tools/intro.html)和组合式函数。通过 [pages.config.ts](../../pig-uniapp/pages.config.ts) 的 `easycom` 自动引入 `u-*` 组件，工具函数优先使用 `import { $u } from 'uview-pro'`。
+- 布局使用 uni-app 基础组件与 UnoCSS，颜色使用 uView Pro 主题变量。H5 保留原生导航与键盘操作语义。
+- 接口请求统一通过 [request.ts](../../pig-uniapp/src/api/request.ts) 发起，复用现有鉴权与令牌刷新逻辑。
+- 项目已安装 [uview-pro 技能](../../.agents/skills/uview-pro/SKILL.md)。编写页面前查阅组件 API 卡片，提交前运行 `pnpm lint`，其中的官方校验器会按实装版本检查组件属性、事件和插槽。
 
 ## 提交规范与一键自检
 
