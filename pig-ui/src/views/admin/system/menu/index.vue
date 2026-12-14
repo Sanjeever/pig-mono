@@ -1,32 +1,19 @@
 <template>
   <div class="layout-padding">
     <div class="layout-padding-auto layout-padding-view">
-      <el-row shadow="hover" v-show="showSearch" class="ml10">
-        <el-form :inline="true" :model="state.queryForm" @keyup.enter="getDataList" ref="queryRef">
-          <el-form-item :label="$t('sysmenu.name')" prop="menuName">
-            <el-input :placeholder="$t('sysmenu.inputNameTip')" clearable style="max-width: 180px" v-model="state.queryForm.menuName" />
-          </el-form-item>
-          <el-form-item>
-            <el-button @click="query" class="ml10" icon="search" type="primary">
-              {{ $t('common.queryBtn') }}
-            </el-button>
-            <el-button @click="resetQuery" icon="Refresh">{{ $t('common.resetBtn') }}</el-button>
-          </el-form-item>
-        </el-form>
-      </el-row>
-      <el-row>
-        <div class="mb8" style="width: 100%">
-          <el-button @click="onOpenMenuDialog" class="ml10" icon="folder-add" type="primary" v-auth="'sys_menu_add'">
-            {{ $t('common.addBtn') }}
-          </el-button>
-          <right-toolbar
-            v-model:showSearch="showSearch"
-            class="ml10"
-            style="float: right; margin-right: 20px"
-            @queryTable="resetQuery"
-          ></right-toolbar>
-        </div>
-      </el-row>
+      <ListToolbar :filtered="!!state.queryForm.menuName" @search="query" @reset="resetQuery" @refresh="query">
+        <template #actions>
+          <el-button @click="onOpenMenuDialog()" icon="Plus" type="primary" v-auth="'sys_menu_add'">{{ $t('common.addBtn') }}</el-button>
+        </template>
+        <el-input
+          v-model="state.queryForm.menuName"
+          prefix-icon="Search"
+          clearable
+          :aria-label="$t('sysmenu.name')"
+          :placeholder="$t('sysmenu.name')"
+          @clear="resetQuery"
+        />
+      </ListToolbar>
       <el-table
         ref="tableRef"
         :data="tableList"
@@ -37,9 +24,6 @@
         :row-class-name="getMenuRowClassName"
         style="width: 100%"
         v-loading="state.loading"
-        border
-        :cell-style="menuTableCellStyle"
-        :header-cell-style="tableStyle?.headerCellStyle"
       >
         <el-table-column type="index" width="52" align="center" fixed>
           <template #header>
@@ -51,9 +35,9 @@
             </el-icon>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('sysmenu.name')" fixed prop="name" show-overflow-tooltip></el-table-column>
-        <el-table-column :label="$t('sysmenu.sortOrder')" prop="sortOrder" show-overflow-tooltip></el-table-column>
-        <el-table-column :label="$t('sysmenu.icon')" prop="icon" show-overflow-tooltip>
+        <el-table-column :label="$t('sysmenu.name')" min-width="206" fixed prop="name" show-overflow-tooltip />
+        <el-table-column :label="$t('sysmenu.sortOrder')" prop="sortOrder" width="72" align="right" show-overflow-tooltip />
+        <el-table-column :label="$t('sysmenu.icon')" width="68" align="center" prop="icon" show-overflow-tooltip>
           <template #default="scope">
             <SvgIcon :name="scope.row.meta.icon" />
           </template>
@@ -73,43 +57,33 @@
           </template>
         </el-table-column>
         <el-table-column :label="$t('sysmenu.permission')" :show-overflow-tooltip="true" prop="permission"></el-table-column>
-        <el-table-column :label="$t('common.action')" show-overflow-tooltip width="320">
-          <template #default="scope">
-            <el-button icon="folder-add" @click="onOpenMenuDialog('add', scope.row)" text type="primary" v-auth="'sys_menu_add'">
-              {{ $t('common.addBtn') }}
-            </el-button>
-            <el-button icon="edit-pen" @click="onOpenMenuDialog('edit', scope.row)" text type="primary" v-auth="'sys_menu_edit'"
-              >{{ $t('common.editBtn') }}
-            </el-button>
-            <template v-if="scope.row.menuType === '0' && customHomePageEnable">
-              <el-button
-                v-if="scope.row.isHomePage === '1'"
-                icon="HomeFilled"
-                @click="handleSetHomePage(scope.row)"
-                text
-                type="success"
-                v-auth="'sys_menu_edit'"
+        <el-table-column :label="$t('common.action')" width="148" align="right" fixed="right">
+          <template #default="{ row }">
+            <div class="flex justify-end items-center gap-3">
+              <el-button link type="primary" v-auth="'sys_menu_edit'" @click="onOpenMenuDialog('edit', row)">{{ $t('common.editBtn') }}</el-button>
+              <el-dropdown
+                v-if="auth('sys_menu_add') || auth('sys_menu_del') || (canSetHome(row) && auth('sys_menu_edit'))"
+                trigger="click"
+                placement="bottom-end"
               >
-                {{ $t('sysmenu.currentHomePage') }}
-              </el-button>
-              <el-button v-else icon="HomeFilled" @click="handleSetHomePage(scope.row)" text type="primary" v-auth="'sys_menu_edit'">
-                {{ $t('sysmenu.setHomePage') }}
-              </el-button>
-            </template>
-            <el-tooltip icon="delete" :content="$t('sysmenu.deleteDisabledTip')" :disabled="!deleteMenuDisabled(scope.row)" placement="top">
-              <span style="margin-left: 12px">
-                <el-button
-                  icon="delete"
-                  :disabled="deleteMenuDisabled(scope.row)"
-                  @click="handleDelete(scope.row)"
-                  text
-                  type="primary"
-                  v-auth="'sys_menu_del'"
-                >
-                  {{ $t('common.delBtn') }}
-                </el-button>
-              </span>
-            </el-tooltip>
+                <el-button text icon="MoreFilled" :aria-label="$t('user.more') + ' ' + row.name" />
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item v-if="auth('sys_menu_add')" @click="onOpenMenuDialog('add', row)">{{ $t('common.addBtn') }}</el-dropdown-item>
+                    <el-dropdown-item v-if="canSetHome(row) && auth('sys_menu_edit')" @click="handleSetHomePage(row)">
+                      {{ $t(row.isHomePage === '1' ? 'sysmenu.currentHomePage' : 'sysmenu.setHomePage') }}
+                    </el-dropdown-item>
+                    <el-dropdown-item
+                      v-if="auth('sys_menu_del')"
+                      :disabled="deleteMenuDisabled(row)"
+                      :title="deleteMenuDisabled(row) ? $t('sysmenu.deleteDisabledTip') : undefined"
+                      @click="handleDelete(row)"
+                      >{{ $t('common.delBtn') }}</el-dropdown-item
+                    >
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
+            </div>
           </template>
         </el-table-column>
       </el-table>
@@ -120,6 +94,8 @@
 
 <script lang="ts" name="systemMenu" setup>
 import { delObj, pageList, setHomePage, sortMenu } from '/@/api/admin/menu';
+import ListToolbar from '/@/components/ListToolbar.vue';
+import { auth } from '/@/utils/authFunction';
 import { BasicTableProps, useTable } from '/@/hooks/table';
 import { useMessage, useMessageBox } from '/@/hooks/message';
 import { useI18n } from 'vue-i18n';
@@ -137,8 +113,6 @@ const customHomePageEnable = import.meta.env.VITE_CUSTOM_HOMEPAGE_ENABLE === 'tr
 // 定义变量内容
 const tableRef = ref();
 const menuDialogRef = ref();
-const showSearch = ref(true);
-const queryRef = ref();
 const sortableRef = shallowRef<Sortable | null>(null);
 const blockedSortMove = shallowRef(false);
 
@@ -180,15 +154,8 @@ const loadingNodes = ref(new Set());
  */
 const loadingSet = new Set();
 
-const { getDataList, tableStyle } = useTable(state);
-
-// 树形展开图标渲染在 name 列，保持左对齐避免列宽变化后层级缩进错位。
-const menuTableCellStyle = ({ column }: { column: { property?: string } }) => {
-  if (column.property === 'name') {
-    return { ...tableStyle.cellStyle, textAlign: 'left' };
-  }
-  return tableStyle.cellStyle;
-};
+const { getDataList } = useTable(state);
+const canSetHome = (row: { menuType: string }) => row.menuType === '0' && customHomePageEnable;
 
 /**
  * 根据菜单类型设置是否有子节点
@@ -387,10 +354,8 @@ const query = () => {
  * @description 清空搜索表单并重新加载根节点数据
  */
 const resetQuery = () => {
-  queryRef.value.resetFields();
-  state.dataList = [];
-  state.queryForm.parentId = '-1';
-  getDataList();
+  state.queryForm.menuName = '';
+  query();
 };
 
 /**
