@@ -58,11 +58,13 @@ declare interface TagsViewRoutesState<T = any> {
   tagsViewRoutes: T[];
   isTagsViewCurrenFull: Boolean;
   favoriteRoutes: T[];
+  favoritesEdited: boolean;
 }
 
 // 路由列表
 declare interface RoutesListState<T = any> {
   routesList: T[];
+  recentPaths: string[];
   isColumnsMenuHover: Boolean;
   isColumnsNavHover: Boolean;
 }

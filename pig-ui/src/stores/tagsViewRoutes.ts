@@ -14,6 +14,7 @@ export const useTagsViewRoutes = defineStore('tagsViewRoutes', {
     tagsViewRoutes: [],
     isTagsViewCurrenFull: false,
     favoriteRoutes: [],
+    favoritesEdited: false,
   }),
   actions: {
     async setTagsViewRoutes(data: Array<string>) {
@@ -27,7 +28,7 @@ export const useTagsViewRoutes = defineStore('tagsViewRoutes', {
       const storesThemeConfig = useThemeConfig();
       const { themeConfig } = storeToRefs(storesThemeConfig);
       // 判断已经存储的长度,如果超过主题设置则警告
-      if (this.favoriteRoutes.length > themeConfig.value.quickLinkNum) {
+      if (this.favoriteRoutes.length >= themeConfig.value.quickLinkNum) {
         useMessage().error(i18n.global.t('tagsView.favoriteMax'));
         return;
       }

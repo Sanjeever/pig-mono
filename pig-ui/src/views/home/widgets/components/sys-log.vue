@@ -3,7 +3,7 @@ import { dashboardWidgets } from '/@/utils/dashboardWidgets';
 export default dashboardWidgets['sys-log'];
 </script>
 <template>
-  <el-card class="min-h-[300px] min-[992px]:h-96 box-card">
+  <el-card class="box-card">
     <template #header>
       <div class="flex items-center justify-between">
         <span class="text-[15px] font-semibold text-gray-800 dark:text-gray-100">{{ $t('home.systemLogsTip') }}</span>
@@ -25,7 +25,7 @@ export default dashboardWidgets['sys-log'];
         </div>
       </div>
     </div>
-    <el-empty v-else :description="$t('common.noDataText')" />
+    <p v-else class="text-sm text-[var(--el-text-color-secondary)]">{{ $t('el.table.emptyText') }}</p>
   </el-card>
 </template>
 

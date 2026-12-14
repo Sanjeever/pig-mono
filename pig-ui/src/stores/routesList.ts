@@ -9,6 +9,7 @@ import { defineStore } from 'pinia';
 export const useRoutesList = defineStore('routesList', {
   state: (): RoutesListState => ({
     routesList: [],
+    recentPaths: [],
     isColumnsMenuHover: false,
     isColumnsNavHover: false,
   }),

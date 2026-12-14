@@ -5,11 +5,10 @@
   <div>
     <div :class="['dashboard-widgets flex flex-row flex-1 h-full', customizing ? 'customizing' : '']" ref="main">
       <div class="flex-1 min-w-0 overflow-auto overflow-x-hidden p-3">
-        <div class="flex items-center justify-between">
-          <div class="flex justify-end custom_btn">
-            <el-button v-if="customizing" type="primary" round @click="save">{{ t('home.widgets.done') }}</el-button>
-            <el-button v-else type="primary" round :disabled="!layoutReady" @click="custom">{{ t('home.widgets.customize') }}</el-button>
-          </div>
+        <div class="flex items-center justify-between mt-2 mb-4">
+          <h1 class="text-xl font-semibold">{{ t('home.workspace') }}</h1>
+          <el-button v-if="customizing" type="primary" @click="save">{{ t('home.widgets.done') }}</el-button>
+          <el-button v-else icon="Setting" :disabled="!layoutReady" @click="custom">{{ t('home.widgets.customize') }}</el-button>
         </div>
         <div class="widgets" ref="widgets">
           <el-row v-if="!layoutReady" :gutter="12" aria-busy="true">
@@ -32,14 +31,14 @@
                   animation="200"
                   handle=".customize-overlay"
                   group="people"
-                  item-key="com"
+                  :item-key="(key: string) => key"
                   dragClass="aaaaa"
                   force-fallback
                   fallbackOnBody
                   class="w-full h-full draggable-box"
                 >
                   <template #item="{ element }">
-                    <div class="widgets-item">
+                    <div class="widgets-item" :class="{ 'optional-news': element === 'news' }">
                       <component :is="allComps[element as keyof typeof allComps]"></component>
                       <div v-if="customizing" class="customize-overlay">
                         <el-button
@@ -56,7 +55,7 @@
                           <el-icon v-if="allComps[element as keyof typeof allComps].icon">
                             <component :is="allComps[element as keyof typeof allComps].icon" />
                           </el-icon>
-                          {{ allComps[element as keyof typeof allComps].title }}
+                          {{ getWidgetTitle(element) }}
                         </label>
                       </div>
                     </div>
@@ -107,8 +106,8 @@
               </div>
               <div
                 v-for="item in myCompsList"
-                :key="item.title"
-                class="flex flex-row p-4 items-center rounded-lg transition-colors hover:bg-fill-lighter"
+                :key="item.key"
+                class="flex flex-row p-3 items-center rounded-lg transition-colors hover:bg-fill-lighter"
               >
                 <div class="w-10 h-10 rounded-[10px] bg-fill-lighter flex items-center justify-center text-lg mr-4 text-primary">
                   <el-icon>
@@ -117,7 +116,6 @@
                 </div>
                 <div class="flex-1">
                   <h2 class="text-[15px] font-medium cursor-default">{{ item.title }}</h2>
-                  <p class="text-xs text-gray-500 dark:text-gray-400 cursor-default">{{ item.description }}</p>
                 </div>
                 <div class="item-actions">
                   <el-button type="primary" circle size="small" :aria-label="`${t('common.addBtn')} ${item.title}`" @click="push(item)">
@@ -128,7 +126,7 @@
             </div>
           </el-main>
           <el-footer style="height: 51px">
-            <el-button size="small" @click="backDefaul()">{{ t('home.widgets.resetDefault') }}</el-button>
+            <el-button size="small" @click="restoreDefault">{{ t('home.widgets.resetDefault') }}</el-button>
           </el-footer>
         </el-container>
       </div>
@@ -145,6 +143,7 @@ import { useI18n } from 'vue-i18n';
 import type { Component } from 'vue';
 import { useToggle } from '@vueuse/core';
 import { getCurrentUserWidget } from '/@/api/admin/role';
+import { auth } from '/@/utils/authFunction';
 
 interface WidgetComponent {
   title: string;
@@ -157,19 +156,14 @@ interface WidgetListItem {
   key: string;
   title: string;
   icon: Component | string;
-  description: string;
   disabled?: boolean;
 }
 
 const { t } = useI18n();
 
 const defaultGrid = ref({
-  layout: [7, 7, 10],
-  copmsList: [
-    ['current-user', 'favorite-menu', 'sys-log-line', 'session-uv-summary'],
-    ['news', 'sys-log', 'popular-pages'],
-    ['calendar', 'device-distribution', 'browser-distribution'],
-  ],
+  layout: [24],
+  copmsList: [['favorite-menu', 'news', ...(auth('sys_log_view') ? ['sys-log'] : [])], [], []],
 });
 
 const roleDefaultGrid = ref(JSON.parse(JSON.stringify(defaultGrid.value)));
@@ -183,12 +177,9 @@ const loadRoleDefaultGrid = async (): Promise<boolean> => {
 
     const allowedKeys = new Set<string>(config.widgetKeys.split(',').filter(Boolean));
 
-    if (config.layoutConfig) {
-      const layout = JSON.parse(config.layoutConfig);
-      // 过滤掉不在允许列表中的组件
-      layout.copmsList = layout.copmsList.map((col: string[]) => col.filter((key: string) => allowedKeys.has(key)));
-      roleDefaultGrid.value = layout;
-    }
+    const layout = config.layoutConfig ? JSON.parse(config.layoutConfig) : { layout: [24], copmsList: [Array.from(allowedKeys), [], []] };
+    layout.copmsList = layout.copmsList.map((col: string[]) => col.filter((key: string) => allowedKeys.has(key) && Object.hasOwn(allComps, key)));
+    roleDefaultGrid.value = layout;
     allowedWidgetKeys.value = allowedKeys;
     return true;
   } catch {
@@ -206,7 +197,7 @@ const layoutReady = ref(false);
 const allCompsList = computed(() => {
   const list: WidgetListItem[] = [];
   for (const [key, compDetails] of Object.entries(allComps as Record<string, WidgetComponent>)) {
-    list.push({ key, title: compDetails.title, icon: compDetails.icon, description: compDetails.description });
+    list.push({ key, title: getWidgetTitle(key), icon: compDetails.icon });
   }
 
   const myCopmsList = grid.value.copmsList.flat();
@@ -244,15 +235,18 @@ const myCompsList = computed(() => {
 const nowCompsList = computed(() => grid.value.copmsList.flat());
 
 const getWidgetTitle = (itemKey: string): string => {
-  return (allComps as Record<string, WidgetComponent>)[itemKey]?.title || itemKey;
+  return t(`home.widgets.names.${itemKey}`);
 };
 
+let beforeEdit: typeof grid.value;
 const custom = (): void => {
+  beforeEdit = JSON.parse(JSON.stringify(grid.value));
   toggleCustomizing(true);
 };
 
 const setLayout = (layout: Array<number>): void => {
   grid.value.layout = layout;
+  while (grid.value.copmsList.length < layout.length) grid.value.copmsList.push([]);
   if (layout.join(',') === '24') {
     if (grid.value.copmsList[1]) {
       grid.value.copmsList[0].push(...grid.value.copmsList[1]);
@@ -278,13 +272,14 @@ const save = (): void => {
   Local.set(widgetsKey.value, JSON.stringify(grid.value));
 };
 
-const backDefaul = (): void => {
+const restoreDefault = (): void => {
   toggleCustomizing(false);
   grid.value = JSON.parse(JSON.stringify(roleDefaultGrid.value));
-  window.location.reload();
+  Local.remove(widgetsKey.value);
 };
 
 const close = (): void => {
+  grid.value = beforeEdit;
   toggleCustomizing(false);
 };
 
@@ -301,11 +296,9 @@ onMounted(async () => {
       const local = JSON.parse(saved);
       if (Array.isArray(local?.copmsList)) {
         const localKeys: string[] = local.copmsList.flat();
-        // 完全一致校验：本地 key 集合与后台允许列表数量相同且完全匹配
-        // 后台新增/删除组件时，强制重置为后台配置
-        // API 失败时（roleLoaded=false）拒绝使用本地配置
+        // 用户可以主动隐藏组件，已撤销授权的组件不能从本地布局恢复。
         const allowed = allowedWidgetKeys.value;
-        const allAllowed = roleLoaded && allowed !== null && localKeys.length === allowed.size && localKeys.every((k) => allowed.has(k));
+        const allAllowed = roleLoaded && localKeys.every((key) => Object.hasOwn(allComps, key) && (!allowed || allowed.has(key)));
         if (allAllowed) {
           grid.value = local;
           layoutReady.value = true;
@@ -322,11 +315,8 @@ onMounted(async () => {
 });
 </script>
 <style scoped lang="scss">
-.custom_btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 9;
+.dashboard-widgets:not(.customizing) .optional-news:not(:has(.el-card)) {
+  display: none;
 }
 
 .dashboard-widgets {
@@ -370,23 +360,15 @@ onMounted(async () => {
 
 .widgets-item {
   background: var(--el-bg-color-overlay);
-  border: 1px solid var(--el-border-color-lighter);
-  border-radius: 12px;
+  border: 1px solid var(--next-border-color);
+  border-radius: var(--border-radius-lg);
   margin-bottom: 12px;
   min-height: 100px;
   position: relative;
-  transition:
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-
-  &:hover {
-    border-color: var(--el-border-color-light);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  }
 }
 
 .widgets-item > :deep(div) {
-  border-radius: 12px;
+  border-radius: var(--border-radius-lg);
 }
 
 .widgets-item > :deep(.el-card) {

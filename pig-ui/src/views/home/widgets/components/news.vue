@@ -3,7 +3,7 @@ import { dashboardWidgets } from '/@/utils/dashboardWidgets';
 export default dashboardWidgets['news'];
 </script>
 <template>
-  <el-card class="min-h-[280px] min-[992px]:h-96">
+  <el-card v-if="newsList.length">
     <template #header>
       <div class="flex justify-between items-center">
         <span class="text-[15px] font-semibold text-gray-800 dark:text-gray-100">{{ $t('home.newsletterTip') }}</span>
@@ -13,7 +13,7 @@ export default dashboardWidgets['news'];
         </el-button>
       </div>
     </template>
-    <div class="flex flex-col gap-1" v-if="newsList.length > 0">
+    <div class="flex flex-col gap-1">
       <div
         v-for="(item, index) in newsList"
         :key="index"
@@ -32,7 +32,6 @@ export default dashboardWidgets['news'];
         </div>
       </div>
     </div>
-    <el-empty :image-size="120" v-else />
   </el-card>
 
   <!-- 消息列表 -->

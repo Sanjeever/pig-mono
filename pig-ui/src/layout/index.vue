@@ -4,6 +4,7 @@
 
 <script setup lang="ts" name="layout">
 import { useThemeConfig } from '/@/stores/themeConfig';
+import { useRoutesList } from '/@/stores/routesList';
 import { Local } from '/@/utils/storage';
 import mittBus from '/@/utils/mitt';
 import { useEventListener } from '@vueuse/core';
@@ -16,6 +17,16 @@ const layouts: Record<string, ReturnType<typeof defineAsyncComponent>> = {
 };
 
 const { themeConfig } = storeToRefs(useThemeConfig());
+const route = useRoute();
+const { recentPaths } = storeToRefs(useRoutesList());
+watch(
+  () => route.path,
+  (path) => {
+    if (path === '/home' || route.meta.isHide || route.meta.isDynamic) return;
+    recentPaths.value = [path, ...recentPaths.value.filter((item) => item !== path)].slice(0, 5);
+  },
+  { immediate: true }
+);
 
 const onLayoutResize = () => {
   if (!Local.get('oldLayout')) Local.set('oldLayout', themeConfig.value.layout);

@@ -1,6 +1,7 @@
 export default {
   home: {
-    addFavoriteRoutesTip: '当前无数据，请在标签页上右键单击以收藏',
+    workspace: '工作台',
+    recent: '最近访问',
     addFlowsRoutesTip: '当前无数据，请在流程管理选择以收藏',
     quickNavigationToolsTip: '常用功能',
     quickNavigationFlowsTip: '常用流程',
@@ -19,11 +20,23 @@ export default {
     announcement: '公告通知',
     thanksForReading: '感谢您的阅读',
     widgets: {
+      names: {
+        'browser-distribution': '浏览器分布',
+        calendar: '日程',
+        'current-user': '当前用户',
+        'device-distribution': '设备分布',
+        'favorite-menu': '常用功能',
+        news: '公告',
+        'popular-pages': '热门页面',
+        'session-uv-summary': '会话访客',
+        'sys-log-line': '请求趋势',
+        'sys-log': '系统日志',
+      },
       done: '完成',
       customize: '自定义',
       addWidget: '添加部件',
       resetDefault: '恢复默认',
-      emptyDashboard: '您的仪表盘是空的！点击右上角的"自定义"按钮添加小组件吧。',
+      emptyDashboard: '暂无组件',
       allAdded: '所有可用小组件都已添加。',
       alreadyExists: '已存在',
     },
