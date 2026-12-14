@@ -1,5 +1,10 @@
 export default {
   sysuser: {
+    addUser: '新增用户',
+    editUser: '编辑用户',
+    account: '账号信息',
+    organization: '组织与权限',
+    resetPassword: '重置密码',
     index: '#',
     username: '用户名',
     name: '姓名',

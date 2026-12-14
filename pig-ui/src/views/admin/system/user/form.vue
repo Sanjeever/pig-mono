@@ -1,83 +1,75 @@
 <template>
   <div class="system-user-dialog-container">
-    <el-dialog :close-on-click-modal="false" :title="dataForm.userId ? $t('common.editBtn') : $t('common.addBtn')" draggable v-model="visible">
-      <el-form :model="dataForm" :rules="dataRules" label-width="90px" ref="dataFormRef" v-loading="loading">
-        <el-row :gutter="20">
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.username')" prop="username">
-              <el-input :disabled="dataForm.userId !== ''" :placeholder="$t('sysuser.inputUsernameTip')" v-model="dataForm.username"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.password')" prop="password">
-              <el-input
-                clearable
-                :placeholder="$t('sysuser.inputPasswordTip')"
-                type="password"
-                show-password
-                :maxlength="12"
-                v-model="dataForm.password"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.name')" prop="name">
-              <el-input clearable :placeholder="$t('sysuser.inputNameTip')" v-model="dataForm.name"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.phone')" prop="phone">
-              <el-input clearable :placeholder="$t('sysuser.inputPhoneTip')" v-model="dataForm.phone"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.role')" prop="role">
-              <el-select clearable multiple :placeholder="$t('sysuser.selectRole')" v-model="dataForm.role">
-                <el-option :key="item.roleId" :label="item.roleName" :value="item.roleId" v-for="item in roleData" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.post')" prop="post">
-              <el-select clearable multiple :placeholder="$t('sysuser.selectPost')" v-model="dataForm.post">
-                <el-option :key="item.postId" :label="item.postName" :value="item.postId" v-for="item in postData" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.dept')" prop="deptIds">
-              <el-tree-select
-                :data="deptData"
-                :props="{ value: 'id', label: 'name', children: 'children' }"
-                check-strictly
-                class="w100"
-                multiple
-                clearable
-                :placeholder="$t('sysuser.selectDept')"
-                v-model="dataForm.deptIds"
-              >
-              </el-tree-select>
-            </el-form-item>
-          </el-col>
-
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.email')" prop="email">
-              <el-input clearable :placeholder="$t('sysuser.inputEmailTip')" v-model="dataForm.email"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.nickname')" prop="nickname">
-              <el-input clearable :placeholder="$t('sysuser.inputNicknameTip')" v-model="dataForm.nickname"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mb20">
-            <el-form-item :label="$t('sysuser.lockFlag')" prop="lockFlag">
-              <el-radio-group v-model="dataForm.lockFlag">
-                <el-radio :key="index" :label="item.value" border v-for="(item, index) in lock_flag">{{ item.label }} </el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
+    <el-dialog
+      :close-on-click-modal="false"
+      :title="dataForm.userId ? $t('sysuser.editUser') : $t('sysuser.addUser')"
+      width="min(760px, 94vw)"
+      draggable
+      v-model="visible"
+    >
+      <el-form :model="dataForm" :rules="dataRules" label-position="top" ref="dataFormRef" v-loading="loading" scroll-to-error>
+        <fieldset>
+          <legend>{{ $t('sysuser.account') }}</legend>
+          <el-form-item :label="$t('sysuser.username')" prop="username">
+            <el-input :disabled="!!dataForm.userId" :placeholder="$t('sysuser.inputUsernameTip')" v-model="dataForm.username" />
+          </el-form-item>
+          <el-form-item :label="$t('sysuser.password')" prop="password">
+            <el-input
+              clearable
+              :placeholder="$t('sysuser.inputPasswordTip')"
+              type="password"
+              autocomplete="new-password"
+              show-password
+              :maxlength="12"
+              v-model="dataForm.password"
+            />
+          </el-form-item>
+          <el-form-item :label="$t('sysuser.lockFlag')" prop="lockFlag">
+            <el-radio-group v-model="dataForm.lockFlag">
+              <el-radio v-for="item in lock_flag" :key="item.value" :value="item.value">{{ item.label }}</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </fieldset>
+        <fieldset class="profile">
+          <legend>{{ $t('personal.basicInfoTab') }}</legend>
+          <el-form-item :label="$t('sysuser.name')" prop="name">
+            <el-input clearable :placeholder="$t('sysuser.inputNameTip')" v-model="dataForm.name" />
+          </el-form-item>
+          <el-form-item :label="$t('sysuser.phone')" prop="phone">
+            <el-input clearable :placeholder="$t('sysuser.inputPhoneTip')" v-model="dataForm.phone" />
+          </el-form-item>
+          <el-form-item :label="$t('sysuser.email')" prop="email">
+            <el-input clearable :placeholder="$t('sysuser.inputEmailTip')" v-model="dataForm.email" />
+          </el-form-item>
+          <el-form-item :label="$t('sysuser.nickname')" prop="nickname">
+            <el-input clearable :placeholder="$t('sysuser.inputNicknameTip')" v-model="dataForm.nickname" />
+          </el-form-item>
+        </fieldset>
+        <fieldset>
+          <legend>{{ $t('sysuser.organization') }}</legend>
+          <el-form-item :label="$t('sysuser.dept')" prop="deptIds">
+            <el-tree-select
+              :data="deptData"
+              :props="{ value: 'id', label: 'name', children: 'children' }"
+              check-strictly
+              multiple
+              filterable
+              clearable
+              :placeholder="$t('sysuser.selectDept')"
+              v-model="dataForm.deptIds"
+            />
+          </el-form-item>
+          <el-form-item :label="$t('sysuser.post')" prop="post">
+            <el-select clearable multiple filterable :placeholder="$t('sysuser.selectPost')" v-model="dataForm.post">
+              <el-option :key="item.postId" :label="item.postName" :value="item.postId" v-for="item in postData" />
+            </el-select>
+          </el-form-item>
+          <el-form-item :label="$t('sysuser.role')" prop="role">
+            <el-select clearable multiple filterable :placeholder="$t('sysuser.selectRole')" v-model="dataForm.role">
+              <el-option :key="item.roleId" :label="item.roleName" :value="item.roleId" v-for="item in roleData" />
+            </el-select>
+          </el-form-item>
+        </fieldset>
       </el-form>
       <template #footer>
         <span class="dialog-footer">
@@ -330,3 +322,34 @@ defineExpose({
   openDialog,
 });
 </script>
+
+<style scoped lang="scss">
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin-bottom: 22px;
+  min-width: 0;
+  &.profile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  legend {
+    font-weight: 600;
+    color: var(--next-text-color);
+    margin-bottom: 10px;
+  }
+  .el-form-item {
+    min-width: 0;
+    margin: 0;
+  }
+  :deep(.el-form-item__label) {
+    margin-bottom: 4px;
+  }
+  @media (max-width: 680px) {
+    &,
+    &.profile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+</style>

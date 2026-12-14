@@ -21,7 +21,7 @@ const handleVisibilityChange = (key: UserTableColumnKey, value: unknown) => {
 <template>
   <el-popover placement="bottom-end" trigger="click" :width="240">
     <template #reference>
-      <el-button circle :icon="Operation" :title="$t('sysuser.columnSettings')" :aria-label="$t('sysuser.columnSettings')" />
+      <el-button :icon="Operation" :title="$t('sysuser.columnSettings')" :aria-label="$t('sysuser.columnSettings')" />
     </template>
 
     <div class="flex items-center justify-between border-b border-[var(--el-border-color-lighter)] px-1 pb-2">

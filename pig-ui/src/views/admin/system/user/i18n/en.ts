@@ -1,5 +1,10 @@
 export default {
   sysuser: {
+    addUser: 'Add user',
+    editUser: 'Edit user',
+    account: 'Account',
+    organization: 'Organization and permissions',
+    resetPassword: 'Reset password',
     index: '#',
     username: 'Username',
     name: 'Name',
