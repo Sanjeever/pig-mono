@@ -1,57 +1,66 @@
 <template>
   <div class="layout-padding">
-    <splitpanes>
-      <pane>
-        <splitpanes>
-          <pane size="30">
-            <div class="layout-padding-auto layout-padding-view">
-              <el-row>
-                <div class="mb8" style="width: 100%">
-                  <el-button @click="dicDialogRef.openDialog()" class="ml10" icon="folder-add" type="primary">
-                    {{ $t('common.addBtn') }}
-                  </el-button>
-                  <el-button plain @click="handleRefreshCache()" class="ml10" icon="refresh-left" type="primary">
-                    {{ $t('common.refreshCacheBtn') }}
-                  </el-button>
-                </div>
-              </el-row>
-              <el-scrollbar>
-                <query-tree ref="dictTreeRef" :query="state.queryList" @node-click="handleNodeClick" :placeholder="t('sysdict.searchPlaceholder')">
-                  <template #default="{ data }">
-                    <span class="custom-tree-node">
-                      <span class="label">{{ data.description }}</span>
-                      <span class="code">{{ data.dictType }}</span>
-                      <span class="do">
-                        <el-button-group>
-                          <el-button icon="edit" size="small" @click.stop="dicDialogRef.openDialog(data.id)"></el-button>
-                          <el-tooltip :content="t('sysdict.deleteDisabledTip')" :disabled="data.systemFlag === '0'" placement="top">
-                            <span style="margin-left: 12px">
-                              <el-button
-                                :disabled="data.systemFlag !== '0'"
-                                icon="delete"
-                                size="small"
-                                @click.stop="handleDelete([data.id])"
-                              ></el-button>
-                            </span>
-                          </el-tooltip>
-                        </el-button-group>
-                      </span>
-                    </span>
-                  </template>
-                </query-tree>
-              </el-scrollbar>
-              <el-footer style="height: 40px; line-height: 40px">
-                <el-button type="primary" size="small" icon="Download" style="width: 100%" @click="exportExcel">{{
-                  $t('common.exportBtn')
-                }}</el-button>
-              </el-footer>
+    <splitpanes :horizontal="narrow">
+      <pane :size="narrow ? 40 : 30">
+        <div class="layout-padding-auto layout-padding-view">
+          <header class="flex items-center justify-between mb-4 gap-2">
+            <h1 class="text-xl font-semibold">{{ t(String($route.meta.title)) }}</h1>
+            <div class="flex gap-2">
+              <el-button type="primary" icon="Plus" @click="dicDialogRef.openDialog()">{{ t('common.addBtn') }}</el-button>
+              <el-dropdown trigger="click" placement="bottom-end">
+                <el-button icon="MoreFilled" :aria-label="$t('user.more')" />
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item icon="Refresh" @click="handleRefreshCache">{{ t('common.refreshCacheBtn') }}</el-dropdown-item>
+                    <el-dropdown-item icon="Download" @click="exportExcel">{{ t('common.exportBtn') }}</el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
             </div>
-          </pane>
-          <pane>
-            <DicDialog @refresh="handleRefreshTree" ref="dicDialogRef" />
-            <dict-item-dialog ref="dictItemDialogRef"></dict-item-dialog>
-          </pane>
-        </splitpanes>
+          </header>
+          <el-scrollbar>
+            <query-tree
+              ref="dictTreeRef"
+              :query="state.queryList"
+              :current-node-key="selected?.id"
+              @node-click="handleNodeClick"
+              :placeholder="t('sysdict.searchPlaceholder')"
+            >
+              <template #default="{ data }">
+                <span class="custom-tree-node">
+                  <span class="label">{{ data.description }}</span>
+                  <span class="code">{{ data.dictType }}</span>
+                  <span class="do">
+                    <el-button-group>
+                      <el-button
+                        icon="edit"
+                        size="small"
+                        :aria-label="t('common.editBtn')"
+                        @click.stop="dicDialogRef.openDialog(data.id)"
+                      ></el-button>
+                      <el-tooltip :content="t('sysdict.deleteDisabledTip')" :disabled="data.systemFlag === '0'" placement="top">
+                        <span style="margin-left: 12px">
+                          <el-button
+                            :disabled="data.systemFlag !== '0'"
+                            icon="delete"
+                            :aria-label="t('common.delBtn')"
+                            size="small"
+                            @click.stop="handleDelete([data.id])"
+                          ></el-button>
+                        </span>
+                      </el-tooltip>
+                    </el-button-group>
+                  </span>
+                </span>
+              </template>
+            </query-tree>
+          </el-scrollbar>
+        </div>
+      </pane>
+      <pane>
+        <DicDialog @refresh="handleRefreshTree" ref="dicDialogRef" />
+        <dict-item-dialog v-if="selected" :key="selected.id" :dict="selected" />
+        <div v-else class="layout-padding-view"></div>
       </pane>
     </splitpanes>
   </div>
@@ -62,6 +71,7 @@ import { delObj, fetchList, refreshCache } from '/@/api/admin/dict';
 import { useMessage, useMessageBox } from '/@/hooks/message';
 import { useI18n } from 'vue-i18n';
 import { downBlobFile } from '/@/utils/other';
+import { useMediaQuery } from '@vueuse/core';
 
 /**
  * 异步组件引入
@@ -85,10 +95,13 @@ const dicDialogRef = ref();
  */
 const dictTreeRef = ref();
 
-/**
- * 字典项对话框引用
- */
-const dictItemDialogRef = ref();
+interface Dictionary {
+  id: string;
+  dictType: string;
+  description: string;
+}
+const selected = shallowRef<Dictionary>();
+const narrow = useMediaQuery('(max-width: 850px)');
 
 /**
  * 组件状态
@@ -103,8 +116,10 @@ const state = reactive({
    * @param name - 搜索关键词（字典项或名称）
    * @returns 字典列表数据
    */
-  queryList: (name?: string) => {
-    return fetchList({ name });
+  queryList: async (name?: string) => {
+    const result = await fetchList({ name });
+    selected.value = result.data.find((item: Dictionary) => item.id === selected.value?.id) ?? result.data[0];
+    return result;
   },
 });
 
@@ -131,18 +146,17 @@ const handleRefreshCache = async (): Promise<void> => {
  * 点击树节点，打开字典项列表
  * @param data - 树节点数据
  */
-const handleNodeClick = (data: any): void => {
-  dictItemDialogRef.value.open(data);
+const handleNodeClick = (data: Dictionary): void => {
+  selected.value = data;
 };
 
 /**
  * 刷新树并选中指定节点
  * @param data - 需要选中的节点数据
  */
-const handleRefreshTree = async (data: any): Promise<void> => {
-  await dictTreeRef.value.getdeptTree();
-  // 选择当前编辑、新增的节点
-  handleNodeClick(data);
+const handleRefreshTree = (data: Dictionary): void => {
+  selected.value = data;
+  dictTreeRef.value.getdeptTree();
 };
 
 /**
@@ -173,6 +187,8 @@ const handleDelete = async (ids: string[]): Promise<void> => {
   height: 100%;
 }
 .custom-tree-node {
+  min-width: 0;
+  gap: 6px;
   display: flex;
   flex: 1;
   align-items: center;
@@ -180,6 +196,10 @@ const handleDelete = async (ids: string[]): Promise<void> => {
   font-size: 14px;
   padding-right: 24px;
   height: 100%;
+}
+.custom-tree-node .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .custom-tree-node .code {
   font-size: 12px;

@@ -1,5 +1,6 @@
 export default {
   sysdict: {
+    addItem: '新增字典项',
     index: '#',
     importsysDictTip: '导入字典表',
     id: '编号',

@@ -1,11 +1,10 @@
 <template>
   <div class="layout-padding-auto layout-padding-view">
-    <div class="mb8">
-      <el-button icon="folder-add" type="primary" class="ml10" @click="dictformRef.openDialog(null, state.queryForm)">
-        {{ $t('common.addBtn') }}
-      </el-button>
-      <right-toolbar :search="false" class="ml10" style="float: right; margin-right: 20px" @queryTable="getDataList"></right-toolbar>
-    </div>
+    <header class="flex items-center gap-3 mb-4">
+      <h2 class="flex-1 font-semibold truncate">{{ dict.description }}</h2>
+      <el-button icon="Plus" @click="dictformRef.openDialog(null, state.queryForm)">{{ $t('sysdict.addItem') }}</el-button>
+      <right-toolbar :search="false" :gutter="0" @queryTable="getDataList" />
+    </header>
     <el-table
       ref="tableRef"
       :data="state.dataList"
@@ -26,7 +25,6 @@
           </el-icon>
         </template>
       </el-table-column>
-      <el-table-column prop="dictType" :label="$t('dictItem.dictType')" show-overflow-tooltip></el-table-column>
       <el-table-column prop="value" :label="$t('dictItem.itemValue')" show-overflow-tooltip></el-table-column>
       <el-table-column prop="label" :label="$t('dictItem.label')" show-overflow-tooltip></el-table-column>
       <el-table-column prop="description" :label="$t('dictItem.description')" show-overflow-tooltip></el-table-column>
@@ -40,9 +38,9 @@
         </template>
       </el-table-column>
       <el-table-column prop="remarks" :label="$t('dictItem.remarks')" show-overflow-tooltip></el-table-column>
-      <el-table-column prop="createTime" :label="$t('dictItem.createTime')" show-overflow-tooltip></el-table-column>
+      <el-table-column prop="createTime" min-width="180" :label="$t('dictItem.createTime')" show-overflow-tooltip />
 
-      <el-table-column :label="$t('common.action')" width="150">
+      <el-table-column :label="$t('common.action')" fixed="right" align="right" width="144">
         <template #default="scope">
           <el-button icon="edit-pen" text type="primary" @click="dictformRef.openDialog(scope.row)"> {{ $t('common.editBtn') }} </el-button>
           <el-button icon="delete" text type="primary" @click="handleDelete(scope.row)">
@@ -65,6 +63,7 @@ import { useI18n } from 'vue-i18n';
 import Sortable from 'sortablejs';
 
 const { t } = useI18n();
+const props = defineProps<{ dict: { id: string; dictType: string; description: string } }>();
 const DictForm = defineAsyncComponent(() => import('./form.vue'));
 const tableRef = ref();
 const dictformRef = ref();
@@ -72,10 +71,9 @@ const sortableRef = shallowRef<Sortable | null>(null);
 const sortSaving = shallowRef(false);
 const state: BasicTableProps = reactive<BasicTableProps>({
   queryForm: {
-    dictId: '',
-    dictType: '',
+    dictId: props.dict.id,
+    dictType: props.dict.dictType,
   },
-  createdIsNeed: false,
   pageList: fetchItemList,
 });
 const { getDataList, currentChangeHandle, sizeChangeHandle, tableStyle } = useTable(state);
@@ -159,11 +157,6 @@ const handleDelete = async (row: any) => {
     useMessage().error(err.msg);
   }
 };
-const open = (row: any) => {
-  state.queryForm.dictId = row.id;
-  state.queryForm.dictType = row.dictType;
-  getDataList();
-};
 
 watch(
   () => [state.dataList, state.loading, sortSaving.value],
@@ -179,11 +172,6 @@ watch(
 
 onUnmounted(() => {
   destroySortable();
-});
-
-// 暴露变量
-defineExpose({
-  open,
 });
 </script>
 

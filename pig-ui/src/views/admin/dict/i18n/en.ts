@@ -1,5 +1,6 @@
 export default {
   sysdict: {
+    addItem: 'Add entry',
     index: '#',
     importsysDictTip: 'Import Dictionary',
     id: 'ID',
