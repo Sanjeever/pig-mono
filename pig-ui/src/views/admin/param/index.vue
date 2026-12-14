@@ -1,59 +1,50 @@
 <template>
   <div class="layout-padding">
     <div class="layout-padding-auto layout-padding-view">
-      <el-row class="ml10" v-show="showSearch">
-        <el-form :inline="true" :model="state.queryForm" ref="queryRef">
-          <el-form-item :label="t('param.publicName')" prop="publicName">
-            <el-input :placeholder="t('param.inputpublicNameTip')" style="max-width: 180px" v-model="state.queryForm.publicName" />
-          </el-form-item>
-          <el-form-item :label="t('param.publicKey')" prop="publicKey">
-            <el-input :placeholder="t('param.inputpublicKeyTip')" style="max-width: 180px" v-model="state.queryForm.publicKey" />
-          </el-form-item>
-          <el-form-item :label="t('param.systemFlag')" class="ml2" prop="systemFlag">
-            <el-select :placeholder="t('param.inputsystemFlagTip')" v-model="state.queryForm.systemFlag">
-              <el-option :key="index" :label="item.label" :value="item.value" v-for="(item, index) in dict_type"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-button @click="getDataList" icon="search" type="primary">
-              {{ t('common.queryBtn') }}
-            </el-button>
-            <el-button @click="resetQuery" icon="Refresh">{{ t('common.resetBtn') }}</el-button>
-          </el-form-item>
-        </el-form>
-      </el-row>
-      <el-row>
-        <div class="mb8" style="width: 100%">
-          <el-button v-auth="'sys_syspublicparam_add'" @click="formDialogRef.openDialog()" class="ml10" icon="folder-add" type="primary">
-            {{ t('common.addBtn') }}
-          </el-button>
-
-          <el-button plain v-auth="'sys_syspublicparam_del'" @click="handleRefreshCache()" class="ml10" icon="refresh-left" type="primary">
-            {{ t('common.refreshCacheBtn') }}
-          </el-button>
-
-          <el-button
-            plain
-            v-auth="'sys_syspublicparam_del'"
-            :disabled="multiple"
-            @click="handleDelete(selectObjs)"
-            class="ml10"
-            icon="Delete"
-            type="primary"
+      <ListToolbar
+        :filtered="!!(state.queryForm.publicName || state.queryForm.publicKey || state.queryForm.systemFlag)"
+        :can-export="auth('sys_syspublicparam_del')"
+        @search="getDataList()"
+        @reset="resetQuery"
+        @refresh="getDataList(false)"
+        @export="exportExcel"
+      >
+        <template #actions>
+          <el-button v-if="selectObjs.length && auth('sys_syspublicparam_del')" plain type="danger" @click="handleDelete(selectObjs)"
+            >{{ t('common.delBtn') }} ({{ selectObjs.length }})</el-button
           >
-            {{ t('common.delBtn') }}
-          </el-button>
-
-          <right-toolbar
-            :export="'sys_syspublicparam_del'"
-            @exportExcel="exportExcel"
-            @queryTable="getDataList"
-            class="ml10"
-            style="float: right; margin-right: 20px"
-            v-model:showSearch="showSearch"
-          ></right-toolbar>
-        </div>
-      </el-row>
+          <el-button v-auth="'sys_syspublicparam_add'" icon="Plus" type="primary" @click="formDialogRef.openDialog()">{{
+            t('common.addBtn')
+          }}</el-button>
+        </template>
+        <el-input
+          v-model="state.queryForm.publicName"
+          prefix-icon="Search"
+          clearable
+          :aria-label="t('param.publicName')"
+          :placeholder="t('param.publicName')"
+          @clear="getDataList()"
+        />
+        <el-input
+          v-model="state.queryForm.publicKey"
+          clearable
+          :aria-label="t('param.publicKey')"
+          :placeholder="t('param.publicKey')"
+          @clear="getDataList()"
+        />
+        <el-select
+          v-model="state.queryForm.systemFlag"
+          clearable
+          :aria-label="t('param.systemFlag')"
+          :placeholder="t('param.systemFlag')"
+          @change="getDataList()"
+        >
+          <el-option v-for="item in dict_type" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
+        <template #tools>
+          <el-button v-auth="'sys_syspublicparam_del'" @click="handleRefreshCache">{{ t('common.refreshCacheBtn') }}</el-button>
+        </template>
+      </ListToolbar>
       <el-table
         :data="state.dataList"
         @selection-change="handleSelectionChange"
@@ -65,7 +56,6 @@
         :header-cell-style="tableStyle.headerCellStyle"
       >
         <el-table-column :selectable="handleSelectable" align="center" type="selection" width="40" />
-        <el-table-column :label="t('param.index')" type="index" width="60" />
         <el-table-column :label="t('param.publicName')" prop="publicName" show-overflow-tooltip />
         <el-table-column :label="t('param.publicKey')" prop="publicKey" show-overflow-tooltip />
         <el-table-column :label="t('param.publicValue')" prop="publicValue" show-overflow-tooltip />
@@ -74,7 +64,7 @@
             <dict-tag :options="status_type" :value="scope.row.status"></dict-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="t('param.createTime')" prop="createTime" show-overflow-tooltip />
+        <el-table-column :label="t('param.createTime')" prop="createTime" min-width="180" show-overflow-tooltip />
         <el-table-column :label="t('param.systemFlag')" prop="systemFlag" show-overflow-tooltip>
           <template #default="scope">
             <dict-tag :options="dict_type" :value="scope.row.systemFlag"></dict-tag>
@@ -113,6 +103,8 @@
 
 <script lang="ts" name="systemSysPublicParam" setup>
 import { BasicTableProps, useTable } from '/@/hooks/table';
+import { auth } from '/@/utils/authFunction';
+import ListToolbar from '/@/components/ListToolbar.vue';
 import { delObj, fetchList, refreshCache } from '/@/api/admin/param';
 import { useMessage, useMessageBox } from '/@/hooks/message';
 import { useDict } from '/@/hooks/dict';
@@ -126,12 +118,7 @@ const { t } = useI18n();
 const { dict_type, status_type } = useDict('dict_type', 'status_type');
 // 定义变量内容
 const formDialogRef = ref();
-// 搜索变量
-const queryRef = ref();
-const showSearch = ref(true);
-// 多选变量
-const selectObjs = ref([]) as any;
-const multiple = ref(true);
+const selectObjs = ref<string[]>([]);
 
 const state: BasicTableProps = reactive<BasicTableProps>({
   queryForm: {
@@ -146,7 +133,7 @@ const { getDataList, currentChangeHandle, sizeChangeHandle, downBlobFile, tableS
 
 // 清空搜索条件
 const resetQuery = () => {
-  queryRef.value.resetFields();
+  Object.assign(state.queryForm, { publicName: '', publicKey: '', systemFlag: '' });
   getDataList();
 };
 
@@ -173,7 +160,6 @@ const handleRefreshCache = async () => {
 // 多选事件
 const handleSelectionChange = (objs: { publicId: string }[]) => {
   selectObjs.value = objs.map(({ publicId }) => publicId);
-  multiple.value = !objs.length;
 };
 
 // 删除操作

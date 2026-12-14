@@ -46,6 +46,8 @@ export default {
     generationFailed: '生成失败',
   },
   table: {
+    source: '数据源',
+    defaultSource: '默认数据源',
     index: '#',
     importTableTip: '导入列属性',
     id: 'id',

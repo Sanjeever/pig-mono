@@ -1,46 +1,32 @@
 <template>
   <div class="layout-padding">
     <div class="layout-padding-auto layout-padding-view">
-      <el-row class="ml10" v-show="showSearch">
-        <el-form :inline="true" :model="state.queryForm" @keyup.enter="getDataList" ref="queryRef">
-          <el-form-item label="数据源" prop="name">
-            <el-select @change="getDataList" placeholder="请选择数据源" v-model="state.queryForm.dsName">
-              <el-option label="默认数据源" value="master"></el-option>
-              <el-option :key="ds.id" :label="ds.name" :value="ds.name" v-for="ds in datasourceList"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item :label="$t('table.tableName')" prop="tableName">
-            <el-input :placeholder="$t('table.inputtableNameTip')" v-model="state.queryForm.tableName" />
-          </el-form-item>
-          <el-form-item>
-            <el-button @click="getDataList" icon="search" type="primary">
-              {{ $t('common.queryBtn') }}
-            </el-button>
-            <el-button @click="resetQuery" icon="Refresh">{{ $t('common.resetBtn') }}</el-button>
-          </el-form-item>
-        </el-form>
-      </el-row>
-      <el-row>
-        <div class="mb8" style="width: 100%">
-          <el-button
-            icon="Plus"
-            type="primary"
-            class="ml10"
-            @click="openBatchGenDialog"
-            :disabled="state.selectObjs.length === 0 || state.selectObjs.length > 5"
-          >
-            {{ $t('gen.batchGenBtn') }}
+      <ListToolbar
+        :filtered="!!state.queryForm.tableName"
+        can-export
+        @search="getDataList()"
+        @reset="resetQuery"
+        @refresh="getDataList(false)"
+        @export="exportExcel"
+      >
+        <template #actions>
+          <el-button v-if="state.selectObjs.length" type="primary" @click="openBatchGenDialog" :disabled="state.selectObjs.length > 5">
+            {{ t('gen.batchGenBtn') }} ({{ state.selectObjs.length }})
           </el-button>
-          <right-toolbar
-            :export="true"
-            @exportExcel="exportExcel"
-            @queryTable="getDataList"
-            class="ml10"
-            style="float: right; margin-right: 20px"
-            v-model:showSearch="showSearch"
-          ></right-toolbar>
-        </div>
-      </el-row>
+        </template>
+        <el-select @change="getDataList()" :aria-label="t('table.source')" v-model="state.queryForm.dsName">
+          <el-option :label="t('table.defaultSource')" value="master" />
+          <el-option v-for="ds in datasourceList" :key="ds.id" :label="ds.name" :value="ds.name" />
+        </el-select>
+        <el-input
+          v-model="state.queryForm.tableName"
+          prefix-icon="Search"
+          clearable
+          :aria-label="t('table.tableName')"
+          :placeholder="t('table.tableName')"
+          @clear="resetQuery"
+        />
+      </ListToolbar>
       <el-table
         ref="tableRef"
         :data="state.dataList"
@@ -54,7 +40,6 @@
         :header-cell-style="tableStyle.headerCellStyle"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column :label="t('table.index')" type="index" width="60" />
         <el-table-column :label="t('table.tableName')" prop="name" show-overflow-tooltip />
         <el-table-column :label="t('table.tableDesc')" prop="comment" show-overflow-tooltip />
         <el-table-column :label="t('table.createTime')" prop="createTime" show-overflow-tooltip />
@@ -85,8 +70,7 @@ import { ElMessage } from 'element-plus';
 
 const router = useRouter();
 const { t } = useI18n();
-const queryRef = ref();
-const showSearch = ref(true);
+import ListToolbar from '/@/components/ListToolbar.vue';
 const tableRef = ref();
 const datasourceList = ref();
 const batchGenDialogRef = ref();
@@ -137,7 +121,7 @@ const syncTable = (row: any) => {
 };
 
 const resetQuery = () => {
-  queryRef.value.resetFields();
+  state.queryForm.tableName = '';
   getDataList();
 };
 

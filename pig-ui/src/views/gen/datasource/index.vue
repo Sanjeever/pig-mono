@@ -1,35 +1,22 @@
 <template>
   <div class="layout-padding">
     <div class="layout-padding-auto layout-padding-view">
-      <el-row class="ml10" v-show="showSearch">
-        <el-form :inline="true" :model="state.queryForm" @keyup.enter="getDataList" ref="queryRef">
-          <el-form-item :label="$t('datasourceconf.dsName')" prop="dsName">
-            <el-input :placeholder="$t('datasourceconf.inputdsNameTip')" v-model="state.queryForm.dsName" />
-          </el-form-item>
-          <el-form-item>
-            <el-button @click="getDataList" icon="search" type="primary">
-              {{ $t('common.queryBtn') }}
-            </el-button>
-            <el-button @click="resetQuery" icon="Refresh">{{ $t('common.resetBtn') }} </el-button>
-          </el-form-item>
-        </el-form>
-      </el-row>
-      <el-row>
-        <div class="mb8" style="width: 100%">
-          <el-button @click="formDialogRef.openDialog()" class="ml10" icon="folder-add" type="primary">
-            {{ $t('common.addBtn') }}
-          </el-button>
-          <el-button :disabled="multiple" @click="handleDelete(selectObjs)" class="ml10" icon="Delete" type="primary">
-            {{ $t('common.delBtn') }}
-          </el-button>
-          <right-toolbar
-            @queryTable="getDataList"
-            class="ml10"
-            style="float: right; margin-right: 20px"
-            v-model:showSearch="showSearch"
-          ></right-toolbar>
-        </div>
-      </el-row>
+      <ListToolbar :filtered="!!state.queryForm.dsName" @search="getDataList()" @reset="resetQuery" @refresh="getDataList(false)">
+        <template #actions>
+          <el-button v-if="selectObjs.length" type="danger" plain @click="handleDelete(selectObjs)"
+            >{{ t('common.delBtn') }} ({{ selectObjs.length }})</el-button
+          >
+          <el-button icon="Plus" type="primary" @click="formDialogRef.openDialog()">{{ t('common.addBtn') }}</el-button>
+        </template>
+        <el-input
+          v-model="state.queryForm.dsName"
+          prefix-icon="Search"
+          clearable
+          :aria-label="t('datasourceconf.dsName')"
+          :placeholder="t('datasourceconf.dsName')"
+          @clear="resetQuery"
+        />
+      </ListToolbar>
       <el-table
         :data="state.dataList"
         @selection-change="handleSelectionChange"
@@ -40,13 +27,12 @@
         :header-cell-style="tableStyle.headerCellStyle"
       >
         <el-table-column align="center" type="selection" width="40" />
-        <el-table-column :label="t('datasourceconf.index')" type="index" width="60" />
         <el-table-column :label="t('datasourceconf.name')" prop="name" show-overflow-tooltip />
         <el-table-column :label="t('datasourceconf.dsName')" prop="dsName" show-overflow-tooltip />
         <el-table-column :label="t('datasourceconf.dsType')" prop="dsType" show-overflow-tooltip />
         <el-table-column :label="t('datasourceconf.username')" prop="username" show-overflow-tooltip />
-        <el-table-column :label="t('datasourceconf.createTime')" prop="createTime" show-overflow-tooltip />
-        <el-table-column :label="$t('common.action')" width="250">
+        <el-table-column :label="t('datasourceconf.createTime')" prop="createTime" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('common.action')" width="220" align="right">
           <template #default="scope">
             <el-button icon="document" @click="downloadDoc(scope.row.name)" text type="primary">{{ $t('datasourceconf.docBtn') }} </el-button>
 
@@ -66,6 +52,7 @@
 
 <script lang="ts" name="systemDatasourceConf" setup>
 import { BasicTableProps, useTable } from '/@/hooks/table';
+import ListToolbar from '/@/components/ListToolbar.vue';
 import { delObj, fetchList } from '/@/api/gen/datasource';
 import { useMessage, useMessageBox } from '/@/hooks/message';
 import { useI18n } from 'vue-i18n';
@@ -74,10 +61,7 @@ import { downBlobFile } from '/@/utils/other';
 const FormDialog = defineAsyncComponent(() => import('./form.vue'));
 const { t } = useI18n();
 const formDialogRef = ref();
-const queryRef = ref();
-const showSearch = ref(true);
-const selectObjs = ref([]) as any;
-const multiple = ref(true);
+const selectObjs = ref<string[]>([]);
 
 const state: BasicTableProps = reactive<BasicTableProps>({
   queryForm: {},
@@ -92,13 +76,12 @@ const downloadDoc = (dsName: string) => {
 };
 
 const resetQuery = () => {
-  queryRef.value.resetFields();
+  state.queryForm.dsName = '';
   getDataList();
 };
 
 const handleSelectionChange = (objs: { id: string }[]) => {
   selectObjs.value = objs.map(({ id }) => id);
-  multiple.value = !objs.length;
 };
 
 const handleDelete = async (ids: string[]) => {

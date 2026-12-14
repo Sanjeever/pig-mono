@@ -66,6 +66,8 @@ export default {
     generationFailed: 'Generation Failed',
   },
   table: {
+    source: 'Data source',
+    defaultSource: 'Default data source',
     index: '#',
     importTableTip: ' import Table',
     id: 'id',
