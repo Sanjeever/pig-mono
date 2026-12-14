@@ -15,7 +15,7 @@
         :placeholder="$t('password.accountPlaceholder1')"
         v-model="state.ruleForm.username"
         clearable
-        autocomplete="off"
+        autocomplete="username"
         class="transition-all duration-200 rounded-md login-input h-11"
       >
         <template #prefix>
@@ -33,7 +33,7 @@
         :placeholder="$t('password.accountPlaceholder2')"
         v-model="state.ruleForm.password"
         class="transition-all duration-200 rounded-md login-input h-11"
-        autocomplete="off"
+        autocomplete="current-password"
       >
         <template #prefix>
           <el-icon class="text-gray-400 el-input__icon dark:text-slate-500">
@@ -53,7 +53,7 @@
 
     <!-- 验证码输入框（条件渲染） -->
     <el-form-item class="mb-6 login-animation2" prop="code" v-if="verifyImageEnable">
-      <div class="flex gap-3">
+      <div class="flex w-full gap-3">
         <el-input
           name="code"
           maxlength="4"
@@ -125,7 +125,7 @@
 
     <!-- 服务协议提示 -->
     <div v-if="siteConfig.privacyTip" class="flex items-center justify-center">
-      <span class="text-xs leading-relaxed text-center text-gray-400 dark:text-slate-500" v-html="privacyTip"> </span>
+      <span class="text-xs leading-relaxed text-center text-[var(--next-text-color-secondary)] dark:text-slate-300" v-html="privacyTip"> </span>
     </div>
   </el-form>
 </template>

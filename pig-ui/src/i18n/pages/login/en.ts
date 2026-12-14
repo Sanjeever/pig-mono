@@ -58,7 +58,7 @@ export default {
     mobileLabel: 'Mobile Number',
     codeLabel: 'Verification Code',
     placeholder1: 'Please enter mobile number',
-    placeholder2: 'Please enter verification code',
+    placeholder2: 'Verification code',
     signIn: 'Sign In',
     btnText: 'Sign in',
     backToLogin: 'Back to Password Login',
