@@ -9,11 +9,11 @@
     </div>
     <template #dropdown>
       <el-dropdown-menu>
-        <el-dropdown-item v-if="siteConfig.darkModeEnable" command="theme">
+        <el-dropdown-item command="theme">
           <el-icon class="mr5"><i class="icon-skin iconfont"></i></el-icon>
           {{ $t('user.theme') }}
         </el-dropdown-item>
-        <el-dropdown-item v-if="siteConfig.i18nEnable" :divided="siteConfig.darkModeEnable" command="language">
+        <el-dropdown-item v-if="siteConfig.i18nEnable" divided command="language">
           <el-icon class="mr5">
             <i class="iconfont" :class="state.disabledI18n === 'en' ? 'icon-fuhao-yingwen' : 'icon-fuhao-zhongwen'"></i>
           </el-icon>

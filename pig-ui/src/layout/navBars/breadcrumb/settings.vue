@@ -5,82 +5,22 @@
       v-model="getThemeConfig.isDrawer"
       direction="rtl"
       destroy-on-close
-      size="260px"
+      size="min(360px, 100vw)"
       @close="onDrawerClose"
     >
       <el-scrollbar class="layout-breadcrumb-seting-bar">
-        <!-- 布局切换 -->
-        <el-divider content-position="left">{{ $t('layout.sixTitle') }}</el-divider>
-        <div class="layout-drawer-content-flex">
-          <!-- defaults 布局 -->
-          <div class="layout-drawer-content-item" @click="onSetLayout('defaults')">
-            <section class="el-container el-circular" :class="{ 'drawer-layout-active': getThemeConfig.layout === 'defaults' }">
-              <aside class="el-aside" style="width: 20px"></aside>
-              <section class="el-container is-vertical">
-                <header class="el-header" style="height: 10px"></header>
-                <main class="el-main"></main>
-              </section>
-            </section>
-            <div class="layout-tips-warp" :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'defaults' }">
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('layout.sixDefaults') }}</p>
-              </div>
-            </div>
-          </div>
-          <!-- classic 布局 -->
-          <div class="layout-drawer-content-item" @click="onSetLayout('classic')">
-            <section class="el-container is-vertical el-circular" :class="{ 'drawer-layout-active': getThemeConfig.layout === 'classic' }">
-              <header class="el-header" style="height: 10px"></header>
-              <section class="el-container">
-                <aside class="el-aside" style="width: 20px"></aside>
-                <section class="el-container is-vertical">
-                  <main class="el-main"></main>
-                </section>
-              </section>
-            </section>
-            <div class="layout-tips-warp" :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'classic' }">
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('layout.sixClassic') }}</p>
-              </div>
-            </div>
-          </div>
-          <!-- transverse 布局 -->
-          <div class="layout-drawer-content-item" @click="onSetLayout('transverse')">
-            <section class="el-container is-vertical el-circular" :class="{ 'drawer-layout-active': getThemeConfig.layout === 'transverse' }">
-              <header class="el-header" style="height: 10px"></header>
-              <section class="el-container">
-                <section class="el-container is-vertical">
-                  <main class="el-main"></main>
-                </section>
-              </section>
-            </section>
-            <div class="layout-tips-warp" :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'transverse' }">
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('layout.sixTransverse') }}</p>
-              </div>
-            </div>
-          </div>
-          <!-- columns 布局 -->
-          <div class="layout-drawer-content-item" @click="onSetLayout('columns')">
-            <section class="el-container el-circular" :class="{ 'drawer-layout-active': getThemeConfig.layout === 'columns' }">
-              <aside class="el-aside-dark" style="width: 10px"></aside>
-              <aside class="el-aside" style="width: 20px"></aside>
-              <section class="el-container is-vertical">
-                <header class="el-header" style="height: 10px"></header>
-                <main class="el-main"></main>
-              </section>
-            </section>
-            <div class="layout-tips-warp" :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'columns' }">
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('layout.sixColumns') }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 全局主题 -->
         <el-divider content-position="left">{{ $t('layout.oneTitle') }}</el-divider>
+        <div class="layout-breadcrumb-seting-bar-flex mt15">
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.sixTitle') }}</div>
+          <el-select :model-value="getThemeConfig.layout" :aria-label="$t('layout.sixTitle')" style="width: 154px" @change="onSetLayout">
+            <el-option :label="$t('layout.sixDefaults')" value="defaults" />
+            <el-option :label="$t('layout.sixClassic')" value="classic" />
+            <el-option :label="$t('layout.sixTransverse')" value="transverse" />
+            <el-option :label="$t('layout.sixColumns')" value="columns" />
+          </el-select>
+        </div>
         <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">primary</div>
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.primaryColor') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-color-picker v-model="getThemeConfig.primary" @change="onColorPickerChange" :disabled="getThemeConfig.isDark"> </el-color-picker>
           </div>
@@ -162,54 +102,55 @@
         </div>
 
         <!-- 分栏设置 -->
-        <el-divider content-position="left" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">{{
-          $t('layout.twoColumnsTitle')
-        }}</el-divider>
-        <div class="layout-breadcrumb-seting-bar-flex" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoColumnsMenuBar') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-color-picker
-              v-model="getThemeConfig.columnsMenuBar"
-              @change="onBgColorPickerChange('columnsMenuBar')"
-              :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
-            >
-            </el-color-picker>
+        <template v-if="getThemeConfig.layout === 'columns'">
+          <el-divider content-position="left" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">{{
+            $t('layout.twoColumnsTitle')
+          }}</el-divider>
+          <div class="layout-breadcrumb-seting-bar-flex" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoColumnsMenuBar') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-color-picker
+                v-model="getThemeConfig.columnsMenuBar"
+                @change="onBgColorPickerChange('columnsMenuBar')"
+                :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
+              >
+              </el-color-picker>
+            </div>
           </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoColumnsMenuBarColor') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-color-picker
-              v-model="getThemeConfig.columnsMenuBarColor"
-              @change="onBgColorPickerChange('columnsMenuBarColor')"
-              :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
-            >
-            </el-color-picker>
+          <div class="layout-breadcrumb-seting-bar-flex" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoColumnsMenuBarColor') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-color-picker
+                v-model="getThemeConfig.columnsMenuBarColor"
+                @change="onBgColorPickerChange('columnsMenuBarColor')"
+                :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
+              >
+              </el-color-picker>
+            </div>
           </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt14" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoIsColumnsMenuBarColorGradual') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch
-              v-model="getThemeConfig.isColumnsMenuBarColorGradual"
-              size="small"
-              @change="onColumnsMenuBarGradualChange"
-              :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
-            ></el-switch>
+          <div class="layout-breadcrumb-seting-bar-flex mt14" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoIsColumnsMenuBarColorGradual') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-switch
+                v-model="getThemeConfig.isColumnsMenuBarColorGradual"
+                size="small"
+                @change="onColumnsMenuBarGradualChange"
+                :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
+              ></el-switch>
+            </div>
           </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt14" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoIsColumnsMenuHoverPreload') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch
-              v-model="getThemeConfig.isColumnsMenuHoverPreload"
-              size="small"
-              @change="onColumnsMenuHoverPreloadChange"
-              :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
-            ></el-switch>
+          <div class="layout-breadcrumb-seting-bar-flex mt14" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.twoIsColumnsMenuHoverPreload') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-switch
+                v-model="getThemeConfig.isColumnsMenuHoverPreload"
+                size="small"
+                @change="onColumnsMenuHoverPreloadChange"
+                :disabled="getThemeConfig.isDark || getThemeConfig.layout !== 'columns'"
+              ></el-switch>
+            </div>
           </div>
-        </div>
-
+        </template>
         <!-- 界面设置 -->
         <el-divider content-position="left">{{ $t('layout.threeTitle') }}</el-divider>
         <div class="layout-breadcrumb-seting-bar-flex" :style="{ opacity: getThemeConfig.layout === 'transverse' ? 0.5 : 1 }">
@@ -240,7 +181,7 @@
             <el-switch v-model="getThemeConfig.isFixedHeader" size="small" @change="onIsFixedHeaderChange"></el-switch>
           </div>
         </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15" :style="{ opacity: getThemeConfig.layout !== 'classic' ? 0.5 : 1 }">
+        <div v-if="getThemeConfig.layout === 'classic'" class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.threeIsClassicSplitMenu') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-switch
@@ -295,7 +236,10 @@
             ></el-switch>
           </div>
         </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15">
+        <div
+          v-if="getThemeConfig.isBreadcrumb && ['defaults', 'columns'].includes(getThemeConfig.layout)"
+          class="layout-breadcrumb-seting-bar-flex mt15"
+        >
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsBreadcrumbIcon') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-switch v-model="getThemeConfig.isBreadcrumbIcon" size="small" @change="setLocalThemeConfig"></el-switch>
@@ -307,30 +251,32 @@
             <el-switch v-model="getThemeConfig.isTagsview" size="small" @change="setLocalThemeConfig"></el-switch>
           </div>
         </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsTagsviewIcon') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch v-model="getThemeConfig.isTagsviewIcon" size="small" @change="setLocalThemeConfig"></el-switch>
+        <template v-if="getThemeConfig.isTagsview">
+          <div class="layout-breadcrumb-seting-bar-flex mt15">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsTagsviewIcon') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-switch v-model="getThemeConfig.isTagsviewIcon" size="small" @change="setLocalThemeConfig"></el-switch>
+            </div>
           </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsCacheTagsView') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch v-model="getThemeConfig.isCacheTagsView" size="small" @change="setLocalThemeConfig"></el-switch>
+          <div class="layout-breadcrumb-seting-bar-flex mt15">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsCacheTagsView') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-switch v-model="getThemeConfig.isCacheTagsView" size="small" @change="setLocalThemeConfig"></el-switch>
+            </div>
           </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15" :style="{ opacity: isMobile ? 0.5 : 1 }">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsSortableTagsView') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch v-model="getThemeConfig.isSortableTagsView" :disabled="isMobile" size="small" @change="onSortableTagsViewChange"></el-switch>
+          <div class="layout-breadcrumb-seting-bar-flex mt15" :style="{ opacity: isMobile ? 0.5 : 1 }">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsSortableTagsView') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-switch v-model="getThemeConfig.isSortableTagsView" :disabled="isMobile" size="small" @change="onSortableTagsViewChange"></el-switch>
+            </div>
           </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsShareTagsView') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch v-model="getThemeConfig.isShareTagsView" size="small" @change="onShareTagsViewChange"></el-switch>
+          <div class="layout-breadcrumb-seting-bar-flex mt15">
+            <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsShareTagsView') }}</div>
+            <div class="layout-breadcrumb-seting-bar-flex-value">
+              <el-switch v-model="getThemeConfig.isShareTagsView" size="small" @change="onShareTagsViewChange"></el-switch>
+            </div>
           </div>
-        </div>
+        </template>
         <div class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsFooter') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
@@ -357,7 +303,7 @@
         </div>
         <!-- 其它设置 -->
         <el-divider content-position="left">{{ $t('layout.fiveTitle') }}</el-divider>
-        <div class="layout-breadcrumb-seting-bar-flex mt15">
+        <div v-if="getThemeConfig.isTagsview" class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fiveTagsStyle') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-select v-model="getThemeConfig.tagsStyle" placeholder="请选择" style="width: 90px" @change="setLocalThemeConfig">
@@ -377,7 +323,7 @@
             </el-select>
           </div>
         </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
+        <div v-if="getThemeConfig.layout === 'columns'" class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fiveColumnsAsideStyle') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-select
@@ -392,7 +338,7 @@
             </el-select>
           </div>
         </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15 mb27" :style="{ opacity: getThemeConfig.layout !== 'columns' ? 0.5 : 1 }">
+        <div v-if="getThemeConfig.layout === 'columns'" class="layout-breadcrumb-seting-bar-flex mt15 mb27">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fiveColumnsAsideLayout') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-select
@@ -408,7 +354,6 @@
           </div>
         </div>
         <div class="copy-config">
-          <el-alert :title="$t('layout.tipText')" type="warning" :closable="false"> </el-alert>
           <el-button class="copy-config-btn" type="primary" ref="copyConfigBtnRef" @click="onCopyConfigClick">
             <el-icon class="mr5">
               <ele-CopyDocument />
@@ -602,8 +547,7 @@ const setDispatchThemeConfig = () => {
   setLocalThemeConfigStyle();
 };
 const setLocalThemeConfig = () => {
-  Local.remove('themeConfig');
-  Local.set('themeConfig', getThemeConfig.value);
+  Local.set('themeConfig', { ...getThemeConfig.value, isDrawer: false });
 };
 
 const setLocalThemeConfigStyle = () => {
@@ -619,17 +563,13 @@ const onCopyConfigClick = () => {
 };
 
 const onResetConfigClick = () => {
-  Local.clear();
+  for (const key of ['themeConfig', 'themeConfigStyle', 'frequency', 'oldLayout']) Local.remove(key);
   window.location.reload();
-  // @ts-ignore
-  Local.set('version', __VERSION__);
 };
 
 const onComponentSizeChange = (size: string) => {
-  Local.remove('themeConfig');
   themeConfig.value.globalComponentSize = size;
-  Local.set('themeConfig', themeConfig.value);
-  getThemeConfig.value.isDrawer = false;
+  setLocalThemeConfig();
   window.location.reload();
 };
 
@@ -690,116 +630,6 @@ defineExpose({ openDrawer });
     &-label {
       flex: 1;
       color: var(--el-text-color-primary);
-    }
-  }
-  .layout-drawer-content-flex {
-    overflow: hidden;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    margin: 0 -5px;
-    .layout-drawer-content-item {
-      width: 50%;
-      height: 70px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      position: relative;
-      padding: 5px;
-      .el-container {
-        height: 100%;
-        .el-aside-dark {
-          background-color: var(--next-color-seting-header);
-        }
-        .el-aside {
-          background-color: var(--next-color-seting-aside);
-        }
-        .el-header {
-          background-color: var(--next-color-seting-header);
-        }
-        .el-main {
-          background-color: var(--next-color-seting-main);
-        }
-      }
-      .el-circular {
-        border-radius: 2px;
-        overflow: hidden;
-        border: 1px solid transparent;
-        transition: all 0.3s ease-in-out;
-      }
-      .drawer-layout-active {
-        border: 1px solid;
-        border-color: var(--el-color-primary);
-      }
-      .layout-tips-warp,
-      .layout-tips-warp-active {
-        transition: all 0.3s ease-in-out;
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        border: 1px solid;
-        border-color: var(--el-color-primary-light-5);
-        border-radius: 100%;
-        padding: 4px;
-        .layout-tips-box {
-          transition: inherit;
-          width: 30px;
-          height: 30px;
-          z-index: 9;
-          border: 1px solid;
-          border-color: var(--el-color-primary-light-5);
-          border-radius: 100%;
-          .layout-tips-txt {
-            transition: inherit;
-            position: relative;
-            top: 5px;
-            font-size: 12px;
-            line-height: 1;
-            letter-spacing: 2px;
-            white-space: nowrap;
-            color: var(--el-color-primary-light-5);
-            text-align: center;
-            transform: rotate(30deg);
-            left: -1px;
-            background-color: var(--next-color-seting-main);
-            width: 32px;
-            height: 17px;
-            line-height: 17px;
-          }
-        }
-      }
-      .layout-tips-warp-active {
-        border: 1px solid;
-        border-color: var(--el-color-primary);
-        .layout-tips-box {
-          border: 1px solid;
-          border-color: var(--el-color-primary);
-          .layout-tips-txt {
-            color: var(--el-color-primary) !important;
-            background-color: var(--next-color-seting-main) !important;
-          }
-        }
-      }
-      &:hover {
-        .el-circular {
-          transition: all 0.3s ease-in-out;
-          border: 1px solid;
-          border-color: var(--el-color-primary);
-        }
-        .layout-tips-warp {
-          transition: all 0.3s ease-in-out;
-          border-color: var(--el-color-primary);
-          .layout-tips-box {
-            transition: inherit;
-            border-color: var(--el-color-primary);
-            .layout-tips-txt {
-              transition: inherit;
-              color: var(--el-color-primary) !important;
-              background-color: var(--next-color-seting-main) !important;
-            }
-          }
-        }
-      }
     }
   }
   .copy-config {

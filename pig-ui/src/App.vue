@@ -63,7 +63,7 @@ if (cached) {
     }
     Local.set('themeConfig', cached);
   }
-  storesThemeConfig.setThemeConfig({ themeConfig: { ...defaults, ...cached } });
+  storesThemeConfig.setThemeConfig({ themeConfig: { ...defaults, ...cached, isDrawer: false } });
   document.documentElement.style.cssText = Local.get('themeConfigStyle') || '';
 }
 

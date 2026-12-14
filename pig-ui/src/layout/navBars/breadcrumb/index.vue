@@ -127,11 +127,6 @@ onUnmounted(() => {
   .more-menu-wrapper {
     display: flex;
     align-items: center;
-
-    // 响应式：小屏幕时隐藏More组件
-    @media (max-width: 768px) {
-      display: none;
-    }
   }
 }
 </style>
