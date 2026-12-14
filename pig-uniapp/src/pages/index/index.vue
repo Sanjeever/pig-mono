@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { onLoad } from '@dcloudio/uni-app';
-// #ifdef MP-WEIXIN
-import WdButton from '@wot-ui/ui/components/wd-button/wd-button.vue';
-// #endif
+import { $u, useTheme } from 'uview-pro';
+import { computed } from 'vue';
 import { useSessionStore } from '../../store/session';
 
 const session = useSessionStore();
+const { cssVars } = useTheme();
+const cssVarsStyle = computed(() => $u.toStyle(cssVars.value));
 
 onLoad(async () => {
   await session.load();
@@ -25,8 +26,8 @@ function authorizeMini(event: { detail: { code?: string } }) {
 </script>
 
 <template>
-  <view class="mx-auto max-w-md px-5 py-8">
-    <view class="account-panel" :aria-busy="session.busy">
+  <view class="account-page px-5 py-8" :style="cssVarsStyle">
+    <view class="account-panel mx-auto max-w-md" :aria-busy="session.busy">
       <text class="block text-xl font-semibold" role="heading" aria-level="1">{{ session.user ? '我的账号' : '登录' }}</text>
       <view v-if="session.user" class="my-6">
         <text class="block text-lg font-medium">{{ session.user.nickname || session.user.username }}</text>
@@ -47,9 +48,9 @@ function authorizeMini(event: { detail: { code?: string } }) {
         <!-- #endif -->
         <!-- #ifdef MP-WEIXIN -->
         <view class="mt-5">
-          <WdButton block size="large" variant="plain" :disabled="session.busy" @click="session.user ? session.signOut() : session.load()">
+          <u-button plain :disabled="session.busy" @click="session.user ? session.signOut() : session.load()">
             {{ session.user ? '退出登录' : '重试' }}
-          </WdButton>
+          </u-button>
         </view>
         <!-- #endif -->
       </template>
@@ -59,7 +60,7 @@ function authorizeMini(event: { detail: { code?: string } }) {
         <!-- #endif -->
         <!-- #ifdef MP-WEIXIN -->
         <view class="mt-5">
-          <WdButton block size="large" :disabled="session.busy" open-type="getPhoneNumber" @getphonenumber="authorizeMini">手机号授权登录</WdButton>
+          <u-button type="primary" :disabled="session.busy" open-type="getPhoneNumber" @getphonenumber="authorizeMini">手机号授权登录</u-button>
         </view>
         <!-- #endif -->
       </template>
@@ -67,24 +68,30 @@ function authorizeMini(event: { detail: { code?: string } }) {
   </view>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+.account-page {
+  min-height: calc(100vh - var(--window-top, 0px));
+  background: $u-bg-color;
+  color: $u-main-color;
+}
+
 .account-panel {
   padding: 24px;
-  background: #fff;
-  border: 1px solid #e1e5eb;
+  background: $u-bg-white;
+  border: 1px solid $u-divider-color;
   border-radius: 16px;
 }
 
 .account-name {
   display: block;
   margin-top: 4px;
-  color: #536276;
+  color: $u-content-color;
 }
 
 .account-error {
   display: block;
   margin-top: 16px;
-  color: #9f2424;
+  color: $u-type-error;
   font-size: 14px;
 }
 
@@ -109,18 +116,18 @@ function authorizeMini(event: { detail: { code?: string } }) {
 }
 
 .account-action:focus-visible {
-  outline: 2px solid #1749b3;
+  outline: 2px solid $u-type-primary;
   outline-offset: 3px;
 }
 
 .primary {
-  background: #1749b3;
-  color: #fff;
+  background: $u-type-primary;
+  color: $u-white-color;
 }
 
 .secondary {
-  border-color: #c7cfdb;
-  background: #fff;
-  color: #18212e;
+  border-color: $u-border-color;
+  background: $u-bg-white;
+  color: $u-main-color;
 }
 </style>

@@ -181,12 +181,12 @@ importers:
       '@dcloudio/uni-mp-weixin':
         specifier: 3.0.0-5020620260917001
         version: 3.0.0-5020620260917001(debug@4.4.3(supports-color@5.5.0))(postcss@8.5.6)(rollup@4.14.3)(supports-color@5.5.0)(vue@3.4.21(typescript@5.8.3))
-      '@wot-ui/ui':
-        specifier: 2.5.1
-        version: 2.5.1(vue@3.4.21(typescript@5.8.3))
       pinia:
         specifier: 2.0.36
         version: 2.0.36(typescript@5.8.3)(vue@3.4.21(typescript@5.8.3))
+      uview-pro:
+        specifier: 0.6.24
+        version: 0.6.24
       vue:
         specifier: ^3.4.21
         version: 3.4.21(typescript@5.8.3)
@@ -2167,12 +2167,6 @@ packages:
   '@vue/shared@3.5.22':
     resolution: {integrity: sha512-F4yc6palwq3TT0u+FYf0Ns4Tfl9GRFURDN2gWG7L1ecIaS/4fCIuFOjMTnCyjsu/OK6vaDKLCrGAa+KvvH+h4w==}
 
-  '@wot-ui/ui@2.5.1':
-    resolution: {integrity: sha512-dqTR5Ztx1FaXHj/AEiYLAGtqcNARamZSAY7uqY0Vi7Votx04aL0S0Ye50ipqOmCWT/kvcxqAwJiy7+Jn7dumQg==}
-    engines: {HBuilderX: ^3.8.7}
-    peerDependencies:
-      vue: '>=3.2.47'
-
   accepts@1.3.8:
     resolution: {integrity: sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==}
     engines: {node: '>= 0.6'}
@@ -3643,6 +3637,10 @@ packages:
   utils-merge@1.0.1:
     resolution: {integrity: sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==}
     engines: {node: '>= 0.4.0'}
+
+  uview-pro@0.6.24:
+    resolution: {integrity: sha512-0VfRRe+fN53CepqF1e8kogoDKZTwgZX37QWs24Z1yrZLfa4rA8E0BTSsquo388Sclx5zDSImPtymQ4iZdKC5Fw==}
+    engines: {HBuilderX: ^4.07, uni-app: ^4.07, uni-app-x: ''}
 
   vary@1.1.2:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
@@ -6181,10 +6179,6 @@ snapshots:
 
   '@vue/shared@3.5.22': {}
 
-  '@wot-ui/ui@2.5.1(vue@3.4.21(typescript@5.8.3))':
-    dependencies:
-      vue: 3.4.21(typescript@5.8.3)
-
   accepts@1.3.8:
     dependencies:
       mime-types: 2.1.35
@@ -7715,6 +7709,8 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   utils-merge@1.0.1: {}
+
+  uview-pro@0.6.24: {}
 
   vary@1.1.2: {}
 

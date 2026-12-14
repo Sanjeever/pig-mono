@@ -2,10 +2,10 @@
 export default {};
 </script>
 
-<style>
+<style lang="scss">
+@import 'uview-pro/index.scss';
+
 page {
-  background: #f5f6f8;
-  color: #18212e;
   font-family: system-ui, sans-serif;
 }
 </style>
