@@ -315,30 +315,14 @@ const getDeptData = async () => {
   }
 };
 
-/**
- * 获取岗位列表
- * @description 加载所有岗位，新增时默认选择第一个
- */
 const getPostData = async () => {
   const { data } = await postList();
   postData.value = data;
-  // 默认选择第一个
-  if (!dataForm.userId) {
-    dataForm.post = [data[0].postId];
-  }
 };
 
-/**
- * 获取角色列表
- * @description 加载所有角色，新增时默认选择第一个
- */
 const getRoleData = async () => {
   const { data } = await roleList();
   roleData.value = data;
-  // 默认选择第一个
-  if (!dataForm.userId) {
-    dataForm.role = [data[0].roleId];
-  }
 };
 
 // 暴露变量
