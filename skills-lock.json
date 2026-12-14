@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "uview-pro": {
+      "commit": "b770337af9089ca3a30828b22f7dc96d65d38ceb",
+      "computedHash": "88593f6c4096f04705a60704b546e318b928a422aef92cca2b1e8d338bc591b1",
+      "skillPath": "skills/uview-pro/SKILL.md",
+      "source": "uview-pro/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
