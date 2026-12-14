@@ -103,6 +103,7 @@ declare interface ThemeConfigState {
     isGrayscale: boolean;
     isInvert: boolean;
     isDark: boolean;
+    colorMode: 'system' | 'light' | 'dark';
     isWartermark: boolean;
     wartermarkText: string;
     quickLinkNum: number;

@@ -19,21 +19,20 @@
     </el-dropdown>
 
     <!-- 主题切换 -->
-    <el-tooltip
-      v-if="isDarkModeEnabled"
-      :content="themeConfig.isDark ? t('control.toggleLightMode') : t('control.toggleDarkMode')"
-      placement="bottom"
-    >
-      <div
-        class="flex items-center justify-center transition-colors rounded-lg cursor-pointer w-9 h-9 backdrop-blur-sm bg-white/80 dark:bg-slate-800/80 hover:bg-gray-100 dark:hover:bg-slate-700"
-        @click="onThemeClick"
-      >
-        <el-icon :size="18" class="text-gray-600 dark:text-slate-300">
-          <ele-Moon v-if="!themeConfig.isDark" />
-          <ele-Sunny v-else />
-        </el-icon>
-      </div>
-    </el-tooltip>
+    <el-dropdown v-if="isDarkModeEnabled" trigger="click" @command="onThemeChange">
+      <button type="button" class="w-9 h-9 flex items-center justify-center rounded-md" :aria-label="t('control.appearance')">
+        <el-icon :size="18"
+          ><ele-Monitor v-if="themeConfig.colorMode === 'system'" /><ele-Moon v-else-if="themeConfig.isDark" /><ele-Sunny v-else
+        /></el-icon>
+      </button>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <el-dropdown-item v-for="mode in ['system', 'light', 'dark']" :key="mode" :command="mode" :disabled="themeConfig.colorMode === mode">{{
+            t('control.' + mode)
+          }}</el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
   </div>
 </template>
 
@@ -42,7 +41,6 @@ import { useThemeConfig } from '/@/stores/themeConfig';
 import { useI18n } from 'vue-i18n';
 import { Local } from '/@/utils/storage';
 import other from '/@/utils/other';
-import { useDark } from '@vueuse/core';
 
 // 定义变量内容
 const storesThemeConfig = useThemeConfig();
@@ -71,26 +69,8 @@ const onLanguageChange = (lang: string) => {
   other.useTitle();
 };
 
-// 主题切换
-const isDark = useDark();
-const onThemeClick = () => {
-  if (!isDarkModeEnabled.value) return; // 如果未启用暗黑模式，直接返回
-
-  const body = document.documentElement as HTMLElement;
-  themeConfig.value.isDark = !themeConfig.value.isDark;
-
-  if (themeConfig.value.isDark) {
-    body.setAttribute('data-theme', 'dark');
-    body.classList.add('dark');
-    isDark.value = true;
-  } else {
-    body.classList.remove('dark');
-    body.setAttribute('data-theme', 'light');
-    isDark.value = false;
-  }
-
-  // 保存主题配置
-  Local.remove('themeConfig');
+const onThemeChange = (mode: 'system' | 'dark' | 'light') => {
+  themeConfig.value.colorMode = mode;
   Local.set('themeConfig', themeConfig.value);
 };
 
@@ -118,7 +98,6 @@ const initLanguage = () => {
 // 修改 onMounted 钩子
 onMounted(() => {
   initLanguage();
-  isDark.value = themeConfig.value.isDark;
 });
 </script>
 

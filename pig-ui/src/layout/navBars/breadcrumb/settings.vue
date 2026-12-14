@@ -85,10 +85,12 @@
             <el-color-picker v-model="getThemeConfig.primary" @change="onColorPickerChange" :disabled="getThemeConfig.isDark"> </el-color-picker>
           </div>
         </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('layout.fourIsDark') }}</div>
+        <div v-if="siteConfig.darkModeEnable" class="layout-breadcrumb-seting-bar-flex mt15">
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('control.appearance') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch v-model="getThemeConfig.isDark" size="small" @change="onAddDarkChange"></el-switch>
+            <el-select v-model="getThemeConfig.colorMode" :aria-label="$t('control.appearance')" style="width: 134px" @change="setLocalThemeConfig">
+              <el-option v-for="mode in ['system', 'light', 'dark']" :key="mode" :label="$t('control.' + mode)" :value="mode" />
+            </el-select>
           </div>
         </div>
         <div class="layout-breadcrumb-seting-bar-flex mt15">
@@ -437,7 +439,7 @@ import Watermark from '/@/utils/wartermark';
 import commonFunction from '/@/utils/commonFunction';
 import mittBus from '/@/utils/mitt';
 import { useUserInfo } from '/@/stores/userInfo';
-import { useDark, useMediaQuery, useTimeoutFn, watchImmediate } from '@vueuse/core';
+import { useMediaQuery, useTimeoutFn, watchImmediate } from '@vueuse/core';
 
 const { locale } = useI18n();
 const { themeConfig } = storeToRefs(useThemeConfig());
@@ -559,21 +561,6 @@ const onAddFilterChange = (attr: string) => {
   appEle.setAttribute('style', `filter: ${cssAttr}`);
   setLocalThemeConfig();
 };
-// 深色模式
-const isDark = useDark();
-const onAddDarkChange = () => {
-  const body = document.documentElement as HTMLElement;
-  if (getThemeConfig.value.isDark) {
-    body.setAttribute('data-theme', 'dark');
-    // body 再增加一个 dark : true 的class ,用于tailwindcss 判断是否是深色
-    body.classList.add('dark');
-    isDark.value = true;
-  } else {
-    body.classList.remove('dark');
-    body.setAttribute('data-theme', 'light');
-    isDark.value = false;
-  }
-};
 // 水印
 const onWartermarkChange = () => {
   setLocalThemeConfig();
@@ -662,7 +649,6 @@ const { start: startInitialStyleSync } = useTimeoutFn(
     onColorPickerChange();
     if (getThemeConfig.value.isGrayscale) onAddFilterChange('grayscale');
     if (getThemeConfig.value.isInvert) onAddFilterChange('invert');
-    onAddDarkChange();
     if (Local.get('themeConfig')) locale.value = Local.get('themeConfig').globalI18n;
     initSetStyle();
   },

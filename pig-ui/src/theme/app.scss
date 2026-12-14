@@ -4,7 +4,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  outline: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 2px;
 }
 
 :root {
@@ -15,26 +19,26 @@
   --transition-slow: 300ms;
   --transition-function: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Color System - Base Colors (Slate)
+  /* Color System - Base Colors
   ------------------------------- */
   --next-color-white: #ffffff;
   --next-color-black: #000000;
-  --next-text-color: #1e293b;
-  --next-text-color-regular: #64748b;
-  --next-text-color-secondary: #94a3b8;
-  --next-text-color-placeholder: #cbd5e1;
+  --next-text-color: #171717;
+  --next-text-color-regular: #404040;
+  --next-text-color-secondary: #737373;
+  --next-text-color-placeholder: #a3a3a3;
 
   /* Background Colors
   ------------------------------- */
-  --next-bg-main-color: #f8fafc;
+  --next-bg-main-color: #fafafa;
   --next-bg-color: #ffffff;
-  --next-bg-color-page: #f1f5f9;
+  --next-bg-color-page: #fafafa;
   --next-bg-color-overlay: rgba(0, 0, 0, 0.5);
 
   /* Border Colors
   ------------------------------- */
-  --next-border-color: #e2e8f0;
-  --next-border-color-light: #e2e8f0;
+  --next-border-color: #e5e5e5;
+  --next-border-color-light: #ededed;
   --next-border-color-lighter: #f1f5f9;
   --next-border-color-extra-light: #f8fafc;
 
@@ -42,8 +46,8 @@
   ------------------------------- */
   --border-radius-sm: 4px;
   --border-radius-md: 6px;
-  --border-radius-lg: 12px;
-  --border-radius-xl: 16px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 12px;
   --border-radius-full: 9999px;
 
   /* Elevation System (Shadows)
@@ -82,7 +86,7 @@
   /* Interactive States
   ------------------------------- */
   --next-color-dark-hover: rgba(0, 0, 0, 0.04);
-  --next-color-menu-hover: #f8fafc;
+  --next-color-menu-hover: #f5f5f5;
   --next-color-user-hover: rgba(0, 0, 0, 0.03);
   --next-color-hover-bg: rgba(0, 0, 0, 0.02);
 
@@ -126,7 +130,7 @@ body,
   }
   .layout-aside {
     background: var(--next-bg-menuBar);
-    box-shadow: var(--shadow-sm);
+    border-right: 1px solid var(--next-border-color);
     height: inherit;
     position: relative;
     z-index: 1;
@@ -178,11 +182,7 @@ body,
       height: 100%;
       border-radius: var(--border-radius-md);
       overflow: hidden;
-      box-shadow: var(--shadow-xs);
-      transition: box-shadow var(--transition-base) var(--transition-function);
-      &:hover {
-        box-shadow: var(--shadow-sm);
-      }
+      border: 1px solid var(--next-border-color);
     }
   }
   // 用于界面高度自适应，主视图区 main 的内边距，用于 iframe

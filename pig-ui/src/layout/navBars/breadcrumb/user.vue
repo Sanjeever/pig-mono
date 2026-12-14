@@ -1,14 +1,17 @@
 <template>
   <div class="flex items-center justify-end pr-[15px]" :style="{ flex: layoutUserFlexNum }">
     <!-- 全局搜索 -->
-    <div
-      class="px-2 md:px-[6px] lg:px-2 cursor-pointer text-[var(--next-bg-topBarColor)] h-[50px] leading-[50px] flex items-center transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]"
+    <button
+      type="button"
+      class="px-2 text-[var(--next-bg-topBarColor)] h-8 flex items-center gap-2 rounded-md hover:bg-[var(--next-color-user-hover)]"
+      :aria-label="$t('user.title2')"
+      aria-keyshortcuts="Control+k Meta+k"
       @click="onSearchClick"
     >
-      <el-icon :title="$t('user.title2')" :size="18">
-        <ele-Search />
-      </el-icon>
-    </div>
+      <el-icon :title="$t('user.title2')" :size="17"><ele-Search /></el-icon>
+      <span v-if="themeConfig.layout === 'defaults'" class="hidden lg:inline text-sm">{{ $t('user.title2') }}</span>
+      <kbd v-if="themeConfig.layout === 'defaults'" class="hidden lg:inline border rounded px-1 text-xs">{{ shortcut }}</kbd>
+    </button>
     <!-- 通知消息 -->
     <div
       class="px-2 md:px-[6px] lg:px-2 cursor-pointer text-[var(--next-bg-topBarColor)] h-[50px] leading-[50px] flex items-center transition-colors duration-300 hover:bg-[var(--next-color-user-hover)]"
@@ -87,6 +90,7 @@
 
 <script setup lang="ts" name="layoutBreadcrumbUser">
 import { logout } from '/@/api/login';
+import { useEventListener } from '@vueuse/core';
 import { ElMessageBox } from 'element-plus';
 import { useI18n } from 'vue-i18n';
 import { useUserInfo } from '/@/stores/userInfo';
@@ -180,9 +184,14 @@ const onHandleCommandClick = (path: string) => {
   }
 };
 
-const onSearchClick = () => {
-  searchRef.value.openSearch();
-};
+const onSearchClick = () => searchRef.value?.openSearch();
+const shortcut = navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K';
+useEventListener(window, 'keydown', (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !themeConfig.value.isLockScreen) {
+    event.preventDefault();
+    onSearchClick();
+  }
+});
 
 const onDeptChange = async (deptId: string) => {
   try {

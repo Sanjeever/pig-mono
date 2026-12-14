@@ -15,7 +15,8 @@ export const useThemeConfig = defineStore('themeConfig', {
        * 全局主题
        */
       // 默认 primary 主题颜色
-      primary: '#2E5CF6',
+      primary: '#2563EB',
+      colorMode: 'system',
       // 是否开启深色模式
       isDark: false,
 
@@ -23,9 +24,9 @@ export const useThemeConfig = defineStore('themeConfig', {
        * 顶栏设置
        */
       // 默认顶栏导航背景颜色
-      topBar: '#2E5CF6',
+      topBar: '#FFFFFF',
       // 默认顶栏导航字体颜色
-      topBarColor: '#FFFFFF',
+      topBarColor: '#404040',
       // 是否开启顶栏背景颜色渐变
       isTopBarColorGradual: false,
 
@@ -35,7 +36,7 @@ export const useThemeConfig = defineStore('themeConfig', {
       // 默认菜单导航背景颜色
       menuBar: '#FFFFFF',
       // 默认菜单导航字体颜色
-      menuBarColor: '#475569',
+      menuBarColor: '#404040',
       // 默认菜单高亮背景色
       menuBarActiveColor: '#eff6ff',
       // 是否开启菜单背景颜色渐变
@@ -81,7 +82,7 @@ export const useThemeConfig = defineStore('themeConfig', {
       // 是否开启 Breadcrumb，强制经典、横向布局不显示
       isBreadcrumb: true,
       // 是否开启 Tagsview
-      isTagsview: true,
+      isTagsview: false,
       // 是否开启 Breadcrumb 图标
       isBreadcrumbIcon: false,
       // 是否开启 Tagsview 图标
@@ -93,13 +94,13 @@ export const useThemeConfig = defineStore('themeConfig', {
       // 是否开启 TagsView 共用
       isShareTagsView: false,
       // 是否开启 Footer 底部版权信息
-      isFooter: true,
+      isFooter: false,
       // 是否开启灰色模式
       isGrayscale: false,
       // 是否开启色弱模式
       isInvert: false,
       // 是否开启水印
-      isWartermark: true,
+      isWartermark: false,
       // 水印文案
       wartermarkText: 'Pig',
       // 首页快捷导航上限
@@ -111,7 +112,7 @@ export const useThemeConfig = defineStore('themeConfig', {
       // 定义的值与 `/src/layout/navBars/tagsView/tagsView.vue` 中的 class 同名
       tagsStyle: 'tags-style-five',
       // 主页面切换动画：可选值"<slide-right|slide-left|opacitys>"，默认 slide-right
-      animation: 'slide-right',
+      animation: 'opacitys',
       // 分栏高亮风格：可选值"<columns-round|columns-card>"，默认 columns-round
       columnsAsideStyle: 'columns-round',
       // 分栏布局风格：可选值"<columns-horizontal|columns-vertical>"，默认 columns-horizontal
@@ -123,7 +124,7 @@ export const useThemeConfig = defineStore('themeConfig', {
        * 中的 `initSetLayoutChange(设置布局切换，重置主题样式)` 方法
        */
       // 布局切换：可选值"<defaults|classic|transverse|columns>"，默认 defaults
-      layout: 'classic',
+      layout: 'defaults',
 
       /**
        * 后端控制路由

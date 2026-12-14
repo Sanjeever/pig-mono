@@ -173,6 +173,10 @@ export default {
 
   // Control component texts
   control: {
+    appearance: 'Appearance',
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark',
     theme: 'Theme',
     language: 'Language',
     fullscreen: 'Fullscreen',

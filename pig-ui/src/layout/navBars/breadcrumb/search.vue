@@ -64,7 +64,12 @@ const menuSearch = (queryString: string, cb: Function) => {
 const createFilter = (queryString: string) => {
   return (restaurant: RouteItem) => {
     const title = restaurant.meta?.title || restaurant.name;
-    return restaurant.path.toLowerCase().indexOf(queryString.toLowerCase()) > -1 || t(title as string).indexOf(queryString.toLowerCase()) > -1;
+    return (
+      restaurant.path.toLowerCase().includes(queryString.toLowerCase()) ||
+      t(title as string)
+        .toLowerCase()
+        .includes(queryString.toLowerCase())
+    );
   };
 };
 

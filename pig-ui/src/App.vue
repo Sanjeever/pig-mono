@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts" name="app">
-import { whenever, watchDeep } from '@vueuse/core';
+import { whenever, watchDeep, usePreferredDark } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 import { useTagsViewRoutes } from '/@/stores/tagsViewRoutes';
 import { useThemeConfig } from '/@/stores/themeConfig';
@@ -34,6 +34,47 @@ const stores = useTagsViewRoutes();
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
 const { siteConfig } = storeToRefs(useSiteConfig());
+
+// 旧版会自动保存整套默认值，首次升级时保留已定制的配色和布局。
+const cached = Local.get('themeConfig');
+if (cached) {
+  const defaults = themeConfig.value;
+  if (!cached.colorMode) {
+    cached.colorMode = cached.isDark ? 'dark' : 'system';
+    if (
+      cached.layout === 'classic' &&
+      cached.isClassicSplitMenu &&
+      cached.primary === '#2E5CF6' &&
+      cached.topBar === '#2E5CF6' &&
+      cached.topBarColor === '#FFFFFF'
+    ) {
+      Object.assign(cached, {
+        layout: defaults.layout,
+        primary: defaults.primary,
+        topBar: defaults.topBar,
+        topBarColor: defaults.topBarColor,
+        isTagsview: defaults.isTagsview,
+        isFooter: defaults.isFooter,
+        isWartermark: defaults.isWartermark,
+        animation: defaults.animation,
+      });
+      Local.set('oldLayout', defaults.layout);
+      Local.remove('frequency');
+    }
+    Local.set('themeConfig', cached);
+  }
+  storesThemeConfig.setThemeConfig({ themeConfig: { ...defaults, ...cached } });
+  document.documentElement.style.cssText = Local.get('themeConfigStyle') || '';
+}
+
+const prefersDark = usePreferredDark();
+watchEffect(() => {
+  const mode = themeConfig.value.colorMode;
+  const dark = siteConfig.value.darkModeEnable && (mode === 'dark' || (mode === 'system' && prefersDark.value));
+  themeConfig.value.isDark = dark;
+  document.documentElement.classList.toggle('dark', dark);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+});
 
 // clarityId 变为 truthy 时立即初始化（whenever 默认 immediate，只在值非空时触发）
 whenever(
@@ -78,11 +119,6 @@ onMounted(() => {
     mittBus.on('openSettingsDrawer', () => {
       settingsRef.value.openDrawer();
     });
-    // 获取缓存中的布局配置
-    if (Local.get('themeConfig')) {
-      storesThemeConfig.setThemeConfig({ themeConfig: Local.get('themeConfig') });
-      document.documentElement.style.cssText = Local.get('themeConfigStyle');
-    }
     // 获取缓存中的全屏配置
     if (Session.get('isTagsViewCurrenFull')) {
       stores.setCurrenFullscreen(Session.get('isTagsViewCurrenFull'));

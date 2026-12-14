@@ -1,5 +1,6 @@
 <template>
   <div class="layout-logo" v-if="setShowLogo" @click="onThemeConfigChange">
+    <img v-if="themeConfig.layout === 'defaults'" :src="logoMini" width="24" height="24" alt="" />
     <span :style="{ color: setFontColor }">{{ siteConfig.title }}</span>
   </div>
   <div class="layout-logo-size" v-else @click="onThemeConfigChange">
@@ -24,7 +25,7 @@ const setShowLogo = computed(() => {
 
 const setFontColor = computed(() => {
   const { layout } = themeConfig.value;
-  return layout === 'classic' || layout === 'transverse' ? `var(--next-bg-topBarColor)` : 'var(--el-color-primary)';
+  return layout === 'classic' || layout === 'transverse' ? 'var(--next-bg-topBarColor)' : 'var(--next-bg-menuBarColor)';
 });
 
 const onThemeConfigChange = () => {
@@ -39,8 +40,8 @@ const onThemeConfigChange = () => {
   height: 50px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  box-shadow: rgb(0 21 41 / 2%) 0px 1px 4px;
+  gap: 10px;
+  padding-inline: 22px;
   font-size: 16px;
   cursor: pointer;
   animation: logoAnimation 0.3s ease-in-out;
@@ -48,8 +49,10 @@ const onThemeConfigChange = () => {
   span {
     white-space: nowrap;
     display: inline-block;
-    font-size: 21.5px;
-    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    font-weight: 600;
   }
 
   &:hover {

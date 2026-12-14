@@ -169,6 +169,10 @@ export default {
 
   // 控制组件
   control: {
+    appearance: '外观',
+    system: '跟随系统',
+    light: '浅色',
+    dark: '深色',
     theme: '主题',
     language: '语言',
     fullscreen: '全屏',

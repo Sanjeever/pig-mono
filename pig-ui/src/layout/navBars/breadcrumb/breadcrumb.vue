@@ -130,7 +130,7 @@ onBeforeRouteUpdate((to) => {
 
   .layout-navbars-breadcrumb-span {
     display: flex;
-    opacity: 0.7;
+    font-weight: 600;
     color: var(--next-bg-topBarColor);
   }
 

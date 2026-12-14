@@ -13,7 +13,7 @@
   --next-border-columns: #38444d; // 列分隔符
   --next-color-seting: #1e2732; // 设置面板背景
   --next-text-color-regular: #8b98a5; // 常规文字
-  --next-text-color-placeholder: #536471; // 占位符文字
+  --next-text-color-placeholder: #94a3b8;
   --next-color-hover: #1d2a35; // 悬停背景
   --next-color-hover-rgba: rgba(239, 243, 244, 0.1); // 半透明悬停效果
 
@@ -497,41 +497,7 @@
     // 已展开的激活子菜单
     .el-sub-menu.is-active.is-opened > .el-sub-menu__title {
       background-color: transparent !important;
-      color: #1d9bf0 !important;
-    }
-  }
-
-  // 菜单层级样式 - 暗色模式（使用 CSS 层级选择器，与 light 模式一致）
-  // Level 2: 第一层嵌套
-  .el-sub-menu .el-menu {
-    > .el-menu-item,
-    > .el-sub-menu > .el-sub-menu__title {
-      // hover 补偿左边框（32px - 3px = 29px）
-      &:hover {
-        padding-left: 29px !important;
-      }
-    }
-  }
-
-  // Level 3: 第二层嵌套
-  .el-sub-menu .el-sub-menu .el-menu {
-    > .el-menu-item,
-    > .el-sub-menu > .el-sub-menu__title {
-      // hover 补偿左边框（48px - 3px = 45px）
-      &:hover {
-        padding-left: 45px !important;
-      }
-    }
-  }
-
-  // Level 4+: 第三层及更深嵌套
-  .el-sub-menu .el-sub-menu .el-sub-menu .el-menu {
-    > .el-menu-item,
-    > .el-sub-menu > .el-sub-menu__title {
-      // hover 补偿左边框（64px - 3px = 61px）
-      &:hover {
-        padding-left: 61px !important;
-      }
+      color: var(--next-bg-menuBarColor) !important;
     }
   }
 
