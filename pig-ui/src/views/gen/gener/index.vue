@@ -2,10 +2,10 @@
   <div class="layout-padding">
     <div class="layout-padding-auto layout-padding-view">
       <!-- 主内容区：flex-1 撑满剩余高度，左右各自独立滚动 -->
-      <div class="flex flex-1 min-h-0">
+      <div class="flex flex-1 min-h-0 gap-3">
         <!-- 左侧：基础配置，可折叠 -->
         <div class="flex flex-col flex-shrink-0 min-h-0 transition-all duration-300" :class="collapsed ? 'w-10' : 'w-96'">
-          <el-card shadow="hover" class="gen-card flex flex-col flex-1 min-h-0 !overflow-hidden">
+          <el-card shadow="never" class="gen-card flex flex-col flex-1 min-h-0 !overflow-hidden">
             <template #header>
               <div class="flex items-center" :class="collapsed ? 'justify-center' : 'justify-between'">
                 <div v-if="!collapsed" class="flex items-center flex-1 min-w-0 gap-2">
@@ -25,7 +25,7 @@
 
         <!-- 右侧：字段配置 -->
         <div class="flex flex-col flex-1 min-w-0 min-h-0">
-          <el-card shadow="hover" class="gen-card flex flex-col flex-1 min-h-0 !overflow-hidden">
+          <el-card shadow="never" class="gen-card flex flex-col flex-1 min-h-0 !overflow-hidden">
             <div class="h-full overflow-y-auto">
               <EditTable ref="editTableRef" :tableName="tableName" :dsName="dsName" />
             </div>
@@ -61,7 +61,7 @@ const route = useRoute();
 const tableName = computed(() => String(route.query.tableName ?? ''));
 const dsName = computed(() => String(route.query.dsName ?? ''));
 
-const collapsed = ref(false);
+const collapsed = ref(window.innerWidth < 1000);
 const tableNameStr = computed(() => tableName.value || dsName.value);
 const previewDialogRef = ref();
 const generatorRef = ref();

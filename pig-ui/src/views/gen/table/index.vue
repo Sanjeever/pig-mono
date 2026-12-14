@@ -67,10 +67,10 @@ import { useI18n } from 'vue-i18n';
 import { validateNull } from '/@/utils/validate';
 import BatchGenDialog from './batchGenDialog.vue';
 import { ElMessage } from 'element-plus';
+import ListToolbar from '/@/components/ListToolbar.vue';
 
 const router = useRouter();
 const { t } = useI18n();
-import ListToolbar from '/@/components/ListToolbar.vue';
 const tableRef = ref();
 const datasourceList = ref();
 const batchGenDialogRef = ref();

@@ -1,5 +1,6 @@
 <template>
-  <div class="flex min-h-full flex-col bg-slate-100 p-6 dark:bg-slate-900">
+  <div class="flex min-h-full flex-col p-3">
+    <h1 class="mt-2 mb-4 text-xl font-semibold">{{ $t(String($route.meta.title)) }}</h1>
     <!-- 骨架屏 -->
     <div v-if="pageLoading" class="flex min-h-0 flex-1 flex-col animate-pulse">
       <div class="mb-5 grid shrink-0 grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
@@ -19,18 +20,14 @@
     <template v-else>
       <!-- 统计卡片 -->
       <div class="mb-5 grid shrink-0 grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
-        <div
-          v-for="(card, i) in statisticsCards"
-          :key="i"
-          class="flex flex-col rounded-2xl border border-slate-100 bg-white p-[18px] shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-slate-800"
-        >
+        <div v-for="(card, i) in statisticsCards" :key="i" class="cache-panel flex flex-col p-4">
           <div class="flex items-center gap-2 mb-2">
             <div class="flex items-center justify-center rounded-lg h-7 w-7 shrink-0 bg-indigo-50 dark:bg-indigo-950">
               <svg class="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor">
                 <path :d="card.iconPath" />
               </svg>
             </div>
-            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            <span class="text-xs font-medium text-[var(--el-text-color-regular)]">
               {{ card.label }}
             </span>
           </div>
@@ -54,11 +51,9 @@
       <!-- 图表双栏 -->
       <div class="grid min-h-[520px] flex-1 grid-cols-1 items-stretch gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(360px,2fr)]">
         <!-- 命令统计 -->
-        <div
-          class="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800"
-        >
+        <div class="cache-panel flex min-h-0 flex-col overflow-hidden">
           <div class="flex items-center justify-between border-b border-slate-100 px-5 py-[18px] dark:border-slate-700">
-            <span class="border-l-[3px] border-indigo-700 pl-2.5 text-base font-semibold text-slate-900 dark:text-slate-100"> 命令统计 </span>
+            <span class="font-semibold"> 命令统计 </span>
             <span class="text-[11px] text-slate-400 dark:text-slate-500"> 实时 {{ baseInfo.instantaneous_ops_per_sec || 0 }} ops/s </span>
           </div>
           <div class="grid min-h-0 flex-1 grid-cols-[minmax(250px,1.05fr)_minmax(260px,0.95fr)] items-center max-[720px]:grid-cols-1">
@@ -85,11 +80,9 @@
         </div>
 
         <!-- 内存详情 -->
-        <div
-          class="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800"
-        >
+        <div class="cache-panel flex min-h-0 flex-col overflow-hidden">
           <div class="flex items-center border-b border-slate-100 px-5 py-[18px] dark:border-slate-700">
-            <span class="border-l-[3px] border-indigo-700 pl-2.5 text-base font-semibold text-slate-900 dark:text-slate-100"> 内存详情 </span>
+            <span class="font-semibold"> 内存详情 </span>
           </div>
           <div class="flex min-h-0 flex-1 flex-col">
             <!-- 半圆仪表盘 -->
@@ -159,6 +152,7 @@
 
 <script setup lang="ts" name="cache">
 import { systemCache } from '/@/api/admin/system';
+import { useThemeConfig } from '/@/stores/themeConfig';
 import VChart from 'vue-echarts';
 import { use } from 'echarts/core';
 import { PieChart, GaugeChart } from 'echarts/charts';
@@ -295,6 +289,8 @@ const getCommandPct = (val: number) => {
   return totalOps.value ? ((val / totalOps.value) * 100).toFixed(1) : '0';
 };
 
+const { themeConfig } = storeToRefs(useThemeConfig());
+const chartText = computed(() => (themeConfig.value.isDark ? '#e7e9ea' : '#171717'));
 const commandChartOption = computed(() => ({
   tooltip: { trigger: 'item', formatter: '{b}: {c} 次 ({d}%)' },
   color: commandColors,
@@ -309,7 +305,7 @@ const commandChartOption = computed(() => ({
           z: 100,
           left: 'center',
           top: '-14px',
-          style: { text: fmtOps(totalOps.value), font: 'bold 26px system-ui, sans-serif', fill: '#0f172a', textAlign: 'center' },
+          style: { text: fmtOps(totalOps.value), font: 'bold 26px system-ui, sans-serif', fill: chartText.value, textAlign: 'center' },
         },
         {
           type: 'text',
@@ -347,9 +343,9 @@ const memoryChartOption = computed(() => ({
       progress: {
         show: true,
         width: 18,
-        itemStyle: { color: memoryHealthy.value ? '#4338ca' : '#f43f5e' },
+        itemStyle: { color: memoryHealthy.value ? themeConfig.value.primary : '#f43f5e' },
       },
-      axisLine: { lineStyle: { width: 18, color: [[1, '#e2e8f0']] } },
+      axisLine: { lineStyle: { width: 18, color: [[1, themeConfig.value.isDark ? '#38444d' : '#e5e5e5']] } },
       pointer: { show: false },
       axisTick: { show: false },
       splitLine: { show: false },
@@ -364,7 +360,7 @@ const memoryChartOption = computed(() => ({
         offsetCenter: [0, '5%'],
         fontSize: 28,
         fontWeight: 'bold',
-        color: '#0f172a',
+        color: chartText.value,
         formatter: '{value} MB',
         fontFamily: 'system-ui, sans-serif',
       },
@@ -384,10 +380,15 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.cache-panel {
+  background: var(--next-bg-color);
+  border: 1px solid var(--next-border-color);
+  border-radius: var(--border-radius-lg);
+}
 .progress-fill {
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #4338ca, #818cf8);
+  background: var(--el-color-primary);
   width: 0;
   transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
