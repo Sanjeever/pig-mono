@@ -656,6 +656,8 @@
 // 表格修改默认颜色
 .el-table {
   color: var(--next-text-color);
+  --el-table-border-color: var(--next-border-color-light);
+  --el-table-row-hover-bg-color: var(--next-color-menu-hover);
   border-radius: 0;
   overflow: hidden;
 
@@ -667,14 +669,19 @@
   .el-table__header-wrapper {
     .el-table__header {
       th.el-table__cell {
-        background-color: #fafafa;
-        font-weight: 600;
-        color: var(--next-text-color);
+        background-color: var(--next-bg-color-page);
+        font-weight: 500;
+        color: var(--next-text-color-regular);
       }
     }
   }
 
-  // 表格行增强
+  &.el-table--border .el-table__cell {
+    border-right: none;
+  }
+  td.el-table__cell {
+    height: 46px;
+  }
   // 固定列阴影优化
   &::before {
     background-color: var(--next-border-color-light);

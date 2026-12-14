@@ -54,7 +54,7 @@ export interface Pagination {
   total?: number;
   // 每页显示条数选择器的选项数组，默认为[10,20,30,40]
   pageSizes?: any[];
-  // 分页组件布局方式，可选值有 total,sizes,prev,jump,next，默认为'total,sizes,prev,jump,next'
+  // 不指定时由分页组件按总数选择布局
   layout?: string;
 }
 
@@ -70,13 +70,12 @@ export function useTable(options?: BasicTableProps) {
     queryForm: {},
     // 表格展示的数据数组，默认为空数组
     dataList: [],
-    // 分页组件属性配置，如当前页码、每页展示数据条数等，默认值为 {current:1, size:10,total:0,pageSizes:[1, 10, 20, 50, 100, 200],layout:'total, sizes, prev, pager, next, jumper'}
+    // 分页组件属性配置
     pagination: {
       current: 1,
       size: 10,
       total: 0,
       pageSizes: [1, 10, 20, 50, 100, 200],
-      layout: 'total, sizes, prev, pager, next, jumper',
     },
     // 当前选中的数据项，默认为空数组
     dataListSelections: [],
@@ -232,12 +231,8 @@ export function useTable(options?: BasicTableProps) {
    * @returns  css
    */
   const tableStyle: TableStyle = {
-    cellStyle: { textAlign: 'center' },
-    headerCellStyle: {
-      textAlign: 'center',
-      background: 'var(--el-table-row-hover-bg-color)',
-      color: 'var(--el-text-color-primary)',
-    },
+    cellStyle: {},
+    headerCellStyle: {},
   };
 
   return {

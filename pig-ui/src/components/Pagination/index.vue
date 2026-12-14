@@ -1,5 +1,6 @@
 <template>
   <el-pagination
+    v-if="total || current > 1"
     @size-change="sizeChangeHandle"
     @current-change="currentChangeHandle"
     class="mt15"
@@ -8,7 +9,7 @@
     :current-page="current"
     background
     :page-size="size"
-    :layout="props.layout"
+    :layout="props.layout ?? (total <= size && current === 1 ? 'total, sizes' : 'total, sizes, prev, pager, next, jumper')"
     :total="total"
   >
   </el-pagination>
@@ -40,7 +41,6 @@ const props = defineProps({
   },
   layout: {
     type: String,
-    default: 'total, sizes, prev, pager, next, jumper',
   },
 });
 

@@ -2,8 +2,8 @@
 export default {
   common: {
     queryBtn: '查询',
-    addBtn: '新 增',
-    editBtn: '修 改',
+    addBtn: '新增',
+    editBtn: '编辑',
     expandBtn: '展开/折叠',
     delBtn: '删除',
     viewBtn: '查看',
@@ -22,8 +22,8 @@ export default {
     delSuccessText: '删除成功',
     delConfirmText: '此操作将永久删除',
     optConfirmText: '是否确认本操作',
-    confirmButtonText: '确 认',
-    cancelButtonText: '取 消',
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
     download: '下载',
     expand: '展开/折叠',
     selectAll: '全选/不全选',

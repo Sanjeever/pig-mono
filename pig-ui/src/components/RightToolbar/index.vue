@@ -12,17 +12,17 @@
         placement="top"
         v-if="search"
       >
-        <el-button circle icon="Search" @click="toggleSearch()" />
+        <el-button :aria-label="showSearch ? $t('queryTree.hideSearch') : $t('queryTree.displayTheSearch')" icon="Search" @click="toggleSearch()" />
       </el-tooltip>
 
       <!-- 导出 -->
       <el-tooltip class="item" effect="dark" :content="$t('common.exportBtn')" placement="top" v-if="isExport()">
-        <el-button circle icon="Download" @click="handleExport()" />
+        <el-button :aria-label="$t('common.exportBtn')" icon="Download" @click="handleExport()" />
       </el-tooltip>
 
       <!-- 刷新功能 -->
       <el-tooltip class="item" effect="dark" :content="$t('queryTree.refresh')" placement="top">
-        <el-button circle icon="Refresh" @click="handleRefresh()" />
+        <el-button :aria-label="$t('queryTree.refresh')" icon="Refresh" @click="handleRefresh()" />
       </el-tooltip>
 
       <!-- 插槽 -->
@@ -106,6 +106,10 @@ const isExport = () => {
 </script>
 
 <style lang="scss" scoped>
+.top-right-btn :deep(.el-button) {
+  padding-inline: 8px;
+}
+
 :deep(.el-transfer__button) {
   border-radius: 50%;
   display: block;
